@@ -1,0 +1,52 @@
+"use client";
+
+/**
+ * Misma analítica que la app (`src/services/analytics.ts`): PostHog + GA4.
+ * Ambos son opcionales: si no hay clave en el entorno, `track` no hace nada.
+ *
+ * Eventos (brief §6):
+ *  landing_view · landing_cta_click · landing_section_view · landing_faq_open · landing_lang_change
+ */
+
+type Props = Record<string, string | number | boolean | undefined>;
+
+type PostHogLike = { capture: (e: string, p?: Props) => unknown };
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+    __arcanaPH?: PostHogLike;
+  }
+}
+
+const queue: [string, Props][] = [];
+
+export function track(event: string, props: Props = {}) {
+  if (typeof window === "undefined") return;
+  if (process.env.NODE_ENV !== "production") console.debug("[analytics]", event, props);
+  const ph = window.__arcanaPH;
+  if (ph) ph.capture(event, props);
+  else queue.push([event, props]);
+  window.gtag?.("event", event, props);
+}
+
+/** Se llama al terminar de cargar PostHog para vaciar los eventos previos. */
+export function flushQueue(ph: PostHogLike) {
+  window.__arcanaPH = ph;
+  while (queue.length) {
+    const [e, p] = queue.shift()!;
+    ph.capture(e, p);
+  }
+}
+
+export function getUtm(): Props {
+  if (typeof window === "undefined") return {};
+  const q = new URLSearchParams(window.location.search);
+  const out: Props = {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+    const v = q.get(k);
+    if (v) out[k] = v;
+  }
+  return out;
+}
