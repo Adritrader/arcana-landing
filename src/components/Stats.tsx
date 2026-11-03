@@ -18,7 +18,7 @@ export function Stats({ t }: { t: Dictionary }) {
       <ul className="container stats__list">
         {items.map((i) => (
           <li key={i.label}>
-            <strong>{i.n}</strong> <span>{i.label}</span>
+            <strong data-count={i.n}>{i.n}</strong> <span>{i.label}</span>
           </li>
         ))}
       </ul>

@@ -34,6 +34,9 @@ export function Starfield() {
       {layers.map((l) => (
         <span key={l.cls} className={l.cls} style={{ boxShadow: l.shadow }} />
       ))}
+      {[0, 1, 2].map((i) => (
+        <span key={i} className={`shooting shooting--${i}`} />
+      ))}
     </div>
   );
 }

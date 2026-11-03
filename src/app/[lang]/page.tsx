@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, type Locale } from "@/i18n/config";
 import { Analytics } from "@/components/Analytics";
 import { Decks } from "@/components/Decks";
+import { Effects } from "@/components/Effects";
 import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
@@ -80,6 +81,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       </main>
       <Footer lang={lang} t={t} />
       <Analytics lang={lang} />
+      <Effects />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lang) }} />
     </>
   );

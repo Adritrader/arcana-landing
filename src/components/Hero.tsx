@@ -2,6 +2,7 @@
 import { majorCard } from "@/config/content";
 import { storeUrl } from "@/config/site";
 import { fill, type Dictionary } from "@/i18n";
+import { Astrolabe } from "./Astrolabe";
 import { CardArt, CardBack } from "./CardArt";
 import { FlipOnView } from "./FlipOnView";
 import { Icon } from "./Icon";
@@ -11,6 +12,11 @@ export function Hero({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
   const h = t.hero;
   return (
     <section className="hero" data-section="hero" aria-labelledby="hero-title">
+      <div className="hero__aurora" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <div className="container hero__grid">
         <div className="hero__copy">
           <p className="eyebrow">{h.eyebrow}</p>
@@ -28,6 +34,9 @@ export function Hero({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
         </div>
 
         <div className="hero__visual">
+          <div className="hero__astro">
+            <Astrolabe />
+          </div>
           <div className="hero__cards" aria-hidden="true">
             <img src={majorCard("rws-1909", 19)} alt="" width={300} height={530} decoding="async" className="hero__card hero__card--l" />
             <img src={majorCard("marsella-1701", 1)} alt="" width={300} height={530} decoding="async" className="hero__card hero__card--r" />
