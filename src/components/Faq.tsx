@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/config/site";
 import type { Dictionary } from "@/i18n";
 import { track } from "@/lib/analytics";
 import { Icon } from "./Icon";
@@ -8,8 +9,13 @@ import { Icon } from "./Icon";
 export function Faq({ t }: { t: Dictionary }) {
   return (
     <section id="faq" className="section section--ink" data-section="faq" aria-labelledby="faq-title">
-      <div className="container container--narrow">
-        <h2 id="faq-title" className="h2 h2--center">{t.faq.title}</h2>
+      <div className="container faq-layout">
+        <div className="faq-layout__head">
+          <h2 id="faq-title" className="h2">{t.faq.title}</h2>
+          <p className="micro">
+            {t.footer.contact}: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </p>
+        </div>
         <div className="faq">
           {t.faq.items.map((item) => (
             <details

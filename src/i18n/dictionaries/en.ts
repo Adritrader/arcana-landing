@@ -104,6 +104,11 @@ const en: Dictionary = {
     },
     cardAlt: "The Star, {deck} deck",
     starName: "The Star",
+    originals: "Drawn for Arcana",
+    historic: "Historical decks",
+    historicLead: "Cards kept in museums and libraries, scanned and restored for the screen.",
+    fanAlt: "The Magician, The Sun and The World from the {deck} deck",
+    majorsLabel: "The 22 major arcana in the four historical decks",
   },
   habits: {
     title: "A habit that shines",

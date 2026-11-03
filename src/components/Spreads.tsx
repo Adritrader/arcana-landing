@@ -48,7 +48,7 @@ export function Spreads({ t }: { t: Dictionary }) {
   return (
     <section id="tiradas" className="section" data-section="spreads" aria-labelledby="spreads-title">
       <div className="container">
-        <div className="section__head">
+        <div className="section__head section__head--split">
           <h2 id="spreads-title" className="h2">{s.title}</h2>
           <p className="lead">{s.lead}</p>
         </div>

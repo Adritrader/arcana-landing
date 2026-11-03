@@ -107,6 +107,11 @@ const es = {
     },
     cardAlt: "La Estrella, baraja {deck}",
     starName: "La Estrella",
+    originals: "Dibujadas para Arcana",
+    historic: "Barajas históricas",
+    historicLead: "Cartas conservadas en museos y bibliotecas, digitalizadas y restauradas para la pantalla.",
+    fanAlt: "El Mago, El Sol y El Mundo de la baraja {deck}",
+    majorsLabel: "Los 22 arcanos mayores en las cuatro barajas históricas",
   },
   habits: {
     title: "Un hábito que brilla",

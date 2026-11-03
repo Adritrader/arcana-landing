@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-img-element */
+import { majorCard } from "@/config/content";
 import { storeUrl } from "@/config/site";
 import { fill, type Dictionary } from "@/i18n";
 import { CardArt, CardBack } from "./CardArt";
@@ -26,6 +28,10 @@ export function Hero({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
         </div>
 
         <div className="hero__visual">
+          <div className="hero__cards" aria-hidden="true">
+            <img src={majorCard("rws-1909", 19)} alt="" width={300} height={530} decoding="async" className="hero__card hero__card--l" />
+            <img src={majorCard("marsella-1701", 1)} alt="" width={300} height={530} decoding="async" className="hero__card hero__card--r" />
+          </div>
           <div className="phone" role="img" aria-label={t.a11y.phoneAlt}>
             <div className="phone__screen">
               <div className="phone__status" aria-hidden="true">

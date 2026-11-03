@@ -104,6 +104,11 @@ const fr: Dictionary = {
     },
     cardAlt: "L’Étoile, jeu {deck}",
     starName: "L’Étoile",
+    originals: "Dessinés pour Arcana",
+    historic: "Jeux historiques",
+    historicLead: "Des cartes conservées dans des musées et des bibliothèques, numérisées et restaurées pour l’écran.",
+    fanAlt: "Le Bateleur, Le Soleil et Le Monde du jeu {deck}",
+    majorsLabel: "Les 22 arcanes majeurs dans les quatre jeux historiques",
   },
   habits: {
     title: "Une habitude qui brille",

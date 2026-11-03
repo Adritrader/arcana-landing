@@ -6,7 +6,7 @@ export function Habits({ t }: { t: Dictionary }) {
   return (
     <section className="section" data-section="habits" aria-labelledby="habits-title">
       <div className="container">
-        <div className="section__head">
+        <div className="section__head section__head--split">
           <h2 id="habits-title" className="h2">{h.title}</h2>
           <p className="lead">{h.lead}</p>
         </div>

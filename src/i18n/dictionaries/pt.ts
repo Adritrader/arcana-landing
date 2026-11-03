@@ -104,6 +104,11 @@ const pt: Dictionary = {
     },
     cardAlt: "A Estrela, baralho {deck}",
     starName: "A Estrela",
+    originals: "Desenhados para o Arcana",
+    historic: "Baralhos históricos",
+    historicLead: "Cartas guardadas em museus e bibliotecas, digitalizadas e restauradas para a tela.",
+    fanAlt: "O Mago, O Sol e O Mundo do baralho {deck}",
+    majorsLabel: "Os 22 arcanos maiores nos quatro baralhos históricos",
   },
   habits: {
     title: "Um hábito que brilha",

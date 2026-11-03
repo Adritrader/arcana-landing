@@ -76,7 +76,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <Journal t={t} />
         <Pricing t={t} prices={prices} />
         <Faq t={t} />
-        <FinalCta t={t} />
+        <FinalCta t={t} qrSvg={qrSvg} />
       </main>
       <Footer lang={lang} t={t} />
       <Analytics lang={lang} />

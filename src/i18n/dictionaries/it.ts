@@ -104,6 +104,11 @@ const it: Dictionary = {
     },
     cardAlt: "La Stella, mazzo {deck}",
     starName: "La Stella",
+    originals: "Disegnati per Arcana",
+    historic: "Mazzi storici",
+    historicLead: "Carte conservate in musei e biblioteche, digitalizzate e restaurate per lo schermo.",
+    fanAlt: "Il Bagatto, Il Sole e Il Mondo del mazzo {deck}",
+    majorsLabel: "I 22 arcani maggiori nei quattro mazzi storici",
   },
   habits: {
     title: "Un’abitudine che brilla",

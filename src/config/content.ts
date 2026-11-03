@@ -23,20 +23,29 @@ export const spreads = [
 export type SpreadId = (typeof spreads)[number]["id"];
 
 /**
- * `image`: ruta a la carta exportada con `npm run cards` (p. ej. "/decks/celeste-17.webp").
- * Mientras esté vacía, la landing dibuja una carta ilustrada con la paleta de la baraja.
- * Legal: para Rider-Waite-Smith usar SOLO el escaneo de 1909 de `public/decks/`.
+ * `folder`: carpeta de la baraja en `public/decks/` (escaneos históricos). Las versiones ligeras
+ * que usa la landing salen de `npm run cards:landing` en `public/cards/<folder>/`.
+ * Las barajas originales (sin carpeta) se dibujan en SVG con la paleta de `style`.
+ * Legal: para Rider-Waite-Smith usar SOLO el escaneo de 1909.
  */
 export const decks = [
-  { id: "celeste", tier: "free", style: "celeste", image: "" },
-  { id: "classic", tier: "free", style: "parchment", image: "" },
-  { id: "rws", tier: "plus", style: "rws", image: "" },
-  { id: "dodal", tier: "plus", style: "marseille", image: "" },
-  { id: "solesio", tier: "plus", style: "piedmont", image: "" },
-  { id: "paris", tier: "plus", style: "paris", image: "" },
-] as const satisfies readonly { id: string; tier: Tier; style: string; image: string }[];
+  { id: "celeste", tier: "free", style: "celeste", folder: "" },
+  { id: "classic", tier: "free", style: "parchment", folder: "" },
+  { id: "rws", tier: "plus", style: "rws", folder: "rws-1909" },
+  { id: "dodal", tier: "plus", style: "marseille", folder: "marsella-1701" },
+  { id: "solesio", tier: "plus", style: "piedmont", folder: "piamontes-1865" },
+  { id: "paris", tier: "plus", style: "paris", folder: "parisino-1600" },
+] as const satisfies readonly { id: string; tier: Tier; style: string; folder: string }[];
 
 export type DeckId = (typeof decks)[number]["id"];
 export type DeckStyle = (typeof decks)[number]["style"];
+
+export const historicDecks = decks.filter((d) => d.folder !== "");
+
+/** Ruta a un arcano mayor (0–21) en versión ligera. */
+export const majorCard = (folder: string, n: number) => `/cards/${folder}/m${String(n).padStart(2, "0")}.webp`;
+
+/** Arcanos del abanico de cada baraja (El Mago, El Sol, El Mundo). */
+export const fanCards = [1, 19, 21] as const;
 
 export const stats = { cards: 78, languages: 5, decks: decks.length, spreads: spreads.length };
