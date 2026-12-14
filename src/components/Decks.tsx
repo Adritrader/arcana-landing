@@ -3,6 +3,7 @@ import { decks, fanCards, historicDecks, majorCard } from "@/config/content";
 import { fill, type Dictionary } from "@/i18n";
 import { CardArt } from "./CardArt";
 import { Icon } from "./Icon";
+import { Chapter } from "./Ornaments";
 import { TiltCard } from "./TiltCard";
 
 /** Orden de pintado del abanico: el del centro (El Sol) va el último para quedar encima. */
@@ -51,7 +52,10 @@ export function Decks({ t }: { t: Dictionary }) {
     <section id="barajas" className="section section--ink" data-section="decks" aria-labelledby="decks-title">
       <div className="container">
         <div className="section__head section__head--split">
-          <h2 id="decks-title" className="h2">{d.title}</h2>
+          <div className="section__title">
+            <Chapter n="III">{t.nav.decks}</Chapter>
+            <h2 id="decks-title" className="h2">{d.title}</h2>
+          </div>
           <p className="lead">{d.lead}</p>
         </div>
 

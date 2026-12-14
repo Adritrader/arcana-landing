@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /** Bloques que aparecen al entrar en pantalla (escalonados entre hermanos). */
 const REVEAL =
-  ".section__head, .ritual__top .demo, .step, .spread, .decks-group__head, .fan-deck, .original, .habit, .journal__copy, .stats-card, .billing, .plan, .faq-layout__head, .faq__item, .final__inner > *";
+  ".divider, .section__head, .ritual__top .demo, .step, .spread, .decks-group__head, .fan-deck, .original, .habit, .journal__copy, .stats-card, .billing, .plan, .faq-layout__head, .faq__item, .final__inner > *";
 /** Tarjetas con foco de luz que sigue al ratón. */
 const SPOT = ".step, .spread, .habit, .plan, .original, .stats-card";
 
@@ -14,6 +14,7 @@ const SPOT = ".step, .spread, .habit, .plan, .original, .stats-card";
  * - Revelado: solo oculta lo que está por debajo del pliegue, así no hay parpadeo.
  * - Foco: escribe --mx/--my en cada tarjeta (coordenadas locales del puntero).
  * - Parallax: escribe --px/--py (−0,5…0,5) en el hero.
+ * - Farol: escribe --cx/--cy (coordenadas del puntero) en <html> para la luz del cielo.
  * - Contadores: `[data-count]` sube de 0 al valor final al verse.
  */
 export function Effects() {
@@ -50,12 +51,18 @@ export function Effects() {
     // --- foco de luz y parallax (solo ratón) ---
     const spots = Array.from(document.querySelectorAll<HTMLElement>(SPOT));
     const hero = document.querySelector<HTMLElement>(".hero");
+    const root = document.documentElement;
+    const lantern = document.querySelector<HTMLElement>(".lantern");
     let raf = 0;
     let last: PointerEvent | null = null;
     const frame = () => {
       raf = 0;
       if (!last) return;
       const { clientX: x, clientY: y } = last;
+      // farol: luz tenue en el cielo, detrás del contenido
+      root.style.setProperty("--cx", `${x}px`);
+      root.style.setProperty("--cy", `${y}px`);
+      lantern?.classList.add("is-on");
       for (const el of spots) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > window.innerHeight + 200) continue;

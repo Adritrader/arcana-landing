@@ -35,14 +35,14 @@ async function setPromo(uid: string, state: Ent, raw: string) {
   await recomputePremium(uid);
 }
 
-/** Regala Arcana+ por N días, o sin caducidad si `days` es null. */
+/** Regala Mistique+ por N días, o sin caducidad si `days` es null. */
 export async function grantPremium(uid: string, days: number | null) {
   const until = days === null ? null : Date.now() + days * 86_400_000;
   await setPromo(uid, { active: true, until }, `granted by ${auth.currentUser?.email}`);
   await log(uid, { action: "premium", days });
 }
 
-/** Quita el Arcana+ regalado. Las suscripciones de pago no se tocan. */
+/** Quita el Mistique+ regalado. Las suscripciones de pago no se tocan. */
 export async function revokePremium(uid: string) {
   await setPromo(uid, { active: false, until: null }, `revoked by ${auth.currentUser?.email}`);
   await log(uid, { action: "revoke" });

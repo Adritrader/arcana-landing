@@ -1,4 +1,3 @@
-import QRCode from "qrcode";
 import { site } from "@/config/site";
 import { getPrices } from "@/config/pricing";
 import { getDictionary } from "@/i18n";
@@ -13,6 +12,7 @@ import { Habits } from "@/components/Habits";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Journal } from "@/components/Journal";
+import { Divider, Ticker } from "@/components/Ornaments";
 import { Pricing } from "@/components/Pricing";
 import { Ritual } from "@/components/Ritual";
 import { Spreads } from "@/components/Spreads";
@@ -24,13 +24,14 @@ function jsonLd(lang: Locale) {
   const prices = getPrices(lang);
   const app = {
     "@context": "https://schema.org",
-    "@type": "MobileApplication",
+    "@type": "WebApplication",
     name: site.name,
     description: t.meta.description,
-    url: `${site.url}/${lang}/`,
+    url: site.webAppUrl,
     inLanguage: htmlLang[lang],
     applicationCategory: "LifestyleApplication",
-    operatingSystem: "iOS, Android, Web",
+    operatingSystem: "Web",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
     offers: { "@type": "Offer", price: "0", priceCurrency: prices.currency },
     publisher: { "@type": "Organization", name: site.company },
     // aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "1200" }, // ← cuando haya reseñas
@@ -54,30 +55,25 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   const t = getDictionary(lang);
   const prices = getPrices(lang);
 
-  // QR para escritorio: apunta a la propia landing, que en el móvil muestra la tienda correcta.
-  const qrSvg = await QRCode.toString(`${site.url}/${lang}/?utm_source=landing&utm_medium=qr&utm_content=hero_qr`, {
-    type: "svg",
-    margin: 0,
-    errorCorrectionLevel: "M",
-    color: { dark: "#0D0F1F", light: "#F2EFFA" },
-  });
-
   return (
     <>
       <a className="skip" href="#main">{t.a11y.skip}</a>
       <Starfield />
       <Header lang={lang} t={t} />
       <main id="main">
-        <Hero t={t} qrSvg={qrSvg} />
+        <Hero t={t} />
         <Stats t={t} />
+        <Ticker items={Object.values(t.spreads.names)} />
         <Ritual t={t} />
         <Spreads t={t} />
         <Decks t={t} />
+        <Divider />
         <Habits t={t} />
         <Journal t={t} />
+        <Divider />
         <Pricing t={t} prices={prices} />
         <Faq t={t} />
-        <FinalCta t={t} qrSvg={qrSvg} />
+        <FinalCta t={t} />
       </main>
       <Footer lang={lang} t={t} />
       <Analytics lang={lang} />

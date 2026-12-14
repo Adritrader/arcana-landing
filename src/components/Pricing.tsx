@@ -1,24 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { storeUrl } from "@/config/site";
+import { appUrl } from "@/config/site";
 import { TRIAL_DAYS, type Prices } from "@/config/pricing";
 import { fill, type Dictionary } from "@/i18n";
 import { track } from "@/lib/analytics";
-import { usePlatform } from "@/lib/platform";
 import { Icon } from "./Icon";
+import { Chapter } from "./Ornaments";
 
 type Billing = "annual" | "monthly";
+
+const trustIcons = ["check", "lock", "globe"] as const;
 
 export function Pricing({ t, prices }: { t: Dictionary; prices: Prices }) {
   const p = t.plus;
   const [billing, setBilling] = useState<Billing>("annual");
-  const platform = usePlatform();
+  const annual = billing === "annual";
+  // El titular son dos frases: la segunda va en su propia línea, en dorado.
+  const [titleA, titleB] = p.title.split(/(?<=\.)\s+/);
 
-  // En móvil la suscripción se hace en la tienda; en escritorio, en la web (Stripe).
-  const plusStore = platform === "ios" ? "ios" : platform === "android" ? "android" : "web";
-  const plusHref =
-    plusStore === "web" ? `${storeUrl("web", "plans")}&paywall=${billing}` : storeUrl(plusStore, "plans");
+  // La suscripción se hace en la app web (Stripe): abre directamente el paywall del plan elegido.
+  const plusHref = appUrl("plans", { paywall: billing });
 
   const change = (b: Billing) => {
     setBilling(b);
@@ -29,7 +31,16 @@ export function Pricing({ t, prices }: { t: Dictionary; prices: Prices }) {
     <section id="plus" className="section" data-section="plans" aria-labelledby="plus-title">
       <div className="container">
         <div className="section__head section__head--center">
-          <h2 id="plus-title" className="h2">{p.title}</h2>
+          <Chapter n="VI">{p.eyebrow}</Chapter>
+          <h2 id="plus-title" className="h2">
+            {titleA}
+            {titleB && (
+              <>
+                <br />
+                <em className="h2__accent">{titleB}</em>
+              </>
+            )}
+          </h2>
           <p className="lead">{p.lead}</p>
         </div>
 
@@ -49,57 +60,82 @@ export function Pricing({ t, prices }: { t: Dictionary; prices: Prices }) {
           ))}
         </div>
 
+        {/* Cada plan ocupa 3 filas de una subgrid: cabecera, botón y ventajas quedan alineados entre tarjetas. */}
         <div className="plans">
-          <article className="plan">
-            <header>
-              <h3 className="plan__name">{p.freeName}</h3>
-              <p className="plan__price">
-                <strong>{prices.zero}</strong> <span>{p.freeTagline}</span>
-              </p>
-            </header>
-            <ul className="plan__perks">
-              {p.freePerks.map((perk) => (
-                <li key={perk}>
-                  <Icon name="check" size={18} />
-                  {perk}
-                </li>
-              ))}
-            </ul>
-            <a className="btn btn--ghost" href={storeUrl("web", "plans_free")} data-cta="plans_free" data-store="web">
-              {p.freeCta}
-            </a>
-          </article>
-
           <article className="plan plan--plus">
             <span className="plan__badge">{p.badge}</span>
-            <header>
+            <header className="plan__head">
               <h3 className="plan__name">
-                <Icon name="sparkle" size={18} /> {p.plusName}
+                <Icon name="sparkle" size={20} /> {p.plusName}
               </h3>
+              <p className="plan__desc">{p.plusDesc}</p>
               <p className="plan__price" aria-live="polite">
-                <strong>{billing === "annual" ? prices.annual : prices.monthly}</strong>{" "}
-                <span>{billing === "annual" ? p.perYear : p.perMonth}</span>
+                <strong>{annual ? prices.annual : prices.monthly}</strong>
+                <span>{annual ? p.perYear : p.perMonth}</span>
               </p>
-              <p className="plan__equiv">{billing === "annual" ? fill(p.equivalent, { price: prices.annualPerMonth }) : " "}</p>
+              <p className="plan__sub">
+                {annual ? (
+                  <>
+                    {prices.savePct > 0 && <s>{prices.monthlyYear}</s>}
+                    <span>{fill(p.equivalent, { price: prices.annualPerMonth })}</span>
+                  </>
+                ) : (
+                  p.billedMonthly
+                )}
+              </p>
             </header>
-            <ul className="plan__perks">
-              {p.plusPerks.map((perk) => (
-                <li key={perk}>
-                  <Icon name="check" size={18} />
-                  {perk}
-                </li>
-              ))}
-            </ul>
-            <a className="btn btn--gold" href={plusHref} data-cta="plans" data-store={plusStore}>
-              {billing === "annual" ? fill(p.cta, { days: TRIAL_DAYS }) : p.ctaMonthly}
+            <a className="btn btn--gold" href={plusHref} data-cta="plans" data-plan={billing}>
+              {annual ? fill(p.cta, { days: TRIAL_DAYS }) : p.ctaMonthly}
             </a>
-            <p className="micro">
-              {billing === "annual"
-                ? fill(p.micro, { days: TRIAL_DAYS, price: prices.annual })
-                : fill(p.microMonthly, { price: prices.monthly })}
-            </p>
+            <div className="plan__body">
+              <p className="plan__intro">{p.plusIntro}</p>
+              <ul className="plan__perks">
+                {p.plusPerks.map((perk) => (
+                  <li key={perk}>
+                    <Icon name="check" size={18} />
+                    {perk}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          <article className="plan">
+            <header className="plan__head">
+              <h3 className="plan__name">{p.freeName}</h3>
+              <p className="plan__desc">{p.freeDesc}</p>
+              <p className="plan__price">
+                <strong>{prices.zero}</strong>
+                <span>{p.freeTagline}</span>
+              </p>
+              <p className="plan__sub">{p.freeNote}</p>
+            </header>
+            <a className="btn btn--ghost" href={appUrl("plans_free")} data-cta="plans_free">
+              {p.freeCta}
+            </a>
+            <div className="plan__body">
+              <p className="plan__intro">{p.freeIntro}</p>
+              <ul className="plan__perks">
+                {p.freePerks.map((perk) => (
+                  <li key={perk}>
+                    <Icon name="check" size={18} />
+                    {perk}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </article>
         </div>
+
+        <ul className="plans__trust">
+          {p.trust.map((item, i) => (
+            <li key={item}>
+              <Icon name={trustIcons[i]} size={16} />
+              {item}
+            </li>
+          ))}
+        </ul>
+        {annual && <p className="micro micro--center">{fill(p.micro, { days: TRIAL_DAYS, price: prices.annual })}</p>}
       </div>
     </section>
   );

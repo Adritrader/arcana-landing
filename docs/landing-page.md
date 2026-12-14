@@ -1,6 +1,6 @@
-# Landing page — Arcana
+# Landing page — Mistique
 
-Brief completo para diseñar y construir la landing de **Arcana — tarot diario**: objetivo, estructura sección a sección, textos listos para usar, dirección visual, SEO y medición.
+Brief completo para diseñar y construir la landing de **Mistique — tarot diario**: objetivo, estructura sección a sección, textos listos para usar, dirección visual, SEO y medición.
 
 ---
 
@@ -20,7 +20,7 @@ Brief completo para diseñar y construir la landing de **Arcana — tarot diario
 2. **Un ritual, no un buscador.** La carta del día se revela manteniéndola pulsada: halo, vibración y campana.
 3. **Barajas históricas reales.** Rider-Waite-Smith de 1909, Marsella de Jean Dodal (c. 1701), piamontés de 1865 y parisino de c. 1600, a partir de escaneos de la BnF.
 4. **Te hace volver.** Rachas con escudos lunares, misiones, grimorio coleccionable, logros y fase lunar real.
-5. **Gratis de verdad.** La carta del día y varias tiradas son gratis; Arcana+ añade profundidad.
+5. **Gratis de verdad.** La carta del día y varias tiradas son gratis; Mistique+ añade profundidad.
 
 ---
 
@@ -36,7 +36,7 @@ Una sola página, scroll vertical, mobile-first. Orden:
 6. Barajas
 7. Volver cada día (gamificación)
 8. Diario y estadísticas
-9. Arcana+ (planes)
+9. Mistique+ (planes)
 10. Preguntas frecuentes
 11. CTA final
 12. Pie
@@ -47,8 +47,8 @@ Una sola página, scroll vertical, mobile-first. Orden:
 
 ### 3.1 Barra superior
 
-- Logo (icono `assets/images/icon.png` + "Arcana" en *Instrument Serif*).
-- Enlaces ancla: **El ritual · Tiradas · Barajas · Arcana+ · Significados** (este último a `/es/tarot/`, el índice SEO ya generado).
+- Logo (icono `assets/images/icon.png` + "Mistique" en *Instrument Serif*).
+- Enlaces ancla: **El ritual · Tiradas · Barajas · Mistique+ · Significados** (este último a `/es/tarot/`, el índice SEO ya generado).
 - Selector de idioma.
 - Botón: **Descargar**. En móvil, la barra se reduce a logo + botón.
 
@@ -85,7 +85,7 @@ Tres pasos en columna (móvil) o fila (escritorio), cada uno con captura o anima
 
 | Paso | Título | Texto |
 |---|---|---|
-| 1 | **Respira** | Abre Arcana y piensa en tu pregunta. |
+| 1 | **Respira** | Abre Mistique y piensa en tu pregunta. |
 | 2 | **Revela** | Mantén pulsada la carta hasta que se dé la vuelta. |
 | 3 | **Reflexiona** | Lee su significado, su consejo y la fase de la luna. Guárdalo en tu diario o compártelo. |
 
@@ -104,11 +104,11 @@ Carrusel horizontal de tarjetas (deslizable en móvil):
 | Mente, cuerpo, espíritu | 3 | Gratis |
 | El camino | 4 | Gratis |
 | Tirada del corazón | 5 | Gratis |
-| Ciclo lunar | 4 | Arcana+ · solo en luna llena y nueva |
-| Encrucijada | 5 | Arcana+ |
-| Herradura | 7 | Arcana+ |
-| Cruz Celta | 10 | Arcana+ |
-| Rueda del año | 12 | Arcana+ |
+| Ciclo lunar | 4 | Mistique+ · solo en luna llena y nueva |
+| Encrucijada | 5 | Mistique+ |
+| Herradura | 7 | Mistique+ |
+| Cruz Celta | 10 | Mistique+ |
+| Rueda del año | 12 | Mistique+ |
 
 > Datos de `shared/spreads.ts`. Si cambian las tiradas, actualizar esta tabla.
 
@@ -118,16 +118,16 @@ Microtexto: *Las cartas se barajan con aleatoriedad criptográfica en nuestros s
 
 > **Título:** Barajas originales e históricas
 >
-> **Entradilla:** Elige entre dos barajas dibujadas para Arcana o tira con escaneos de barajas de hace siglos.
+> **Entradilla:** Elige entre dos barajas dibujadas para Mistique o tira con escaneos de barajas de hace siglos.
 
 Galería con una carta representativa de cada baraja (usar `docs/baraja.jpg` y `docs/barajas-historicas.jpg` como referencia; exportar cartas sueltas con `npm run cards`):
 
 - **Celeste** — original · gratis
 - **Clásica** — pergamino y pan de oro · gratis
-- **Rider-Waite-Smith (1909)** — Arcana+
-- **Marsella — Jean Dodal (c. 1701)** — Arcana+
-- **Piamontés — Solesio (1865)** — Arcana+
-- **Parisino (c. 1600)** — Arcana+
+- **Rider-Waite-Smith (1909)** — Mistique+
+- **Marsella — Jean Dodal (c. 1701)** — Mistique+
+- **Piamontés — Solesio (1865)** — Mistique+
+- **Parisino (c. 1600)** — Mistique+
 
 Interacción: al pasar el ratón / tocar, la carta se inclina en 3D con reflejo (imitar `TarotCard.tsx`).
 
@@ -152,15 +152,15 @@ Rejilla de 2×3 con icono fino (estilo `Icon.tsx`):
 
 > **Título:** Descubre tus patrones
 
-Captura de `docs/novedades.jpg`. Texto: *Anota cómo te sientes con cada carta. Con el tiempo, Arcana te muestra qué palos dominan, qué cartas se repiten y cuántas salen invertidas.*
+Captura de `docs/novedades.jpg`. Texto: *Anota cómo te sientes con cada carta. Con el tiempo, Mistique te muestra qué palos dominan, qué cartas se repiten y cuántas salen invertidas.*
 
-### 3.9 Arcana+
+### 3.9 Mistique+
 
-> **Título:** Arcana+
+> **Título:** Mistique+
 >
-> **Entradilla:** Todo Arcana, sin límites.
+> **Entradilla:** Todo Mistique, sin límites.
 
-Dos tarjetas: **Gratis** y **Arcana+** (destacada).
+Dos tarjetas: **Gratis** y **Mistique+** (destacada).
 
 **Gratis**
 - Carta del día con interpretación y consejo
@@ -168,7 +168,7 @@ Dos tarjetas: **Gratis** y **Arcana+** (destacada).
 - Barajas Celeste y Clásica
 - Racha, misiones, grimorio y logros
 
-**Arcana+** (textos de `paywall.perks`)
+**Mistique+** (textos de `paywall.perks`)
 - Consultas ilimitadas cada día
 - Lectura detallada: ritmo, cielo, tu signo y dignidades
 - Todas las tiradas: Cruz Celta, Herradura, Ciclo lunar…
@@ -190,20 +190,20 @@ Interruptor **Anual / Mensual** con la etiqueta *Ahorra X %*.
 
 Acordeón. Marcar con datos estructurados `FAQPage`.
 
-- **¿Arcana es gratis?** Sí. La carta del día, dos tiradas diarias y dos barajas son gratis para siempre. Arcana+ es opcional.
+- **¿Mistique es gratis?** Sí. La carta del día, dos tiradas diarias y dos barajas son gratis para siempre. Mistique+ es opcional.
 - **¿Las lecturas las escribe una IA?** No. Las 78 cartas tienen significados escritos a mano en cada idioma.
 - **¿Necesito saber de tarot?** No. Cada carta explica su significado, en el amor y el trabajo, y te da un consejo. Hay un tutorial al empezar.
 - **¿Tengo que crear una cuenta?** No. Puedes empezar al instante y, cuando quieras, guardar tu progreso con Apple, Google o email sin perder tu racha.
 - **¿Puedo usarla en varios dispositivos?** Sí. Con tu cuenta, tu progreso y tu suscripción están en móvil y web.
-- **¿Cómo cancelo Arcana+?** Desde los ajustes de la App Store / Google Play, o desde tu perfil si te suscribiste en la web.
+- **¿Cómo cancelo Mistique+?** Desde los ajustes de la App Store / Google Play, o desde tu perfil si te suscribiste en la web.
 - **¿Qué hacéis con mis datos?** Lo justo para que la app funcione. Puedes borrar tu cuenta y todos tus datos desde el perfil.
-- **¿El tarot predice el futuro?** Arcana es una herramienta de entretenimiento y reflexión personal; no sustituye consejo profesional.
+- **¿El tarot predice el futuro?** Mistique es una herramienta de entretenimiento y reflexión personal; no sustituye consejo profesional.
 
 ### 3.11 CTA final
 
 > **Título:** Las cartas te esperan
 >
-> **Texto:** Descarga Arcana y revela tu primera carta hoy.
+> **Texto:** Descarga Mistique y revela tu primera carta hoy.
 >
 > **CTA:** badges App Store / Google Play + *Abrir en la web*
 
@@ -213,7 +213,7 @@ Fondo con la luna en su fase actual (calculable en el cliente con la misma lógi
 
 - Significados de las cartas (`/es/tarot/`), Términos, Privacidad, Contacto, selector de idioma.
 - © VD Digital Solutions.
-- *Arcana es entretenimiento y reflexión personal; no sustituye consejo profesional.*
+- *Mistique es entretenimiento y reflexión personal; no sustituye consejo profesional.*
 - Créditos de las barajas históricas: Bibliothèque nationale de France (Gallica), Wikimedia Commons, Tarotarium.
 
 ---
@@ -229,7 +229,7 @@ La landing debe sentirse como la app: oscura, tranquila, con un único acento c�
 | `night` | `#0D0F1F` | Fondo de página |
 | `ink` | `#11132A` | Secciones alternas |
 | `surface` | `#171A35` | Tarjetas |
-| `surfaceRaised` | `#1F2345` | Tarjeta destacada (Arcana+) |
+| `surfaceRaised` | `#1F2345` | Tarjeta destacada (Mistique+) |
 | `line` | `rgba(255,255,255,.10)` | Bordes |
 | `gold` | `#E8CF9A` | Acento principal, CTA |
 | `goldBright` | `#F7E9C6` | Hover del CTA |
@@ -269,7 +269,7 @@ Colores de elemento (`ember`, `tide`, `air`, `moss`) solo para iconos de palos.
 
 ## 5. SEO y metadatos
 
-- **Title (es):** Arcana — Tarot diario gratis: tu carta del día
+- **Title (es):** Mistique — Tarot diario gratis: tu carta del día
 - **Description (es):** Saca tu carta del día y haz tiradas de tarot gratis. 78 cartas con significados escritos a mano, barajas históricas y un ritual diario. Para iOS, Android y web.
 - **Open Graph / Twitter:** imagen 1200×630 con la carta revelada sobre fondo `night` y el titular.
 - `hreflang` entre los cinco idiomas + `x-default` (igual que las páginas de `npm run seo`).
@@ -295,7 +295,7 @@ Usar la misma analítica de la app (`src/services/analytics.ts`: PostHog y GA4).
 
 Embudo a vigilar: `landing_view → landing_cta_click → app_open → daily_reveal`. Para unirlo, añadir UTM a los enlaces de tienda (`utm_source=landing&utm_content=<cta>`).
 
-Pruebas A/B sugeridas (feature flags de PostHog): titular del hero, orden "Descargar" vs. "Saca tu carta en la web", y posición de la sección Arcana+.
+Pruebas A/B sugeridas (feature flags de PostHog): titular del hero, orden "Descargar" vs. "Saca tu carta en la web", y posición de la sección Mistique+.
 
 ---
 

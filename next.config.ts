@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // `next build` avisa y propone actualizar cuando la versión instalada tiene un aviso de seguridad publicado.
+    agentUpgrade: "security",
+  },
 };
 
 export default nextConfig;

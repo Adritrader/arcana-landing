@@ -7,7 +7,18 @@ import { Icon } from "./Icon";
  * Carrusel horizontal con scroll-snap nativo (deslizable en móvil, con flechas en escritorio).
  * Sin JS sigue funcionando como una fila desplazable.
  */
-export function Carousel({ children, prevLabel, nextLabel }: { children: React.ReactNode; prevLabel: string; nextLabel: string }) {
+export function Carousel({
+  children,
+  prevLabel,
+  nextLabel,
+  note,
+}: {
+  children: React.ReactNode;
+  prevLabel: string;
+  nextLabel: string;
+  /** Nota breve que comparte fila con las flechas. */
+  note?: string;
+}) {
   const track = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -37,13 +48,16 @@ export function Carousel({ children, prevLabel, nextLabel }: { children: React.R
       <ul className="carousel__track" ref={track} tabIndex={0}>
         {children}
       </ul>
-      <div className="container carousel__nav">
-        <button type="button" className="icon-btn" onClick={() => go(-1)} disabled={edges.start} aria-label={prevLabel}>
-          <Icon name="left" size={20} />
-        </button>
-        <button type="button" className="icon-btn" onClick={() => go(1)} disabled={edges.end} aria-label={nextLabel}>
-          <Icon name="right" size={20} />
-        </button>
+      <div className="container carousel__foot">
+        {note && <p className="micro">{note}</p>}
+        <div className="carousel__nav">
+          <button type="button" className="icon-btn" onClick={() => go(-1)} disabled={edges.start} aria-label={prevLabel}>
+            <Icon name="left" size={20} />
+          </button>
+          <button type="button" className="icon-btn" onClick={() => go(1)} disabled={edges.end} aria-label={nextLabel}>
+            <Icon name="right" size={20} />
+          </button>
+        </div>
       </div>
     </div>
   );

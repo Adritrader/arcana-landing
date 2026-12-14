@@ -2,6 +2,7 @@ import { spreads, type SpreadId } from "@/config/content";
 import { fill, type Dictionary } from "@/i18n";
 import { Carousel } from "./Carousel";
 import { Icon } from "./Icon";
+import { Chapter } from "./Ornaments";
 
 /** Posición de cada carta en el mini-diagrama: [x, y, giro] en una rejilla de 120×80. */
 const layouts: Record<SpreadId, [number, number, number?][]> = {
@@ -49,11 +50,14 @@ export function Spreads({ t }: { t: Dictionary }) {
     <section id="tiradas" className="section" data-section="spreads" aria-labelledby="spreads-title">
       <div className="container">
         <div className="section__head section__head--split">
-          <h2 id="spreads-title" className="h2">{s.title}</h2>
+          <div className="section__title">
+            <Chapter n="II">{t.nav.spreads}</Chapter>
+            <h2 id="spreads-title" className="h2">{s.title}</h2>
+          </div>
           <p className="lead">{s.lead}</p>
         </div>
       </div>
-      <Carousel prevLabel={s.prev} nextLabel={s.next}>
+      <Carousel prevLabel={s.prev} nextLabel={s.next} note={s.micro}>
         {spreads.map((sp) => (
           <li key={sp.id} className={`spread${sp.tier === "plus" ? " spread--plus" : ""}`}>
             <Diagram id={sp.id} />
@@ -75,9 +79,6 @@ export function Spreads({ t }: { t: Dictionary }) {
           </li>
         ))}
       </Carousel>
-      <div className="container">
-        <p className="micro micro--center">{s.micro}</p>
-      </div>
     </section>
   );
 }

@@ -9,8 +9,8 @@ type Entry = { id: string; admin: string; uid: string; action: string; amount?: 
 
 const describe = (e: Entry) => {
   if (e.action === "dust") return `${e.amount! > 0 ? "+" : ""}${e.amount} de polvo`;
-  if (e.action === "premium") return `Arcana+ ${e.days ? `${e.days} días` : "sin caducidad"}`;
-  if (e.action === "revoke") return "Quitó Arcana+ regalado";
+  if (e.action === "premium") return `Mistique+ ${e.days ? `${e.days} días` : "sin caducidad"}`;
+  if (e.action === "revoke") return "Quitó Mistique+ regalado";
   return e.action;
 };
 

@@ -80,7 +80,7 @@ export function Users() {
       <div className="adm-row adm-filters">
         {(["all", "premium"] as const).map((f) => (
           <button key={f} className="adm-chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-            {f === "all" ? "Todos" : "Arcana+"}
+            {f === "all" ? "Todos" : "Mistique+"}
           </button>
         ))}
       </div>

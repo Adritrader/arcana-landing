@@ -12,7 +12,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
  * - Carga PostHog (sin cookies: persistencia en memoria) y GA4 (Consent Mode en "denied"
  *   hasta que el banner de consentimiento lo cambie) solo si hay claves.
  * - landing_view al cargar · landing_section_view al 50 % de cada `section[data-section]`
- * - landing_cta_click por delegación en cualquier `[data-cta]` (atributos `data-cta`, `data-store`)
+ * - landing_cta_click por delegación en cualquier `[data-cta]` (atributos `data-cta` y, en planes, `data-plan`)
  */
 export function Analytics({ lang }: { lang: string }) {
   useEffect(() => {
@@ -53,7 +53,7 @@ export function Analytics({ lang }: { lang: string }) {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as HTMLElement).closest<HTMLElement>("[data-cta]");
       if (!el) return;
-      track("landing_cta_click", { ...base, cta: el.dataset.cta, store: el.dataset.store });
+      track("landing_cta_click", { ...base, cta: el.dataset.cta, plan: el.dataset.plan });
     };
     document.addEventListener("click", onClick);
 

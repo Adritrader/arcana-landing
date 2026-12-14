@@ -7,7 +7,7 @@ import { isLocale, locales } from "@/i18n/config";
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Arcana";
+export const alt = "Mistique Tarot";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -56,7 +56,7 @@ export default async function OgImage({ params }: { params: Promise<{ lang: stri
           ))}
         </svg>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 0 0 90px", width: 720 }}>
-          <div style={{ fontSize: 30, color: "#E8CF9A", letterSpacing: 6, textTransform: "uppercase", display: "flex" }}>Arcana</div>
+          <div style={{ fontSize: 30, color: "#E8CF9A", letterSpacing: 6, textTransform: "uppercase", display: "flex" }}>Mistique Tarot</div>
           <div style={{ fontSize: 92, lineHeight: 1.02, marginTop: 24, fontFamily: "Instrument Serif", display: "flex" }}>{t.hero.title}</div>
           <div style={{ fontSize: 28, color: "#B4B0CC", marginTop: 28, display: "flex" }}>{t.hero.micro.split("·").slice(0, 2).join("·")}</div>
         </div>

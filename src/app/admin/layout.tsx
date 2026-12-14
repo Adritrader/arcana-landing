@@ -7,7 +7,7 @@ import "@/styles/globals.css";
 import "./admin.css";
 
 export const metadata: Metadata = {
-  title: "Arcana — Admin",
+  title: "Mistique — Admin",
   robots: { index: false, follow: false },
   icons: { icon: "/icon.svg" },
 };

@@ -4,7 +4,7 @@ import { htmlLang, locales } from "@/i18n/config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Arcana — Tarot",
+  title: "Mistique Tarot",
   alternates: {
     canonical: "/",
     languages: { ...Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}/`])), "x-default": "/" },

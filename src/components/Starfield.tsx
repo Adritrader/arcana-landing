@@ -1,6 +1,7 @@
 /**
  * Cielo nocturno sin imágenes ni JS: tres capas de estrellas con `box-shadow`
- * generadas de forma determinista en build (mismo HTML en cada render).
+ * generadas de forma determinista en build (mismo HTML en cada render), bruma que
+ * se desplaza, tres constelaciones y el «farol» que sigue al ratón (lo mueve `Effects`).
  */
 function rng(seed: number) {
   return () => {
@@ -28,6 +29,41 @@ const layers = [
   { cls: "stars stars--l", shadow: layer(28, 43, 0.9) },
 ];
 
+/** Constelaciones simplificadas en una caja de 160×130: estrellas y trazos (índices). */
+type Sky = { id: string; stars: [number, number][]; lines: [number, number][] };
+
+const constellations: Sky[] = [
+  {
+    id: "dipper", // Osa Mayor
+    stars: [[8, 34], [38, 28], [64, 38], [88, 52], [94, 86], [134, 92], [140, 58]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]],
+  },
+  {
+    id: "cassiopeia",
+    stars: [[8, 40], [40, 74], [72, 50], [104, 84], [140, 44]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4]],
+  },
+  {
+    id: "orion",
+    stars: [[44, 12], [112, 18], [66, 64], [80, 67], [94, 70], [48, 120], [116, 116], [78, 30]],
+    lines: [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6], [0, 7], [7, 1]],
+  },
+];
+
+function Constellation({ id, stars, lines }: Sky) {
+  const at = (i: number) => stars[i]!;
+  return (
+    <svg className={`constellation constellation--${id}`} viewBox="0 0 160 130">
+      {lines.map(([a, b], i) => (
+        <line key={i} x1={at(a)[0]} y1={at(a)[1]} x2={at(b)[0]} y2={at(b)[1]} style={{ animationDelay: `${0.4 + i * 0.25}s` }} />
+      ))}
+      {stars.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={i % 3 ? 1.6 : 2.2} style={{ animationDelay: `${i * 0.7}s` }} />
+      ))}
+    </svg>
+  );
+}
+
 export function Starfield() {
   return (
     <div className="starfield" aria-hidden="true">
@@ -37,6 +73,13 @@ export function Starfield() {
       {[0, 1, 2].map((i) => (
         <span key={i} className={`shooting shooting--${i}`} />
       ))}
+      {constellations.map((c) => (
+        <Constellation key={c.id} {...c} />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <span key={`m${i}`} className={`mist mist--${i}`} />
+      ))}
+      <span className="lantern" />
     </div>
   );
 }

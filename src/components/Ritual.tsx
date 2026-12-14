@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/i18n";
 import { HoldToReveal } from "./HoldToReveal";
 import { Icon } from "./Icon";
+import { Chapter } from "./Ornaments";
 
 export function Ritual({ t }: { t: Dictionary }) {
   const r = t.ritual;
@@ -9,6 +10,7 @@ export function Ritual({ t }: { t: Dictionary }) {
       <div className="container">
         <div className="ritual__top">
           <div className="section__head">
+            <Chapter n="I">{t.nav.ritual}</Chapter>
             <h2 id="ritual-title" className="h2">{r.title}</h2>
             <p className="lead">{r.lead}</p>
             <p className="note">

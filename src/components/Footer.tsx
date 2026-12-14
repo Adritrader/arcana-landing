@@ -2,7 +2,7 @@ import { paths, site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { LangMenu } from "./LangMenu";
-import { Logo } from "./Logo";
+import { Brand } from "./Logo";
 
 export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
   const f = t.footer;
@@ -11,10 +11,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <a href={`/${lang}/`} className="brand">
-            <Logo />
-            <span>Arcana</span>
-          </a>
+          <Brand href={`/${lang}/`} size={36} />
           <p className="footer__disclaimer">{f.disclaimer}</p>
         </div>
         <nav aria-label="Footer">

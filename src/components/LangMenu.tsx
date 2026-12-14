@@ -29,7 +29,7 @@ export function LangMenu({ current, label, variant = "menu" }: { current: Locale
 
   const onPick = (to: Locale) => {
     try {
-      localStorage.setItem("arcana_lang", to);
+      localStorage.setItem("mistique_lang", to);
     } catch {}
     track("landing_lang_change", { from: current, to });
   };

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import "@fontsource/cinzel/latin-500.css";
+import "@fontsource/cinzel/latin-600.css";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/instrument-sans/400.css";
@@ -47,8 +49,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     },
     twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
     icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
-    // Smart App Banner de iOS (brief §5). Solo si hay ID real.
-    other: site.iosAppId ? { "apple-itunes-app": `app-id=${site.iosAppId}` } : undefined,
   };
 }
 

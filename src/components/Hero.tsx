@@ -1,14 +1,44 @@
 /* eslint-disable @next/next/no-img-element */
 import { majorCard } from "@/config/content";
-import { storeUrl } from "@/config/site";
+import { appUrl, webAppHost } from "@/config/site";
 import { fill, type Dictionary } from "@/i18n";
 import { Astrolabe } from "./Astrolabe";
 import { CardArt, CardBack } from "./CardArt";
 import { FlipOnView } from "./FlipOnView";
 import { Icon } from "./Icon";
-import { StoreButtons } from "./StoreButtons";
+import { MoonChip } from "./MoonChip";
 
-export function Hero({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
+/** Motas de polvo de estrellas que suben tras el móvil: [x %, retraso s, duración s, tamaño px]. */
+const motes = [
+  [8, 0, 9, 2], [18, 3.2, 11, 1.5], [27, 6.1, 8, 2.5], [36, 1.4, 12, 1.5], [45, 4.8, 10, 2],
+  [54, 7.5, 9, 1.5], [63, 2.2, 11, 2.5], [72, 5.6, 8, 1.5], [81, 0.8, 12, 2], [90, 3.9, 10, 1.5],
+] as const;
+
+/** Titular palabra a palabra: lo que va tras la coma, en cursiva dorada (todos los idiomas siguen ese patrón). */
+function Title({ text }: { text: string }) {
+  const cut = text.indexOf(",");
+  const parts = cut > 0 ? [text.slice(0, cut + 1), text.slice(cut + 1).trim()] : [text];
+  let i = 0;
+  return (
+    <h1 id="hero-title" className="display hero__title">
+      {parts.map((part, p) => (
+        <span key={p} className={p ? "hero__accent" : undefined}>
+          {part.split(" ").map((word, k) => (
+            <span key={k}>
+              {k > 0 && " "}
+              <span className="word" style={{ "--i": i++ } as React.CSSProperties}>
+                {word}
+              </span>
+            </span>
+          ))}
+          {p === 0 && parts.length > 1 && " "}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+export function Hero({ t }: { t: Dictionary }) {
   const h = t.hero;
   return (
     <section className="hero" data-section="hero" aria-labelledby="hero-title">
@@ -19,16 +49,18 @@ export function Hero({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
       </div>
       <div className="container hero__grid">
         <div className="hero__copy">
-          <p className="eyebrow">{h.eyebrow}</p>
-          <h1 id="hero-title" className="display">{h.title}</h1>
+          <MoonChip phases={t.final.phases} template={t.final.moon} />
+          <p className="eyebrow hero__eyebrow">{h.eyebrow}</p>
+          <Title text={h.title} />
           <p className="hero__subtitle">{h.subtitle}</p>
 
-          <div className="hero__ctas" id="descargar">
-            <p className="hero__cta-label">{h.ctaStore} <Icon name="arrow" size={16} /></p>
-            <StoreButtons stores={t.stores} cta="hero_store" qrSvg={qrSvg} qrLabel={t.a11y.qr} />
-            <a className="link-cta" href={storeUrl("web", "hero_web")} data-cta="hero_web" data-store="web">
-              {h.ctaWeb} <Icon name="arrow" size={16} />
+          <div className="hero__ctas">
+            <a className="btn btn--gold btn--lg btn--aura" href={appUrl("hero")} data-cta="hero">
+              {h.cta} <Icon name="arrow" size={18} />
             </a>
+            <p className="hero__cta-note">
+              <Icon name="globe" size={16} /> {h.ctaNote}
+            </p>
           </div>
           <p className="micro">{h.micro}</p>
         </div>
@@ -36,6 +68,11 @@ export function Hero({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
         <div className="hero__visual">
           <div className="hero__astro">
             <Astrolabe />
+          </div>
+          <div className="motes" aria-hidden="true">
+            {motes.map(([x, d, s, z], i) => (
+              <span key={i} style={{ "--x": `${x}%`, "--md": `${d}s`, "--s": `${s}s`, "--z": `${z}px` } as React.CSSProperties} />
+            ))}
           </div>
           <div className="hero__cards" aria-hidden="true">
             <img src={majorCard("rws-1909", 19)} alt="" width={300} height={530} decoding="async" className="hero__card hero__card--l" />
@@ -47,6 +84,10 @@ export function Hero({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
                 <span>9:41</span>
                 <span className="phone__island" />
                 <span className="phone__icons" />
+              </div>
+              <div className="phone__url" aria-hidden="true">
+                <Icon name="lock" size={11} />
+                {webAppHost}
               </div>
               <div className="phone__app" aria-hidden="true">
                 <div className="phone__top">

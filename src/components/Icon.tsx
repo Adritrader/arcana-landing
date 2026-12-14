@@ -74,23 +74,3 @@ export function Icon({ name, size = 24, className }: { name: string; size?: numb
     </svg>
   );
 }
-
-/** Logotipos de tienda simplificados (sustituir por los badges oficiales antes de publicar). */
-export function AppleMark({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z" />
-    </svg>
-  );
-}
-
-export function PlayMark({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4-9.2-9.4z" fill="#6FD3F2" />
-      <path d="M16.5 15.1l-3.1-3.1-9.2 9.4c.4.4 1 .4 1.6.1l10.7-6.4z" fill="#F26B6B" />
-      <path d="M16.5 8.9L5.8 2.5c-.6-.4-1.2-.3-1.6.1l9.2 9.4 3.1-3.1z" fill="#7EE2A0" />
-      <path d="M20.2 11.1l-3.7-2.2-3.1 3.1 3.1 3.1 3.7-2.2c.9-.6.9-1.3 0-1.8z" fill="#F7D46A" />
-    </svg>
-  );
-}

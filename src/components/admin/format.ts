@@ -39,7 +39,7 @@ export type UserDoc = {
 export function premiumLabel(p?: Premium): string {
   if (!p?.active) return "Gratis";
   if (p.until && p.until < Date.now()) return "Caducado";
-  return p.until ? `Arcana+ hasta ${fmtDay(p.until)}` : "Arcana+ sin caducidad";
+  return p.until ? `Mistique+ hasta ${fmtDay(p.until)}` : "Mistique+ sin caducidad";
 }
 
 export const isPremiumLive = (p?: Premium) => Boolean(p?.active && (!p.until || p.until > Date.now()));

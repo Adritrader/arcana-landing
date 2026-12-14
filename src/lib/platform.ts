@@ -1,9 +1,6 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
 export type Platform = "ios" | "android" | "desktop";
 
+/** Tipo de dispositivo del visitante, solo para analítica (la app es web en todos). */
 export function detectPlatform(): Platform {
   if (typeof navigator === "undefined") return "desktop";
   const ua = navigator.userAgent;
@@ -12,14 +9,4 @@ export function detectPlatform(): Platform {
   if (/iPhone|iPad|iPod/.test(ua) || iPadOS) return "ios";
   if (/Android/.test(ua)) return "android";
   return "desktop";
-}
-
-/**
- * Devuelve `null` en el render estático y la plataforma real tras hidratar,
- * así el HTML indexado contiene ambos badges y no hay errores de hidratación.
- */
-export function usePlatform(): Platform | null {
-  const [p, setP] = useState<Platform | null>(null);
-  useEffect(() => setP(detectPlatform()), []);
-  return p;
 }

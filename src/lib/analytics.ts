@@ -16,7 +16,7 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
-    __arcanaPH?: PostHogLike;
+    __mistiquePH?: PostHogLike;
   }
 }
 
@@ -25,7 +25,7 @@ const queue: [string, Props][] = [];
 export function track(event: string, props: Props = {}) {
   if (typeof window === "undefined") return;
   if (process.env.NODE_ENV !== "production") console.debug("[analytics]", event, props);
-  const ph = window.__arcanaPH;
+  const ph = window.__mistiquePH;
   if (ph) ph.capture(event, props);
   else queue.push([event, props]);
   window.gtag?.("event", event, props);
@@ -33,7 +33,7 @@ export function track(event: string, props: Props = {}) {
 
 /** Se llama al terminar de cargar PostHog para vaciar los eventos previos. */
 export function flushQueue(ph: PostHogLike) {
-  window.__arcanaPH = ph;
+  window.__mistiquePH = ph;
   while (queue.length) {
     const [e, p] = queue.shift()!;
     ph.capture(e, p);

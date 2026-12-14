@@ -14,7 +14,7 @@ export function Stats({ t }: { t: Dictionary }) {
     { n: stats.spreads, label: t.stats.spreads },
   ];
   return (
-    <section className="stats" data-section="stats" aria-label="Arcana">
+    <section className="stats" data-section="stats" aria-label="Mistique">
       <ul className="container stats__list">
         {items.map((i) => (
           <li key={i.label}>

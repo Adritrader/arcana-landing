@@ -1,9 +1,8 @@
-import { paths } from "@/config/site";
+import { appUrl, paths } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { LangMenu } from "./LangMenu";
-import { DownloadLink } from "./DownloadLink";
-import { Logo } from "./Logo";
+import { Brand } from "./Logo";
 
 export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
   const links = [
@@ -16,10 +15,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
     <header className="topbar">
       <div className="topbar__inner">
-        <a href={`/${lang}/`} className="brand" aria-label="Arcana">
-          <Logo />
-          <span>Arcana</span>
-        </a>
+        <Brand href={`/${lang}/`} />
         <nav aria-label={t.a11y.mainNav} className="topbar__nav">
           <ul>
             {links.map((l) => (
@@ -31,7 +27,9 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
         </nav>
         <div className="topbar__actions">
           <LangMenu current={lang} label={t.a11y.language} />
-          <DownloadLink label={t.nav.download} />
+          <a className="btn btn--gold btn--sm" href={appUrl("nav")} data-cta="nav">
+            {t.nav.open}
+          </a>
         </div>
       </div>
     </header>

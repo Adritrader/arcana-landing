@@ -77,7 +77,7 @@ export function AdminApp() {
   if (session.state === "out") {
     return (
       <Gate>
-        <p className="adm-mute">Acceso solo para el equipo de Arcana.</p>
+        <p className="adm-mute">Acceso solo para el equipo de Mistique.</p>
         <button className="btn btn--gold" onClick={signIn}>
           Entrar con Google
         </button>
@@ -111,7 +111,7 @@ export function AdminApp() {
       <header className="adm-top">
         <div className="adm-brand">
           <Logo size={26} />
-          <span>Arcana</span>
+          <span>Mistique</span>
           <span className="tag tag--moon">Admin</span>
         </div>
         <nav className="adm-tabs" aria-label="Secciones">
@@ -144,7 +144,7 @@ function Gate({ children }: { children: React.ReactNode }) {
       <div className="adm-card adm-gate__card">
         <div className="adm-brand">
           <Logo size={32} />
-          <span>Arcana · Admin</span>
+          <span>Mistique · Admin</span>
         </div>
         {children}
       </div>

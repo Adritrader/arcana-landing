@@ -62,11 +62,11 @@ export function UserDetail({ uid, onClose, onChanged }: { uid: string; onClose: 
 
   const grantPremium = () => {
     const opt = PREMIUM_OPTIONS[premiumDays];
-    return run(`Arcana+ regalado (${opt.label.toLowerCase()}).`, () => actions.grantPremium(uid, opt.days));
+    return run(`Mistique+ regalado (${opt.label.toLowerCase()}).`, () => actions.grantPremium(uid, opt.days));
   };
   const revokePremium = () => {
-    if (!confirm("¿Quitar el Arcana+ regalado? Las suscripciones de pago no se tocan.")) return;
-    return run("Arcana+ regalado retirado.", () => actions.revokePremium(uid));
+    if (!confirm("¿Quitar el Mistique+ regalado? Las suscripciones de pago no se tocan.")) return;
+    return run("Mistique+ regalado retirado.", () => actions.revokePremium(uid));
   };
   const grantDust = (e: React.FormEvent) => {
     e.preventDefault();
@@ -121,7 +121,7 @@ export function UserDetail({ uid, onClose, onChanged }: { uid: string; onClose: 
             <h3 className="adm-h3">Acciones</h3>
             <div className="adm-actions">
               <div className="adm-action">
-                <span className="adm-small adm-mute">Regalar Arcana+</span>
+                <span className="adm-small adm-mute">Regalar Mistique+</span>
                 <div className="adm-row">
                   <select className="adm-input" value={premiumDays} onChange={(e) => setPremiumDays(Number(e.target.value))} aria-label="Duración">
                     {PREMIUM_OPTIONS.map((o, i) => (

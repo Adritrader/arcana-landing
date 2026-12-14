@@ -12,7 +12,7 @@ const STATS: { id: string; label: string; q: () => Query }[] = [
   { id: "users", label: "Usuarios", q: () => users },
   { id: "new7", label: "Nuevos (7 días)", q: () => query(users, where("createdAt", ">=", Date.now() - 7 * DAY)) },
   { id: "new30", label: "Nuevos (30 días)", q: () => query(users, where("createdAt", ">=", Date.now() - 30 * DAY)) },
-  { id: "premium", label: "Arcana+ activos", q: () => query(users, where("premium.active", "==", true)) },
+  { id: "premium", label: "Mistique+ activos", q: () => query(users, where("premium.active", "==", true)) },
   { id: "push", label: "Con avisos activados", q: () => query(users, where("pushEnabled", "==", true)) },
   { id: "feedback", label: "Opiniones", q: () => collection(db, "feedback") },
   { id: "purchases", label: "Compras de polvo", q: () => collection(db, "purchases") },
@@ -54,12 +54,12 @@ export function Overview() {
           </div>
         ))}
         <div className="adm-card adm-stat">
-          <span className="adm-stat__label">Conversión a Arcana+</span>
+          <span className="adm-stat__label">Conversión a Mistique+</span>
           <strong className="adm-stat__value">{conversion}</strong>
         </div>
       </div>
       <p className="adm-mute adm-small">
-        «Arcana+ activos» cuenta los perfiles con <code>premium.active</code>; una suscripción caducada sigue contando hasta que
+        «Mistique+ activos» cuenta los perfiles con <code>premium.active</code>; una suscripción caducada sigue contando hasta que
         llegue el siguiente webhook. La actividad diaria y los embudos están en PostHog / GA4.
       </p>
     </section>

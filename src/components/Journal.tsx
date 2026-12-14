@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/i18n";
 import { Icon } from "./Icon";
+import { Chapter } from "./Ornaments";
 
 /**
  * Mientras no esté la captura real (`docs/novedades.jpg` exportada a WebP en
@@ -19,6 +20,7 @@ export function Journal({ t }: { t: Dictionary }) {
     <section className="section section--ink" data-section="journal" aria-labelledby="journal-title">
       <div className="container journal">
         <div className="journal__copy">
+          <Chapter n="V">{j.eyebrow}</Chapter>
           <h2 id="journal-title" className="h2">{j.title}</h2>
           <p className="lead">{j.text}</p>
         </div>

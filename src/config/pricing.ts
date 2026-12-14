@@ -37,6 +37,8 @@ export function getPrices(locale: Locale) {
     currency,
     monthly: fmt.format(monthly),
     annual: fmt.format(annual),
+    /** Lo que costaría un año pagando mes a mes (se muestra tachado junto al anual). */
+    monthlyYear: fmt.format(monthly * 12),
     annualPerMonth: fmt.format(Math.floor((annual / 12) * 100) / 100),
     zero: fmt.format(0).replace(/[.,]00/, ""),
     savePct,

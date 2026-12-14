@@ -1,10 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 import { majorCard } from "@/config/content";
-import { storeUrl } from "@/config/site";
+import { appUrl } from "@/config/site";
 import type { Dictionary } from "@/i18n";
 import { Icon } from "./Icon";
 import { Moon } from "./Moon";
-import { StoreButtons } from "./StoreButtons";
 
 /** Cartas decorativas a los lados (solo escritorio): [carpeta, arcano]. */
 const sideCards = [
@@ -14,7 +13,7 @@ const sideCards = [
   ["marsella-1701", 21],
 ] as const;
 
-export function FinalCta({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
+export function FinalCta({ t }: { t: Dictionary }) {
   const f = t.final;
   return (
     <section className="final" data-section="final" aria-labelledby="final-title">
@@ -23,14 +22,18 @@ export function FinalCta({ t, qrSvg }: { t: Dictionary; qrSvg: string }) {
           <img key={folder} src={majorCard(folder, n)} alt="" width={300} height={530} loading="lazy" decoding="async" className={`final__card final__card--${i}`} />
         ))}
       </div>
-      <div className="container final__inner">
-        <Moon phases={f.phases} template={f.moon} />
-        <h2 id="final-title" className="display display--sm">{f.title}</h2>
-        <p className="lead">{f.text}</p>
-        <StoreButtons stores={t.stores} cta="final" qrSvg={qrSvg} qrLabel={t.a11y.qr} />
-        <a className="link-cta" href={storeUrl("web", "final_web")} data-cta="final_web" data-store="web">
-          {f.web} <Icon name="arrow" size={16} />
-        </a>
+      <div className="container">
+        {/* portal en arco: rayos que giran tras la luna de hoy */}
+        <div className="final__inner portal">
+          <span className="portal__rays" aria-hidden="true" />
+          <Moon phases={f.phases} template={f.moon} />
+          <h2 id="final-title" className="display display--sm">{f.title}</h2>
+          <p className="lead">{f.text}</p>
+          <a className="btn btn--gold btn--lg btn--aura" href={appUrl("final")} data-cta="final">
+            {f.cta} <Icon name="arrow" size={18} />
+          </a>
+          <p className="micro">{f.note}</p>
+        </div>
       </div>
     </section>
   );
