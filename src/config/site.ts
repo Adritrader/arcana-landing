@@ -7,14 +7,14 @@ import type { Locale } from "@/i18n/config";
  * De momento Mistique es solo web: todos los CTA llevan a la app web (`webAppUrl`).
  */
 export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mistique.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mistiquetarot.com").replace(/\/$/, ""),
   name: "Mistique Tarot",
   company: "VD Digital Solutions",
-  webAppUrl: (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://app.mistique.com").replace(/\/$/, ""),
-  contactEmail: "hola@mistique.com",
+  webAppUrl: (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://app.mistiquetarot.com").replace(/\/$/, ""),
+  contactEmail: "hola@mistiquetarot.com",
 };
 
-/** Dirección de la app web sin protocolo (`app.mistique.com`), para mostrarla en la página. */
+/** Dirección de la app web sin protocolo (`app.mistiquetarot.com`), para mostrarla en la página. */
 const appLocation = new URL(site.webAppUrl, site.url);
 export const webAppHost = (appLocation.host + appLocation.pathname).replace(/\/$/, "");
 

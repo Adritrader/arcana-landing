@@ -2,7 +2,7 @@
 
 Landing de **Mistique Tarot** construida a partir de `landing-page.md`.
 De momento Mistique es **solo web**: todos los CTA llevan a la app web (`NEXT_PUBLIC_WEB_APP_URL`,
-por defecto `https://app.mistique.com`). No hay enlaces a App Store ni Google Play.
+por defecto `https://app.mistiquetarot.com`). No hay enlaces a App Store ni Google Play.
 Next.js 16 (App Router) con **export estático**: genera HTML plano por idioma en `out/`,
 indexable sin JavaScript y desplegable en Firebase Hosting como el resto de la web pública.
 
@@ -57,7 +57,7 @@ firebase.json
 
 ## Pendiente antes de publicar (checklist del brief)
 
-- [ ] **Dominio de la app web** en `.env`: `NEXT_PUBLIC_WEB_APP_URL` (por defecto `https://app.mistique.com`). La app debe aceptar `utm_*` y `paywall=annual|monthly` (CTA de Mistique+).
+- [ ] **Dominio de la app web** en `.env`: `NEXT_PUBLIC_WEB_APP_URL` (por defecto `https://app.mistiquetarot.com`). La app debe aceptar `utm_*` y `paywall=annual|monthly` (CTA de Mistique+).
 - [ ] **Precios reales** en `src/config/pricing.ts` (ahora son de ejemplo) o leerlos de RevenueCat/Stripe en build.
 - [ ] **Icono**: copiar `assets/images/icon.png` a `public/` (icono, `apple-touch-icon.png` 180×180) y usarlo en `Logo.tsx`.
 - [ ] **Cartas reales**: exportar con `npm run cards` a `public/decks/` y rellenar `image` en `config/content.ts`. Rider-Waite-Smith: **solo** el escaneo de 1909. Hasta entonces se muestra una ilustración SVG propia con la paleta de cada baraja.
