@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/i18n";
-import { HoldToReveal } from "./HoldToReveal";
+import { RevealDemo } from "./RevealDemo";
 import { Icon } from "./Icon";
 import { Chapter } from "./Ornaments";
 
@@ -18,7 +18,7 @@ export function Ritual({ t }: { t: Dictionary }) {
               <span>{r.note}</span>
             </p>
           </div>
-          <HoldToReveal cardName={t.hero.cardName} holdLabel={r.demoHold} againLabel={r.demoAgain} advice={r.demoAdvice} />
+          <RevealDemo cardName={t.hero.cardName} tapLabel={r.demoTap} againLabel={r.demoAgain} advice={r.demoAdvice} />
         </div>
         <ol className="steps">
           {r.steps.map((s, i) => (

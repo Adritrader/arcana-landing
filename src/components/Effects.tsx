@@ -4,9 +4,9 @@ import { useEffect } from "react";
 
 /** Bloques que aparecen al entrar en pantalla (escalonados entre hermanos). */
 const REVEAL =
-  ".divider, .section__head, .ritual__top .demo, .step, .spread, .decks-group__head, .fan-deck, .original, .habit, .journal__copy, .stats-card, .billing, .plan, .faq-layout__head, .faq__item, .final__inner > *";
+  ".divider, .section__head, .ritual__top .demo, .step, .spread, .decks-group__head, .fan-deck, .original, .habit, .journal__copy, .journal-card, .billing, .plan, .faq-layout__head, .faq__item, .final__inner > *";
 /** Tarjetas con foco de luz que sigue al ratón. */
-const SPOT = ".step, .spread, .habit, .plan, .original, .stats-card";
+const SPOT = ".step, .spread, .habit, .plan, .original, .journal-card";
 
 /**
  * Capa de efectos progresivos. Sin JS la página se ve completa y estática; con
@@ -45,7 +45,7 @@ export function Effects() {
         el.classList.add("reveal");
       });
     }
-    document.querySelectorAll<HTMLElement>(".reveal, [data-count], .stats-card").forEach((el) => io.observe(el));
+    document.querySelectorAll<HTMLElement>(".reveal, [data-count], .journal-card").forEach((el) => io.observe(el));
     cleanups.push(() => io.disconnect());
 
     // --- foco de luz y parallax (solo ratón) ---

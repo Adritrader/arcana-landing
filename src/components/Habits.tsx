@@ -7,7 +7,7 @@ import { Chapter, MoonPhases } from "./Ornaments";
  * y llevan su propio dibujo; el resto son tarjetas simples.
  */
 function Visual({ icon }: { icon: string }) {
-  if (icon === "shield") {
+  if (icon === "flame") {
     // racha de una semana: seis días encendidos y hoy latiendo
     return (
       <div className="habit__visual habit__streak" aria-hidden="true">
@@ -43,7 +43,7 @@ export function Habits({ t }: { t: Dictionary }) {
         </div>
         <ul className="habits">
           {h.items.map((item) => {
-            const featured = item.icon === "shield" || item.icon === "moon";
+            const featured = item.icon === "flame" || item.icon === "moon";
             return (
               <li key={item.title} className={`habit${featured ? " habit--wide" : ""}`}>
                 <span className="habit__icon">
