@@ -14,8 +14,8 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | 2 | ✅ [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
 | 3 | [M3](#m3) Regla de Firestore de la newsletter | 10 min | Sin ella las altas fallan |
 | 4 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
-| 5 | [M5](#m5) Precios en Stripe: 5,99 €/mes y 39,99 €/año (✅ [M6](#m6) moneda: euros) | 10 min | La landing ya enseña esos importes y la app aún cobra otros |
-| 6 | [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
+| 5 | ✅ [M5](#m5) Precios en Stripe: 5,99 €/mes y 39,99 €/año (✅ [M6](#m6) moneda: euros) | 10 min | La landing ya enseña esos importes y la app aún cobra otros |
+| 6 | ✅ [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
 | 7 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
 | 8 | El resto | — | Por secciones, abajo |
 
@@ -57,7 +57,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 ## Stripe y precios
 
 ### M5
-- [ ] **Crear en Stripe los precios recomendados por la auditoría.**
+- [x] **Crear en Stripe los precios recomendados por la auditoría.** ✅ Hecho el 15-12-2026.
   - **La landing ya enseña:** 5,99 €/mes y 39,99 €/año (`src/config/pricing.ts`), con «Ahorra 44 %» y 7 días gratis en el anual.
   - **Qué hacer:** en Stripe (*Product catalog*) crea dos precios nuevos **en EUR**: 5,99 € mensual y 39,99 € anual. Los precios de Stripe no se editan: se crean nuevos y se archivan los viejos.
   - **Después:** pon sus IDs en `STRIPE_PRICE_MONTHLY` y `STRIPE_PRICE_YEARLY` de las functions de la app y despliega. Hasta entonces la landing y la app enseñan importes distintos.
@@ -175,7 +175,7 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
 - [ ] **Avisarme si cambias `recomputePremium`** (`functions/src/entitlements.ts`). El panel `/admin/` tiene una copia que debe dar exactamente el mismo resultado.
 
 ### M23
-- [ ] **Poner `SITE_URL` en el build de la app.**
+- [x] **Poner `SITE_URL` en el build de la app.** ✅ Comprobado el 15-12-2026: el canonical ya es `https://app.mistiquetarot.com/…`.
   - **Situación (comprobado el 15-12-2026):** las páginas de significados de `app.mistiquetarot.com` (`/es/tarot/el-loco/`…) llevan el canonical a `https://mistique.example.com/…`. Google puede no indexarlas o atribuirlas a otro dominio.
   - **Causa:** `scripts/build-seo.ts` de la app lee `SITE_URL` del entorno o de `.env`, y si no existe usa `https://mistique.example.com`.
   - **Qué:** añade `SITE_URL=https://app.mistiquetarot.com` a las variables del proyecto de la app en Vercel (y a su `.env` local), vuelve a desplegar y comprueba el canonical de una carta.

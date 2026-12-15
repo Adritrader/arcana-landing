@@ -199,7 +199,6 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 ### W25 · Los significados en el dominio principal — Optimizar (decisión estratégica)
 - [ ] **Qué pasa:** las páginas de significados (`app.mistiquetarot.com/xx/tarot/`), el contenido que más búsquedas puede atraer, viven en el subdominio de la app. Google trata los subdominios casi como sitios aparte.
 - **Arreglo:** servirlas en `mistiquetarot.com/xx/tarot/` (rewrite en Vercel o generarlas en el build de la landing). Se enlazan desde el menú, el pie y cada carta de las tiradas gratis.
-- **Antes, M23:** hoy su canonical apunta a `mistique.example.com` (falta `SITE_URL` en el build de la app).
 
 ### W26 · Prueba automática antes de cada deploy — Falta
 - [ ] Un script (o Playwright en GitHub Actions) que, para cada idioma:
@@ -220,6 +219,6 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - Auditoría estratégica (15-12-2026), lo que tocaba a la landing:
   - **Tiradas gratis sin cuenta** en los 5 idiomas: carta del día, sí o no, tres cartas y tirada del corazón, con la baraja RWS 1909 y los textos y reglas de la app (sin IA). Cada una con su URL, metadatos, JSON-LD (`WebPage` + `BreadcrumbList`) y entrada en el sitemap.
   - **Titular «sin IA»** en el hero; el CTA lleva a la carta del día gratis. FAQ de la cuenta actualizada.
-  - **Precios recomendados**: 5,99 €/mes y 39,99 €/año (falta crearlos en Stripe, M5).
+  - **Precios recomendados**: 5,99 €/mes y 39,99 €/año, ya creados en Stripe (M5).
   - **Enlaces internos**: sección de tiradas gratis en la portada, columna en el pie y enlaces de cada carta a su significado en la app.
   - **Medición**: `tool_shuffle`, `tool_reading` y CTA `tool-*` (configurarlos en GTM, M8).

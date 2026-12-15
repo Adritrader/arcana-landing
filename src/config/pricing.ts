@@ -9,7 +9,7 @@ import { htmlLang } from "@/i18n/config";
  * misma moneda, con el formato de número de cada idioma (39,99 € · €39.99 · € 39,99).
  *
  * Importes recomendados en la auditoría de diciembre de 2026: 5,99 €/mes y 39,99 €/año.
- * Mantenerlos iguales que en Stripe: hasta crear allí esos precios (docs/TAREAS-MANUALES.md, M5), la app cobra otros.
+ * Son los de Stripe (M5 de docs/TAREAS-MANUALES.md): si cambian allí, cambiarlos aquí también.
  */
 const CURRENCY = "EUR";
 const prices = { monthly: 5.99, annual: 39.99 };

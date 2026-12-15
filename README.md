@@ -73,7 +73,7 @@ vercel.json                    cabeceras HTTP
 ## Pendiente antes de publicar (checklist del brief)
 
 - [ ] **Dominio de la app web** en `.env`: `NEXT_PUBLIC_WEB_APP_URL` (por defecto `https://app.mistiquetarot.com`). La app debe aceptar `utm_*` y `paywall=annual|monthly` (CTA de Mistique+).
-- [ ] **Precios en Stripe**: la landing enseña 5,99 €/mes y 39,99 €/año (`src/config/pricing.ts`); crear esos precios en Stripe (M5 de `docs/TAREAS-MANUALES.md`).
+- [x] **Precios en Stripe**: 5,99 €/mes y 39,99 €/año, iguales en `src/config/pricing.ts` y en Stripe (M5 de `docs/TAREAS-MANUALES.md`).
 - [ ] **Capturas** de la app por idioma si se quiere sustituir las maquetas HTML (móvil del hero y diario).
 - [ ] **Datos del titular** en `owner` (`config/site.ts`): NIF, domicilio y, si es sociedad, registro. Los exige el aviso legal (art. 10 LSSI); los campos vacíos no se muestran.
 - [ ] **Revisión legal**: los textos de `content/legal/` son una base redactada para Mistique; que los revise un abogado (sobre todo desistimiento, edad mínima y transferencias).
