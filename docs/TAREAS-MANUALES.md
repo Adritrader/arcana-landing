@@ -11,7 +11,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | # | Tarea | Tiempo | Por qué primero |
 |---|---|---|---|
 | 1 | ✅ [M1](#m1) Dominio principal en Vercel | 5 min | Arregla canonical, hreflang y sitemap sin tocar código |
-| 2 | [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
+| 2 | ✅ [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
 | 3 | [M3](#m3) Regla de Firestore de la newsletter | 10 min | Sin ella las altas fallan |
 | 4 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
 | 5 | [M5](#m5) Precios y [M6](#m6) moneda | 15 min | La landing enseña USD y BRL, pero Stripe cobra en una sola moneda |
@@ -30,7 +30,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
   - **Hecho cuando:** `https://mistiquetarot.com/es/` responde 200 y `https://www.mistiquetarot.com/es/` redirige a él.
 
 ### M2
-- [ ] **Añadir las variables de Firebase.**
+- [x] **Añadir las variables de Firebase.** ✅ Hecho: comprobado el 15-12-2026 tras el despliegue `d4f414f` (`/admin/` muestra «Entrar con Google»).
   - **Dónde:** Vercel → *Settings → Environment Variables*. Añade las 6 `NEXT_PUBLIC_FIREBASE_*` con los valores de tu `.env.local`, en *Production* y *Preview*.
   - **Después:** *Deployments → Redeploy*. Las `NEXT_PUBLIC_*` se graban al compilar, así que sin redeploy no surten efecto.
   - Si quieres PostHog, añade también `NEXT_PUBLIC_POSTHOG_KEY`: desde W9 solo se carga si el visitante acepta la analítica.
