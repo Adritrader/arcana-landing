@@ -14,7 +14,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | 2 | ✅ [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
 | 3 | [M3](#m3) Regla de Firestore de la newsletter | 10 min | Sin ella las altas fallan |
 | 4 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
-| 5 | [M5](#m5) Precios y [M6](#m6) moneda | 15 min | La landing enseña USD y BRL, pero Stripe cobra en una sola moneda |
+| 5 | [M5](#m5) Precios (✅ [M6](#m6) moneda: euros) | 5 min | Los importes de la landing aún son de ejemplo |
 | 6 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
 | 7 | El resto | — | Por secciones, abajo |
 
@@ -47,7 +47,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
   - **Hecho cuando:** te das de alta con un email de prueba en `/es/newsletter/` y aparece en `/admin/#newsletter`.
 
 ### M4
-- [ ] **Autorizar el dominio en Authentication.**
+- [x] **Autorizar el dominio en Authentication.** ✅ Hecho.
   - **Dónde:** Firebase Console → *Authentication → Settings → Authorized domains*. Comprueba que están `mistiquetarot.com` y `www.mistiquetarot.com`.
   - **Por qué:** si faltan, el login de `/admin/` falla con `auth/unauthorized-domain`.
 
@@ -59,9 +59,10 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 - [ ] **Confirmar los precios reales.**
   - **Qué:** mira en Stripe (*Product catalog*) los precios de `STRIPE_PRICE_MONTHLY` y `STRIPE_PRICE_YEARLY`. Pásamelos o cámbialos en `src/config/pricing.ts`.
   - **Ahora pone (valores de ejemplo):** 4,99 €/mes y 29,99 €/año. La landing calcula con ellos el «Ahorra 50 %» y el precio tachado.
+  - **Comprueba también** que los dos precios de Stripe están creados **en EUR**: la landing ya enseña euros en todos los idiomas (M6).
 
 ### M6
-- [ ] **Decidir la moneda.** → W3
+- [x] **Decidir la moneda.** ✅ Euros en todos los idiomas (W3 hecho).
   - **Situación:** la app lee un único precio de Stripe por plan, con una sola moneda (`price.currency`). La landing enseña USD en inglés y BRL en portugués. Un brasileño vería R$ 119,90 y en la app le cobrarían en euros.
   - **Opción A (recomendada):** la misma moneda de Stripe en todos los idiomas. Lo cambio yo (W3).
   - **Opción B:** precios multimoneda en Stripe y adaptar el paywall de la app. Requiere trabajo en la app.
@@ -97,7 +98,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 ### M9
 - [ ] **Configurar Search Console.**
   - **Propiedad:** mejor de tipo *Dominio* (registro TXT en Porkbun), que cubre `mistiquetarot.com`, `www` y `app`. La meta de verificación ya está en todas las páginas por si usas *Prefijo de URL*. En ese caso, el prefijo debe ser el dominio que elijas en M1.
-  - **Sitemaps:** envía `https://mistiquetarot.com/sitemap.xml`, y también el de la app si genera uno para `/xx/tarot/`.
+  - [x] **Sitemaps:** ✅ `https://mistiquetarot.com/sitemap.xml` enviado. Falta el de la app si genera uno para `/xx/tarot/`.
   - **Indexación:** inspecciona `/es/` y solicita la indexación. Unos días después, revisa *Indexación de páginas*.
 - [ ] (Opcional) Bing Webmaster Tools: importa la propiedad desde Search Console.
 

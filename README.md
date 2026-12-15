@@ -33,7 +33,7 @@ src/
   components/                  una pieza por sección (Hero, Ritual, Spreads, Decks, Pricing, Faq…)
   config/
     site.ts                    URLs, GTM, Search Console, datos del titular, `appUrl()` con UTM
-    pricing.ts                 ÚNICA fuente de precios por moneda (EUR/USD/BRL)
+    pricing.ts                 ÚNICA fuente de precios (euros en todos los idiomas, como Stripe)
     content.ts                 tiradas y barajas (copia de shared/spreads.ts y del catálogo)
   content/legal/*.ts           textos legales por idioma (`es.ts` es la referencia)
   i18n/dictionaries/*.ts       textos; `es.ts` es la referencia y tipa al resto

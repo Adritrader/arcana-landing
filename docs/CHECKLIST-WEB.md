@@ -25,7 +25,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 |---|---|---|---|---|
 | ✅ W1 | 🔴 | Cambiar | La canonical, los hreflang y el sitemap apuntan a un dominio que redirige | M1 |
 | ✅ W2 | 🔴 | Cambiar | La imagen OG pasa por 2 redirecciones y se sirve como `application/octet-stream` | — |
-| W3 | 🔴 | Cambiar | Precios en USD y BRL, pero Stripe cobra en una sola moneda | M5, M6 |
+| ✅ W3 | 🔴 | Cambiar | Precios en USD y BRL, pero Stripe cobra en una sola moneda | M5, M6 |
 | ✅ W4 | 🟠 | Falta | `vercel.json` con cabeceras de seguridad y caché | — |
 | ✅ W5 | 🟠 | Sobra | `public/decks/`: 29 MB publicados que no usa ninguna página | — |
 | ✅ W6 | 🟠 | Falta | La raíz `/` no tiene descripción ni imagen al compartir | — |
@@ -72,7 +72,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - **Comprobar:** en el depurador de Facebook (Sharing Debugger) o en opengraph.xyz, con `/es/` y con una subpágina.
 
 ### W3 · La moneda no coincide con la que cobra Stripe — Cambiar (espera a M6)
-- [ ] **Qué pasa:** `currencyByLocale` en `src/config/pricing.ts` pone USD en inglés y BRL en portugués. La app solo tiene un precio de Stripe por plan, en una moneda (`functions/src/billing.ts` lee `price.currency`).
+- [x] **Hecho: euros en todos los idiomas, con el formato de cada uno. Los importes siguen siendo de ejemplo hasta M5.** **Qué pasa:** `currencyByLocale` en `src/config/pricing.ts` pone USD en inglés y BRL en portugués. La app solo tiene un precio de Stripe por plan, en una moneda (`functions/src/billing.ts` lee `price.currency`).
 - **Arreglo (opción A de M6):** la moneda de Stripe en todos los idiomas, con el formato numérico de cada idioma. Además, poner los precios reales de M5.
 
 ---

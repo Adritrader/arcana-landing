@@ -4,33 +4,20 @@ import { htmlLang } from "@/i18n/config";
 /**
  * ÚNICA fuente de precios de la landing (brief §3.9: no escribirlos a mano en los textos).
  *
- * Mantener sincronizado con los productos de RevenueCat / Stripe. Si en el futuro se
- * exponen por API, basta con sustituir `getPrices()` por la llamada en tiempo de build.
+ * Mistique cobra en **euros en todos los idiomas**: la app usa un único precio de Stripe por plan
+ * (`STRIPE_PRICE_MONTHLY` / `STRIPE_PRICE_YEARLY` en sus functions), así que la landing enseña esa
+ * misma moneda, con el formato de número de cada idioma (29,99 € · €29.99 · € 29,99).
  *
- * ⚠️ Valores de EJEMPLO: revisar antes de publicar.
+ * Mantener los importes iguales que en Stripe. ⚠️ Son de EJEMPLO hasta confirmarlos (docs/TAREAS-MANUALES.md, M5).
  */
-type Currency = "EUR" | "USD" | "BRL";
-
-const prices: Record<Currency, { monthly: number; annual: number }> = {
-  EUR: { monthly: 4.99, annual: 29.99 },
-  USD: { monthly: 4.99, annual: 29.99 },
-  BRL: { monthly: 19.9, annual: 119.9 },
-};
-
-/** Moneda por defecto de cada versión de la landing. */
-const currencyByLocale: Record<Locale, Currency> = {
-  es: "EUR",
-  en: "USD",
-  pt: "BRL",
-  fr: "EUR",
-  it: "EUR",
-};
+const CURRENCY = "EUR";
+const prices = { monthly: 4.99, annual: 29.99 };
 
 export const TRIAL_DAYS = 7;
 
 export function getPrices(locale: Locale) {
-  const currency = currencyByLocale[locale];
-  const { monthly, annual } = prices[currency];
+  const currency = CURRENCY;
+  const { monthly, annual } = prices;
   const fmt = new Intl.NumberFormat(htmlLang[locale], { style: "currency", currency });
   const savePct = Math.round((1 - annual / (monthly * 12)) * 100);
   return {
