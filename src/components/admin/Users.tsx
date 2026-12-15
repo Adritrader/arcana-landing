@@ -52,7 +52,7 @@ export function Users() {
 
   const onChanged = useCallback((u: UserDoc) => setRows((r) => r.map((x) => (x.id === u.id ? u : x))), []);
 
-  // Sin Cloud Functions no hay acceso a Auth: solo se puede buscar por UID
+  // Desde el navegador no se puede consultar Firebase Auth: solo se busca por UID
   // (Firebase Console → Authentication lo muestra junto al email).
   const onSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,7 +95,7 @@ export function Users() {
               <th>Plan</th>
               <th className="adm-num">Racha</th>
               <th className="adm-num">Tiradas</th>
-              <th className="adm-num">Polvo</th>
+              <th className="adm-num">Diario</th>
               <th>Alta</th>
             </tr>
           </thead>
@@ -111,7 +111,7 @@ export function Users() {
                 </td>
                 <td className="adm-num">{fmtNum(u.streak?.current)}</td>
                 <td className="adm-num">{fmtNum(u.stats?.readings)}</td>
-                <td className="adm-num">{fmtNum(u.dust)}</td>
+                <td className="adm-num">{fmtNum(u.stats?.journal)}</td>
                 <td className="adm-small">{fmtDate(u.createdAt)}</td>
               </tr>
             ))}

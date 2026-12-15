@@ -14,26 +14,28 @@ export function errorText(e: unknown): string {
   return err?.message || String(e);
 }
 
-export type Premium = { active: boolean; until?: number | null; source?: string };
+export type Premium = {
+  active: boolean;
+  until?: number | null;
+  source?: string | null;
+  plan?: "monthly" | "yearly" | null;
+  cancelAtPeriodEnd?: boolean;
+  periodEnd?: number | null;
+};
 
+/** Perfil `users/{uid}` tal como lo escribe la app (`functions/src/game.ts`, `shared/progress.ts`). */
 export type UserDoc = {
   id: string;
   displayName?: string;
+  onboarded?: boolean;
   lang?: string;
   tz?: string;
-  xp?: number;
-  dust?: number;
-  credits?: number;
   createdAt?: number;
   premium?: Premium;
-  streak?: { current: number; best: number; lastDate: string | null; shields: number };
+  streak?: { current: number; best: number; lastDate: string | null };
   stats?: { readings: number; journal: number };
-  discoveredCount?: number;
-  achievements?: string[];
+  today?: { date: string; readingsUsed: number };
   deckSelected?: string;
-  backSelected?: string;
-  pushEnabled?: boolean;
-  ledger?: { at: number; item: string; dust: number }[];
 };
 
 export function premiumLabel(p?: Premium): string {

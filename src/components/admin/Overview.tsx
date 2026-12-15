@@ -13,9 +13,7 @@ const STATS: { id: string; label: string; q: () => Query }[] = [
   { id: "new7", label: "Nuevos (7 días)", q: () => query(users, where("createdAt", ">=", Date.now() - 7 * DAY)) },
   { id: "new30", label: "Nuevos (30 días)", q: () => query(users, where("createdAt", ">=", Date.now() - 30 * DAY)) },
   { id: "premium", label: "Mistique+ activos", q: () => query(users, where("premium.active", "==", true)) },
-  { id: "push", label: "Con avisos activados", q: () => query(users, where("pushEnabled", "==", true)) },
   { id: "feedback", label: "Opiniones", q: () => collection(db, "feedback") },
-  { id: "purchases", label: "Compras de polvo", q: () => collection(db, "purchases") },
 ];
 
 export function Overview() {

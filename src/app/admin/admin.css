@@ -46,14 +46,6 @@
   background: rgba(143, 194, 154, 0.12);
   border: 1px solid rgba(143, 194, 154, 0.35);
 }
-.adm-pos {
-  color: var(--moss);
-  font-weight: 600;
-}
-.adm-neg {
-  color: var(--ember);
-  font-weight: 600;
-}
 .adm-empty {
   padding: var(--s-6) var(--s-4);
   text-align: center;
@@ -228,9 +220,6 @@ code {
 }
 .adm-input:focus-visible {
   border-color: var(--gold);
-}
-.adm-input--num {
-  width: 120px;
 }
 .adm-search {
   display: flex;

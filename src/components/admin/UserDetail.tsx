@@ -24,7 +24,6 @@ export function UserDetail({ uid, onClose, onChanged }: { uid: string; onClose: 
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [premiumDays, setPremiumDays] = useState(1);
-  const [dust, setDust] = useState("");
 
   const reload = useCallback(async () => {
     const [u, e, r] = await Promise.all([
@@ -68,17 +67,6 @@ export function UserDetail({ uid, onClose, onChanged }: { uid: string; onClose: 
     if (!confirm("¿Quitar el Mistique+ regalado? Las suscripciones de pago no se tocan.")) return;
     return run("Mistique+ regalado retirado.", () => actions.revokePremium(uid));
   };
-  const grantDust = (e: React.FormEvent) => {
-    e.preventDefault();
-    const amount = Number.parseInt(dust, 10);
-    if (!Number.isInteger(amount) || amount === 0) return setMsg({ kind: "error", text: "Escribe una cantidad (negativa para restar)." });
-    if (Math.abs(amount) > 100_000) return setMsg({ kind: "error", text: "Máximo 100 000 de una vez." });
-    return run(`${amount > 0 ? "+" : ""}${amount} de polvo de estrellas.`, async () => {
-      await actions.grantDust(uid, amount);
-      setDust("");
-    });
-  };
-
   const promo = ents.find((e) => e.id === "promo");
 
   return (
@@ -103,18 +91,15 @@ export function UserDetail({ uid, onClose, onChanged }: { uid: string; onClose: 
             <dl className="adm-dl">
               <Item k="Plan" v={<span className={`tag ${isPremiumLive(user.premium) ? "tag--plus" : "tag--free"}`}>{premiumLabel(user.premium)}</span>} />
               <Item k="Fuente" v={user.premium?.active ? user.premium.source ?? "—" : "—"} />
-              <Item k="XP" v={fmtNum(user.xp)} />
-              <Item k="Polvo" v={fmtNum(user.dust)} />
-              <Item k="Consultas guardadas" v={fmtNum(user.credits ?? 0)} />
+              <Item k="Suscripción" v={subscriptionLabel(user)} />
               <Item k="Racha" v={`${fmtNum(user.streak?.current)} (mejor ${fmtNum(user.streak?.best)})`} />
               <Item k="Último día" v={user.streak?.lastDate ?? "—"} />
+              <Item k="Consultas hoy" v={user.today ? `${fmtNum(user.today.readingsUsed)} (${user.today.date})` : "—"} />
               <Item k="Tiradas" v={fmtNum(user.stats?.readings)} />
               <Item k="Entradas de diario" v={fmtNum(user.stats?.journal)} />
-              <Item k="Cartas descubiertas" v={`${fmtNum(user.discoveredCount)} / 78`} />
-              <Item k="Logros" v={fmtNum(user.achievements?.length ?? 0)} />
               <Item k="Baraja" v={user.deckSelected ?? "—"} />
               <Item k="Idioma · zona" v={`${user.lang ?? "—"} · ${user.tz ?? "—"}`} />
-              <Item k="Avisos" v={user.pushEnabled ? "Sí" : "No"} />
+              <Item k="Bienvenida" v={user.onboarded ? "Completada" : "Pendiente"} />
               <Item k="Alta" v={fmtDate(user.createdAt)} />
             </dl>
 
@@ -140,15 +125,6 @@ export function UserDetail({ uid, onClose, onChanged }: { uid: string; onClose: 
                   )}
                 </div>
               </div>
-              <form className="adm-action" onSubmit={grantDust}>
-                <span className="adm-small adm-mute">Polvo de estrellas</span>
-                <div className="adm-row">
-                  <input className="adm-input adm-input--num" type="number" step={1} placeholder="+100" value={dust} onChange={(e) => setDust(e.target.value)} aria-label="Cantidad de polvo" />
-                  <button className="btn btn--ghost btn--sm" disabled={busy}>
-                    Aplicar
-                  </button>
-                </div>
-              </form>
             </div>
 
             <h3 className="adm-h3">Accesos premium</h3>
@@ -181,29 +157,21 @@ export function UserDetail({ uid, onClose, onChanged }: { uid: string; onClose: 
               <p className="adm-mute adm-small">Ninguna.</p>
             )}
 
-            <h3 className="adm-h3">Movimientos de polvo</h3>
-            {user.ledger?.length ? (
-              <ul className="adm-list">
-                {user.ledger.slice(0, 15).map((l, i) => (
-                  <li key={i}>
-                    <span className={l.dust >= 0 ? "adm-pos" : "adm-neg"}>
-                      {l.dust > 0 ? "+" : ""}
-                      {l.dust}
-                    </span>{" "}
-                    {l.item}
-                    <span className="adm-mute adm-small"> · {fmtDate(l.at)}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="adm-mute adm-small">Ninguno.</p>
-            )}
             <p className="adm-mute adm-small">Las preguntas de las tiradas y el diario son privados y no se muestran aquí.</p>
           </>
         )}
       </div>
     </dialog>
   );
+}
+
+/** Plan de pago y renovación, tal como los guarda `recomputePremium`. */
+function subscriptionLabel(u: UserDoc): string {
+  const p = u.premium;
+  if (!p?.active || !p.plan) return "—";
+  const plan = p.plan === "yearly" ? "Anual" : "Mensual";
+  if (!p.periodEnd) return plan;
+  return `${plan} · ${p.cancelAtPeriodEnd ? "termina" : "se renueva"} el ${fmtDay(p.periodEnd)}`;
 }
 
 function Item({ k, v }: { k: string; v: React.ReactNode }) {
