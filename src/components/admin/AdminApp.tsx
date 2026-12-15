@@ -7,6 +7,7 @@ import { Logo } from "@/components/Logo";
 import { auth, db, firebaseConfigured } from "@/lib/firebase";
 import { AuditLog } from "./AuditLog";
 import { Feedback } from "./Feedback";
+import { Newsletter } from "./Newsletter";
 import { Overview } from "./Overview";
 import { Users } from "./Users";
 import { errorText } from "./format";
@@ -15,6 +16,7 @@ const TABS = [
   { id: "resumen", label: "Resumen" },
   { id: "usuarios", label: "Usuarios" },
   { id: "opiniones", label: "Opiniones" },
+  { id: "newsletter", label: "Newsletter" },
   { id: "registro", label: "Registro" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -92,7 +94,7 @@ export function AdminApp() {
           <strong>{session.user.email}</strong> no tiene permisos de administración.
         </p>
         <p className="adm-mute adm-small">
-          Añade este email a <code>isAdmin()</code> en <code>arcana/firestore.rules</code> y despliega las reglas.
+          Añade este email a <code>isAdmin()</code> en <code>firestore.rules</code> (repo de la app) y despliega las reglas.
         </p>
         <div className="adm-row">
           <button className="btn btn--ghost btn--sm" onClick={() => check(session.user)}>
@@ -132,6 +134,7 @@ export function AdminApp() {
         {tab === "resumen" && <Overview />}
         {tab === "usuarios" && <Users />}
         {tab === "opiniones" && <Feedback />}
+        {tab === "newsletter" && <Newsletter />}
         {tab === "registro" && <AuditLog />}
       </main>
     </div>

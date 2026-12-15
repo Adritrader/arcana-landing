@@ -5,7 +5,7 @@ import { auth, db } from "@/lib/firebase";
 
 /**
  * Escrituras del panel. El proyecto está en el plan Spark (sin Cloud Functions), así que
- * se hacen desde el navegador y `arcana/firestore.rules` limita qué puede tocar un admin.
+ * se hacen desde el navegador y `firestore.rules` (repo de la app) limita qué puede tocar un admin.
  */
 
 type Source = "stripe" | "app_store" | "play_store" | "promo";
@@ -16,7 +16,7 @@ const userRef = (uid: string) => doc(db, "users", uid);
 const log = (uid: string, entry: Record<string, unknown>) =>
   addDoc(collection(db, "adminLog"), { admin: auth.currentUser?.email ?? "", uid, at: Date.now(), ...entry });
 
-/** Copia de `recomputePremium` (arcana/functions/src/entitlements.ts): debe dar el mismo resultado. */
+/** Copia de `recomputePremium` (repo de la app, `functions/src/entitlements.ts`): debe dar el mismo resultado. */
 async function recomputePremium(uid: string) {
   const snaps = await getDocs(collection(db, "users", uid, "entitlements"));
   const now = Date.now();

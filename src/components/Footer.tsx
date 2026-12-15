@@ -1,10 +1,12 @@
-import { paths, site } from "@/config/site";
+import { meaningsUrl, site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
-import { LangMenu } from "./LangMenu";
+import { pageUrl } from "@/i18n/pages";
+import { CookieSettingsButton } from "./CookieBanner";
+import { LangMenu, type LangPaths } from "./LangMenu";
 import { Brand } from "./Logo";
 
-export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
+export function Footer({ lang, t, alternates }: { lang: Locale; t: Dictionary; alternates?: LangPaths }) {
   const f = t.footer;
   const year = new Date().getFullYear();
   return (
@@ -14,15 +16,28 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
           <Brand href={`/${lang}/`} size={36} />
           <p className="footer__disclaimer">{f.disclaimer}</p>
         </div>
-        <nav aria-label="Footer">
+        <nav aria-label={f.product}>
+          <p className="footer__title">{f.product}</p>
           <ul className="footer__links">
-            <li><a href={paths.meanings(lang)}>{f.meanings}</a></li>
-            <li><a href={paths.terms(lang)}>{f.terms}</a></li>
-            <li><a href={paths.privacy(lang)}>{f.privacy}</a></li>
-            <li><a href={`mailto:${site.contactEmail}`}>{f.contact}</a></li>
+            <li><a href={meaningsUrl(lang)}>{f.meanings}</a></li>
+            <li><a href={pageUrl("newsletter", lang)}>{f.newsletter}</a></li>
+            <li><a href={pageUrl("contact", lang)}>{f.contact}</a></li>
           </ul>
         </nav>
-        <LangMenu current={lang} label={t.a11y.language} variant="list" />
+        <nav aria-label={f.legalTitle}>
+          <p className="footer__title">{f.legalTitle}</p>
+          <ul className="footer__links">
+            <li><a href={pageUrl("terms", lang)}>{f.terms}</a></li>
+            <li><a href={pageUrl("privacy", lang)}>{f.privacy}</a></li>
+            <li><a href={pageUrl("cookies", lang)}>{f.cookies}</a></li>
+            <li><a href={pageUrl("legal", lang)}>{f.legal}</a></li>
+            <li><CookieSettingsButton label={f.cookieSettings} className="footer__btn" /></li>
+          </ul>
+        </nav>
+        <div>
+          <p className="footer__title">{t.a11y.language}</p>
+          <LangMenu current={lang} label={t.a11y.language} variant="list" paths={alternates} />
+        </div>
       </div>
       <div className="container footer__bottom">
         <p>© {year} {site.company}</p>

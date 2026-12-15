@@ -1,11 +1,12 @@
 "use client";
 
 /**
- * Misma analítica que la app (`src/services/analytics.ts`): PostHog + GA4.
- * Ambos son opcionales: si no hay clave en el entorno, `track` no hace nada.
+ * Eventos de la landing a PostHog (si hay clave) y al `dataLayer` de Google Tag Manager, que los
+ * reenvía a GA4 u otras etiquetas según lo configurado en GTM y el consentimiento del usuario.
  *
  * Eventos (brief §6):
  *  landing_view · landing_cta_click · landing_section_view · landing_faq_open · landing_lang_change
+ *  newsletter_signup · contact_mailto
  */
 
 type Props = Record<string, string | number | boolean | undefined>;
@@ -28,7 +29,7 @@ export function track(event: string, props: Props = {}) {
   const ph = window.__mistiquePH;
   if (ph) ph.capture(event, props);
   else queue.push([event, props]);
-  window.gtag?.("event", event, props);
+  window.dataLayer?.push({ event, ...props });
 }
 
 /** Se llama al terminar de cargar PostHog para vaciar los eventos previos. */

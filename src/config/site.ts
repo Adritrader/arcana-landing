@@ -12,18 +12,35 @@ export const site = {
   company: "VD Digital Solutions",
   webAppUrl: (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://app.mistiquetarot.com").replace(/\/$/, ""),
   contactEmail: "hola@mistiquetarot.com",
+  /** Contenedor de Google Tag Manager. `NEXT_PUBLIC_GTM_ID=""` lo desactiva (p. ej. en local). */
+  gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-WBM7DNJF",
+  /** Meta `google-site-verification` de Google Search Console. */
+  googleVerification: "NT-5HSfZlo3KEzjMHBc2Xigghl-i0o_0HugdoZp6Ah4",
 };
+
+/**
+ * Datos del titular para el aviso legal (art. 10 LSSI) y la política de privacidad.
+ * Rellenar antes de lanzar: los campos vacíos no se muestran en la página.
+ */
+export const owner = {
+  name: site.company,
+  /** NIF o CIF. */
+  taxId: "",
+  /** Domicilio (calle, número, CP, ciudad, país). */
+  address: "",
+  /** Datos del Registro Mercantil, si es una sociedad. */
+  registry: "",
+};
+
+/** Fecha de la última revisión de los textos legales (AAAA-MM-DD). */
+export const legalUpdated = "2026-12-15";
 
 /** Dirección de la app web sin protocolo (`app.mistiquetarot.com`), para mostrarla en la página. */
 const appLocation = new URL(site.webAppUrl, site.url);
 export const webAppHost = (appLocation.host + appLocation.pathname).replace(/\/$/, "");
 
-/** Rutas ya existentes en la web pública (índice SEO de `npm run seo` y páginas legales). */
-export const paths = {
-  meanings: (l: Locale) => `/${l}/tarot/`,
-  terms: (l: Locale) => `/${l}/terminos/`,
-  privacy: (l: Locale) => `/${l}/privacidad/`,
-};
+/** Significados de las cartas: páginas SEO que publica la app web (`npm run seo` en el repo de la app). */
+export const meaningsUrl = (l: Locale) => `${site.webAppUrl}/${l}/tarot/`;
 
 /**
  * Enlace a la app web. Cada CTA lleva su propio `utm_content` para unir el embudo

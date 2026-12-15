@@ -9,8 +9,11 @@ import "@fontsource/instrument-sans/500.css";
 import "@fontsource/instrument-sans/600.css";
 import "@/styles/globals.css";
 import { site } from "@/config/site";
+import { CookieBanner } from "@/components/CookieBanner";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales } from "@/i18n/config";
+import { pageUrl } from "@/i18n/pages";
 
 export const dynamicParams = false;
 
@@ -49,15 +52,23 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     },
     twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
     icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
+    verification: { google: site.googleVerification },
   };
 }
 
 export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
+  const t = getDictionary(lang);
   return (
     <html lang={htmlLang[lang]} dir="ltr">
-      <body>{children}</body>
+      <head>
+        <GoogleTagManager />
+      </head>
+      <body>
+        {children}
+        <CookieBanner t={t.consent} policyHref={pageUrl("cookies", lang)} />
+      </body>
     </html>
   );
 }

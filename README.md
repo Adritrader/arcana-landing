@@ -4,7 +4,8 @@ Landing de **Mistique Tarot** construida a partir de `landing-page.md`.
 De momento Mistique es **solo web**: todos los CTA llevan a la app web (`NEXT_PUBLIC_WEB_APP_URL`,
 por defecto `https://app.mistiquetarot.com`). No hay enlaces a App Store ni Google Play.
 Next.js 16 (App Router) con **export estático**: genera HTML plano por idioma en `out/`,
-indexable sin JavaScript y desplegable en Firebase Hosting como el resto de la web pública.
+indexable sin JavaScript. Producción está en **Vercel** (se despliega solo al hacer push a `main`);
+`firebase.json` sigue listo por si se prefiere Firebase Hosting.
 
 ```bash
 npm install
@@ -23,15 +24,18 @@ src/
     (root)/page.tsx            /  → redirige a /es/ /en/ /pt/ /fr/ /it/ (elección guardada o idioma del navegador)
     [lang]/layout.tsx          <html lang>, metadata, hreflang + x-default
     [lang]/page.tsx            las 12 secciones + JSON-LD (WebApplication + FAQPage)
+    [lang]/[page]/page.tsx     términos, privacidad, cookies, aviso legal, newsletter y contacto
     [lang]/opengraph-image.tsx imagen OG 1200×630 por idioma (generada en build)
     sitemap.ts · robots.ts
   components/                  una pieza por sección (Hero, Ritual, Spreads, Decks, Pricing, Faq…)
   config/
-    site.ts                    URLs (landing y app web), `appUrl()` con UTM, rutas legales
+    site.ts                    URLs, GTM, Search Console, datos del titular, `appUrl()` con UTM
     pricing.ts                 ÚNICA fuente de precios por moneda (EUR/USD/BRL)
     content.ts                 tiradas y barajas (copia de shared/spreads.ts y del catálogo)
+  content/legal/*.ts           textos legales por idioma (`es.ts` es la referencia)
   i18n/dictionaries/*.ts       textos; `es.ts` es la referencia y tipa al resto
-  lib/                         analytics, fase lunar, tipo de dispositivo (solo analítica)
+  i18n/pages.ts                rutas traducidas de las páginas secundarias (/es/terminos/, /en/terms/…)
+  lib/                         analytics, consentimiento, newsletter, fase lunar, tipo de dispositivo
   styles/globals.css           tokens "Observatorio" (colors.ts, Radii, Space)
 scripts/check-i18n.ts
 firebase.json
@@ -59,12 +63,54 @@ firebase.json
 
 - [ ] **Dominio de la app web** en `.env`: `NEXT_PUBLIC_WEB_APP_URL` (por defecto `https://app.mistiquetarot.com`). La app debe aceptar `utm_*` y `paywall=annual|monthly` (CTA de Mistique+).
 - [ ] **Precios reales** en `src/config/pricing.ts` (ahora son de ejemplo) o leerlos de RevenueCat/Stripe en build.
-- [ ] **Icono**: copiar `assets/images/icon.png` a `public/` (icono, `apple-touch-icon.png` 180×180) y usarlo en `Logo.tsx`.
 - [ ] **Cartas reales**: exportar con `npm run cards` a `public/decks/` y rellenar `image` en `config/content.ts`. Rider-Waite-Smith: **solo** el escaneo de 1909. Hasta entonces se muestra una ilustración SVG propia con la paleta de cada baraja.
 - [ ] **Capturas** de la app por idioma (diario/estadísticas) si se quiere sustituir la tarjeta HTML de la sección 8.
-- [ ] Rutas legales en `config/site.ts` (`/es/terminos/`, `/es/privacidad/`) y email de contacto.
-- [ ] `NEXT_PUBLIC_SITE_URL` y verificar eventos en PostHog.
-- [ ] Banner de consentimiento: GA4 arranca con Consent Mode en `denied`; hay que llamar a `gtag('consent','update',…)` cuando el usuario acepte. PostHog va sin cookies (persistencia en memoria).
+- [ ] **Datos del titular** en `owner` (`config/site.ts`): NIF, domicilio y, si es sociedad, registro. Los exige el aviso legal (art. 10 LSSI); los campos vacíos no se muestran.
+- [ ] **Revisión legal**: los textos de `content/legal/` son una base redactada para Mistique; que los revise un abogado (sobre todo desistimiento, edad mínima y transferencias).
+- [ ] **GA4 dentro de GTM** (ver «Analítica») y comprobar en *Vista previa* de GTM que respeta el consentimiento.
+- [ ] **Regla de Firestore de la newsletter** desplegada y variables `NEXT_PUBLIC_FIREBASE_*` en Vercel (ver «Newsletter»).
+- [ ] **Consentimiento en la app web**: la app usa GA4 y PostHog con cookies; debería leer la cookie `mistique_consent` (compartida en `.mistiquetarot.com`) y no medir hasta que haya `a: true`.
+
+## Analítica: Google Tag Manager y cookies
+
+- **GTM** (`GTM-WBM7DNJF`, en `site.gtmId`; `NEXT_PUBLIC_GTM_ID` lo cambia o, vacío, lo desactiva) se carga en el `<head>`
+  de todas las páginas desde `components/GoogleTagManager.tsx`, solo en builds de producción.
+- **Consent Mode v2**: todo empieza en `denied`. El banner (`components/CookieBanner.tsx`) guarda la elección 12 meses en la
+  cookie `mistique_consent` (`{"v":1,"a":analítica,"m":publicidad}`) y llama a `gtag('consent','update',…)`. «Rechazar» está
+  al mismo nivel que «Aceptar». Se reabre desde «Configurar cookies» en el pie o en la política de cookies.
+- **GA4** se configura **en GTM**, no en el código: etiqueta *Google tag* con el ID de medición (`G-…`) y, para los eventos de
+  la landing, una etiqueta *GA4 Event* con activador *Evento personalizado* (`landing_.*|newsletter_signup|contact_mailto`, regex).
+  `track()` los deja en el `dataLayer` con sus parámetros como variables de capa de datos.
+- `consent_update` llega también al `dataLayer` por si alguna etiqueta lo necesita.
+- **Search Console**: la meta `google-site-verification` está en `/` y en todas las páginas (`site.googleVerification`).
+
+## Páginas legales, newsletter y contacto
+
+Rutas por idioma en `i18n/pages.ts`; textos de interfaz en los diccionarios (`footer`, `consent`, `pages`) y textos legales en
+`content/legal/<idioma>.ts` (formato en `content/legal/types.ts`: `[texto](@privacy)` enlaza a otra página, `**negrita**`,
+`{email}`/`{company}`/`{site}`/`{app}` salen de `config/site.ts`). Al cambiarlos, actualizar `legalUpdated` en `config/site.ts`.
+
+- **Contacto**: sin servidor. El formulario abre el correo del usuario con asunto y mensaje preparados para `site.contactEmail`.
+- **Newsletter**: el formulario crea un documento en la colección `newsletter` de Firestore (SDK *lite*, cargado solo al enviar).
+  Las altas se ven, se exportan a CSV y se dan de baja en `/admin/#newsletter`. Necesita esta regla en `firestore.rules`
+  (repo de la app) y desplegarla con `firebase deploy --only firestore:rules`:
+
+  ```
+  match /newsletter/{id} {
+    allow read, delete: if isAdmin();
+    allow create: if request.resource.data.keys().hasOnly(['email', 'lang', 'source', 'consent', 'at'])
+      && request.resource.data.keys().hasAll(['email', 'lang', 'source', 'consent', 'at'])
+      && request.resource.data.email is string
+      && request.resource.data.email.size() <= 254
+      && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+      && request.resource.data.lang in ['es', 'en', 'pt', 'fr', 'it']
+      && request.resource.data.source == 'landing'
+      && request.resource.data.consent == true
+      && request.resource.data.at == request.time;
+  }
+  ```
+
+  Mientras falte la regla (o las variables de Firebase en Vercel), el formulario muestra un error con el email de contacto.
 
 ## Integración con el repo de la app
 
@@ -75,16 +121,16 @@ firebase.json
 
 ## Panel de administración (`/admin/`)
 
-Página cliente (no indexada) conectada al proyecto Firebase `arcana-tarot-dc21a`, el mismo que la app.
-El proyecto está en el plan **Spark** (sin Cloud Functions): el panel lee y escribe directamente en
-Firestore y `arcana/firestore.rules` limita qué puede tocar. Admin = email de Google incluido en
-`isAdmin()` de esas reglas.
+Página cliente (no indexada) conectada al mismo proyecto Firebase que la app (el ID del proyecto
+no se puede renombrar). El panel lee y escribe directamente en Firestore y `firestore.rules`
+(repo de la app) limita qué puede tocar. Admin = email de Google incluido en `isAdmin()` de esas reglas.
 
 | Pestaña | Qué hace |
 |---|---|
 | Resumen | Usuarios totales, altas 7/30 días, Mistique+ activos, avisos, opiniones, compras |
 | Usuarios | Lista paginada (filtro Mistique+), abrir por UID, ficha con perfil, accesos premium, últimas tiradas y movimientos de polvo. Acciones: regalar/quitar Mistique+ (`promo`) y sumar/restar polvo |
 | Opiniones | Colección `feedback` por tipo, marcar leída |
+| Newsletter | Altas de `newsletter`, descarga en CSV (sin repetidos) y baja |
 | Registro | `adminLog`: quién hizo qué desde el panel |
 
 Escrituras en `src/components/admin/actions.ts` (copia `recomputePremium` de las functions: mantenerlas iguales).
@@ -93,9 +139,9 @@ cuentas: eso se hace en Firebase Console → Authentication.
 
 Puesta en marcha:
 
-1. `.env.local` con las variables `NEXT_PUBLIC_FIREBASE_*` (ver `.env.example`).
+1. `.env.local` con las variables `NEXT_PUBLIC_FIREBASE_*` (ver `.env.example`) y las mismas en Vercel → *Settings → Environment Variables* (sin ellas `/admin/` y la newsletter no funcionan en producción).
 2. Firebase Console → Authentication → Sign-in method: activar **Google**, y en *Authorized domains* añadir el dominio donde se publique la landing.
-3. Nuevo admin: añadir su email en `isAdmin()` de `arcana/firestore.rules` y, desde `arcana/`, `firebase deploy --only firestore:rules`.
+3. Nuevo admin: añadir su email en `isAdmin()` de `firestore.rules` y, desde el repo de la app, `firebase deploy --only firestore:rules`.
 
 ## Pruebas A/B (PostHog)
 
@@ -106,5 +152,5 @@ mantener el HTML por defecto y aplicar la variante solo tras hidratar.
 ## Rendimiento
 
 Todo es HTML estático; JS mínimo (React + pequeños componentes cliente). PostHog se carga de
-forma diferida y solo si hay clave. Si hace falta bajar peso, quitar pesos de fuente sin usar
+forma diferida y solo si hay clave; GTM, de forma asíncrona. Si hace falta bajar peso, quitar pesos de fuente sin usar
 en `app/[lang]/layout.tsx`.

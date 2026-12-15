@@ -1,21 +1,23 @@
-import { appUrl, paths } from "@/config/site";
+import { appUrl, meaningsUrl } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
-import { LangMenu } from "./LangMenu";
+import { LangMenu, type LangPaths } from "./LangMenu";
 import { Brand } from "./Logo";
 
-export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
+/** `alternates`: la misma página en cada idioma (por defecto, la portada). */
+export function Header({ lang, t, alternates }: { lang: Locale; t: Dictionary; alternates?: LangPaths }) {
+  const home = `/${lang}/`;
   const links = [
-    { href: "#ritual", label: t.nav.ritual },
-    { href: "#tiradas", label: t.nav.spreads },
-    { href: "#barajas", label: t.nav.decks },
-    { href: "#plus", label: t.nav.plus },
-    { href: paths.meanings(lang), label: t.nav.meanings },
+    { href: `${home}#ritual`, label: t.nav.ritual },
+    { href: `${home}#tiradas`, label: t.nav.spreads },
+    { href: `${home}#barajas`, label: t.nav.decks },
+    { href: `${home}#plus`, label: t.nav.plus },
+    { href: meaningsUrl(lang), label: t.nav.meanings },
   ];
   return (
     <header className="topbar">
       <div className="topbar__inner">
-        <Brand href={`/${lang}/`} />
+        <Brand href={home} />
         <nav aria-label={t.a11y.mainNav} className="topbar__nav">
           <ul>
             {links.map((l) => (
@@ -26,7 +28,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
           </ul>
         </nav>
         <div className="topbar__actions">
-          <LangMenu current={lang} label={t.a11y.language} />
+          <LangMenu current={lang} label={t.a11y.language} paths={alternates} />
           <a className="btn btn--gold btn--sm" href={appUrl("nav")} data-cta="nav">
             {t.nav.open}
           </a>

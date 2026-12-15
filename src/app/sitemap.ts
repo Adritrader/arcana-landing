@@ -1,20 +1,30 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { htmlLang, locales } from "@/i18n/config";
+import { pageKeys, pageUrl } from "@/i18n/pages";
 
 export const dynamic = "force-static";
 
 /**
- * Sitemap de la landing con alternates hreflang.
- * Si las páginas de cartas ya generan su propio `sitemap.xml` en `scripts/build-seo.ts`,
- * renombrar este a `sitemap-landing.xml` y referenciarlo desde un sitemap índice.
+ * Sitemap de la landing (portada y páginas secundarias) con alternates hreflang.
+ * Las páginas de significados viven en la app web, que publica su propio sitemap.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(locales.map((l) => [htmlLang[l], `${site.url}/${l}/`]));
-  return locales.map((l) => ({
+  const home = Object.fromEntries(locales.map((l) => [htmlLang[l], `${site.url}/${l}/`]));
+  const pages = locales.map((l) => ({
     url: `${site.url}/${l}/`,
-    changeFrequency: "weekly",
+    changeFrequency: "weekly" as const,
     priority: l === "es" ? 1 : 0.9,
-    alternates: { languages },
+    alternates: { languages: home },
   }));
+  const sub = pageKeys.flatMap((key) => {
+    const languages = Object.fromEntries(locales.map((l) => [htmlLang[l], `${site.url}${pageUrl(key, l)}`]));
+    return locales.map((l) => ({
+      url: `${site.url}${pageUrl(key, l)}`,
+      changeFrequency: "monthly" as const,
+      priority: key === "newsletter" || key === "contact" ? 0.5 : 0.3,
+      alternates: { languages },
+    }));
+  });
+  return [...pages, ...sub];
 }

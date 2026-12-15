@@ -5,11 +5,25 @@ import { locales, localeNames, htmlLang, type Locale } from "@/i18n/config";
 import { track } from "@/lib/analytics";
 import { Icon } from "./Icon";
 
+/** Ruta de la misma página en cada idioma. */
+export type LangPaths = Record<Locale, string>;
+
 /**
  * Selector de idioma con enlaces reales (rastreables y funcionales sin JS).
  * Guarda la elección para que la raíz `/` no vuelva a redirigir por idioma del navegador.
+ * `paths` lleva a la misma página en el otro idioma; sin él, a la portada.
  */
-export function LangMenu({ current, label, variant = "menu" }: { current: Locale; label: string; variant?: "menu" | "list" }) {
+export function LangMenu({
+  current,
+  label,
+  variant = "menu",
+  paths,
+}: {
+  current: Locale;
+  label: string;
+  variant?: "menu" | "list";
+  paths?: LangPaths;
+}) {
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -37,7 +51,7 @@ export function LangMenu({ current, label, variant = "menu" }: { current: Locale
   const items = locales.map((l) => (
     <li key={l}>
       <a
-        href={`/${l}/`}
+        href={paths?.[l] ?? `/${l}/`}
         hrefLang={htmlLang[l]}
         lang={htmlLang[l]}
         aria-current={l === current ? "page" : undefined}

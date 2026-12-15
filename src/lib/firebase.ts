@@ -3,23 +3,15 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { firebaseConfig } from "./firebaseConfig";
 
 /**
- * Mismo proyecto Firebase que la app (`arcana/src/lib/firebase.ts`). Solo lo usa el
- * panel `/admin/`; la landing pública no carga Firebase (la analítica va por GA4/PostHog
- * en `components/Analytics.tsx`, con Consent Mode).
+ * Mismo proyecto Firebase que la app (repo de la app, `src/lib/firebase.ts`). Solo lo usa el
+ * panel `/admin/`. La newsletter usa una instancia ligera aparte (`lib/newsletter.ts`) y la
+ * analítica va por Google Tag Manager (`components/GoogleTagManager.tsx`), con Consent Mode.
  */
-const config = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
+export { firebaseConfigured } from "./firebaseConfig";
 
-export const firebaseConfigured = Boolean(config.apiKey && config.projectId);
-
-export const app = getApps().length ? getApp() : initializeApp(config);
+export const app = getApps().some((a) => a.name === "[DEFAULT]") ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);

@@ -6,11 +6,11 @@ import { detectPlatform } from "@/lib/platform";
 
 const PH_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const PH_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com";
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 /**
- * - Carga PostHog (sin cookies: persistencia en memoria) y GA4 (Consent Mode en "denied"
- *   hasta que el banner de consentimiento lo cambie) solo si hay claves.
+ * - Carga PostHog solo si hay clave (sin cookies: persistencia en memoria).
+ * - Google Analytics se configura dentro de Google Tag Manager (`GoogleTagManager.tsx`), con
+ *   Consent Mode: los eventos de `track` llegan a GTM por el `dataLayer`.
  * - landing_view al cargar · landing_section_view al 50 % de cada `section[data-section]`
  * - landing_cta_click por delegación en cualquier `[data-cta]` (atributos `data-cta` y, en planes, `data-plan`)
  */
@@ -30,21 +30,6 @@ export function Analytics({ lang }: { lang: string }) {
         posthog.register({ surface: "landing", lang });
         flushQueue(posthog);
       });
-    }
-
-    if (GA_ID && !window.gtag) {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag() {
-        // eslint-disable-next-line prefer-rest-params
-        window.dataLayer!.push(arguments);
-      };
-      window.gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied" });
-      window.gtag("js", new Date());
-      window.gtag("config", GA_ID, { send_page_view: false });
-      const s = document.createElement("script");
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-      document.head.appendChild(s);
     }
 
     track("landing_view", { ...base, ...getUtm(), referrer: document.referrer || undefined });

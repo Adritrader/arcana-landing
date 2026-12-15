@@ -9,7 +9,8 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: { ...Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}/`])), "x-default": "/" },
   },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
+  verification: { google: site.googleVerification },
 };
 
 export default function RootRedirectLayout({ children }: { children: React.ReactNode }) {
