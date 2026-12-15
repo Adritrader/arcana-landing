@@ -98,7 +98,6 @@ const es = {
       solesio: { name: "Piamontés — Solesio", detail: "1865" },
       paris: { name: "Parisino", detail: "c. 1600" },
     },
-    cardAlt: "La Estrella, baraja {deck}",
     starName: "La Estrella",
     originals: "Dibujadas para Mistique",
     historic: "Barajas históricas",
@@ -283,6 +282,12 @@ const es = {
       note: "Se abrirá tu aplicación de correo con el mensaje preparado. Si no se abre, escríbenos a {email}.",
       direct: "O escríbenos directamente a",
     },
+  },
+  notFound: {
+    title: "Esta página no existe",
+    text: "Puede que el enlace esté mal escrito o que la página se haya movido.",
+    home: "Volver al inicio",
+    meanings: "Ver los significados de las cartas",
   },
   root: {
     title: "Mistique Tarot",

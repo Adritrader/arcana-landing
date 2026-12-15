@@ -16,6 +16,8 @@ const VERSION = 1;
 const MAX_AGE = 60 * 60 * 24 * 365;
 /** Evento de ventana que abre el panel de cookies desde cualquier botón. */
 export const OPEN_EVENT = "mistique:cookies";
+/** Evento de ventana al guardar una elección (`detail`: `Consent`), para la analítica que no va por GTM. */
+export const CHANGE_EVENT = "mistique:consent";
 
 export type Consent = { analytics: boolean; marketing: boolean };
 
@@ -46,6 +48,7 @@ export function saveConsent(c: Consent) {
   document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(value))}; max-age=${MAX_AGE}; path=/; samesite=lax${cookieDomain()}${secure}`;
   applyConsent(c);
   if (!c.analytics) clearAnalyticsCookies();
+  window.dispatchEvent(new CustomEvent<Consent>(CHANGE_EVENT, { detail: c }));
 }
 
 /** Comunica la elección a Google (Consent Mode) y deja un evento en el dataLayer para GTM. */

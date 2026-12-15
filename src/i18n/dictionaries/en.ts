@@ -95,7 +95,6 @@ const en: Dictionary = {
       solesio: { name: "Piedmontese — Solesio", detail: "1865" },
       paris: { name: "Parisian", detail: "c. 1600" },
     },
-    cardAlt: "The Star, {deck} deck",
     starName: "The Star",
     originals: "Drawn for Mistique",
     historic: "Historical decks",
@@ -280,6 +279,12 @@ const en: Dictionary = {
       note: "Your email app will open with the message ready. If it doesn't, write to us at {email}.",
       direct: "Or write to us directly at",
     },
+  },
+  notFound: {
+    title: "This page doesn’t exist",
+    text: "The link may be mistyped, or the page may have moved.",
+    home: "Back to home",
+    meanings: "See the card meanings",
   },
   root: {
     title: "Mistique Tarot",

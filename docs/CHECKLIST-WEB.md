@@ -1,0 +1,217 @@
+# Checklist de la web — Mistique Tarot (landing)
+
+Auditoría del 15-12-2026 sobre el código (`main`, commit `53577c1`) y sobre producción (`www.mistiquetarot.com`).
+Los marcados con ✅ ya están hechos.
+Cada punto dice qué pasa, dónde y cómo se arregla. Las tareas que tienes que hacer tú están en
+[TAREAS-MANUALES.md](TAREAS-MANUALES.md) (`M#`).
+
+**Prioridad:**
+- 🔴 crítico: SEO, vista previa al compartir o lo que paga el usuario
+- 🟠 alta
+- 🟡 media
+- ⚪ baja
+
+**Tipo:**
+- **Falta:** no existe
+- **Sobra:** se puede quitar
+- **Cambiar:** está mal o desfasado
+- **Optimizar:** funciona, pero puede ir mejor
+
+Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una `M#` esperan a tu decisión.
+
+## Resumen
+
+| ID | Prioridad | Tipo | Qué | Depende de |
+|---|---|---|---|---|
+| W1 | 🔴 | Cambiar | La canonical, los hreflang y el sitemap apuntan a un dominio que redirige | M1 |
+| ✅ W2 | 🔴 | Cambiar | La imagen OG pasa por 2 redirecciones y se sirve como `application/octet-stream` | — |
+| W3 | 🔴 | Cambiar | Precios en USD y BRL, pero Stripe cobra en una sola moneda | M5, M6 |
+| ✅ W4 | 🟠 | Falta | `vercel.json` con cabeceras de seguridad y caché | — |
+| ✅ W5 | 🟠 | Sobra | `public/decks/`: 29 MB publicados que no usa ninguna página | — |
+| ✅ W6 | 🟠 | Falta | La raíz `/` no tiene descripción ni imagen al compartir | — |
+| ✅ W7 | 🟠 | Falta | Las subpáginas (legal, newsletter, contacto) no tienen `og:image` | — |
+| ✅ W8 | 🟠 | Falta | La página 404 es la de Next por defecto: en inglés, sin estilos y sin enlaces | — |
+| ✅ W9 | 🟠 | Cambiar | PostHog se carga sin pedir consentimiento (si se activa su clave) | — |
+| W10 | 🟡 | Falta | Protección antispam de la newsletter | — |
+| W11 | 🟡 | Cambiar | La política de privacidad no nombra la herramienta de newsletter | M16 |
+| ✅ W12 | 🟡 | Cambiar | README desfasado | — |
+| ✅ W13 | 🟡 | Cambiar | `docs/landing-page.md` (brief original) promete funciones que ya no existen | — |
+| ✅ W14 | 🟡 | Sobra | `firebase.json` y `npm run deploy:web` (producción está en Vercel) | — |
+| ✅ W15 | 🟡 | Sobra | Iconos sin usar: `shield` y `bell` | — |
+| ✅ W16 | 🟡 | Cambiar | Textos `ogAlt` y `cardAlt` sin usar: `alt` sin traducir o vacíos | — |
+| ✅ W17 | 🟡 | Optimizar | Fuentes sin precarga: el título del hero cambia de fuente al cargar | — |
+| W18 | ⚪ | Optimizar | El formulario de contacto depende de tener un programa de correo | — |
+| ✅ W19 | ⚪ | Falta | JSON-LD `Organization` con logo y redes (`sameAs`) | M19 |
+| W20 | ⚪ | Falta | Sección de testimonios | M20 |
+| W21 | ⚪ | Optimizar | Capturas reales de la app en vez de maquetas | M21 |
+| W22 | ⚪ | Falta | `manifest.ts` | — |
+| W23 | ⚪ | Optimizar | Medir con PageSpeed Insights tras W1–W8 | — |
+| W24 | ⚪ | Falta | Core Web Vitals reales (Speed Insights) | — |
+| W25 | ⚪ | Optimizar | Los significados de las cartas viven en el subdominio de la app | — |
+| W26 | ⚪ | Falta | Prueba automática antes de cada deploy | — |
+
+---
+
+## 🔴 Crítico
+
+### W1 · La canonical apunta a un dominio que redirige — Cambiar
+- [ ] **Qué pasa:** `https://mistiquetarot.com/es/` responde con 308 a `https://www.mistiquetarot.com/es/`. Pero el HTML publicado declara como canonical, hreflang, `og:url`, sitemap y `robots.txt` las URL **sin** `www`. Google recibe una canonical que redirige y tiene que adivinar cuál es la buena.
+- **Arreglo:**
+  - Con la opción A de M1 (sin `www` como principal), no hay que tocar código.
+  - Con la opción B (`www`): cambiar el valor por defecto de `site.url` en `src/config/site.ts` y `.env.example` a `https://www.mistiquetarot.com`, o definir `NEXT_PUBLIC_SITE_URL` en Vercel.
+- **Comprobar:** `curl -s https://<dominio>/es/ | grep canonical` debe dar la misma URL que responde 200.
+
+### W2 · La imagen para compartir no se sirve como imagen — Cambiar
+- [x] **Hecho: PNG estáticos en `public/og/` (`npm run og`).** **Qué pasa:** la `og:image` de `/es/` hace este recorrido:
+  1. `mistiquetarot.com/es/opengraph-image?…` → 308
+  2. `www…/es/opengraph-image?…` → 308 (barra final)
+  3. `/es/opengraph-image/?…` → 200 con `Content-Type: application/octet-stream` (142 KB)
+
+  WhatsApp, Facebook o LinkedIn pueden no mostrar la vista previa. El export estático genera el archivo sin extensión. `firebase.json` le ponía `image/png`, pero Vercel no lee ese archivo.
+- **Arreglo (recomendado):** generar en el build un PNG estático por idioma (`public/og/<lang>.png`, mismo diseño que `src/app/[lang]/opengraph-image.tsx`) y enlazarlo en `openGraph.images`. Los archivos con extensión no sufren la redirección de la barra final y Vercel los sirve como `image/png`.
+- **Comprobar:** en el depurador de Facebook (Sharing Debugger) o en opengraph.xyz, con `/es/` y con una subpágina.
+
+### W3 · La moneda no coincide con la que cobra Stripe — Cambiar (espera a M6)
+- [ ] **Qué pasa:** `currencyByLocale` en `src/config/pricing.ts` pone USD en inglés y BRL en portugués. La app solo tiene un precio de Stripe por plan, en una moneda (`functions/src/billing.ts` lee `price.currency`).
+- **Arreglo (opción A de M6):** la moneda de Stripe en todos los idiomas, con el formato numérico de cada idioma. Además, poner los precios reales de M5.
+
+---
+
+## 🟠 Alta
+
+### W4 · Cabeceras de seguridad y caché en Vercel — Falta
+- [x] **Hecho: `vercel.json`.** **Qué pasa:** producción solo envía `Strict-Transport-Security`. Las imágenes (`/cards/*.webp`, 106 en la portada) van con `max-age=0, must-revalidate`, así que cada visita vuelve a preguntar por todas.
+- **Arreglo:** crear `vercel.json` con:
+  - **Para todo:**
+    - `X-Content-Type-Options: nosniff`
+    - `Referrer-Policy: strict-origin-when-cross-origin`
+    - `X-Frame-Options: DENY`
+    - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+  - **Caché:** `/cards/*`, `/icon.svg` y `/apple-touch-icon.png` con `Cache-Control: public, max-age=2592000` (30 días; no llevan hash, así que no `immutable`).
+  - **Admin:** `/admin/*` con `X-Robots-Tag: noindex`.
+  - **Más adelante:** una CSP, primero en modo `Report-Only`, porque GTM carga scripts de terceros.
+
+### W5 · `public/decks/` pesa 29 MB y no se usa — Sobra
+- [x] **Hecho: movido a `assets/decks/`.** **Qué pasa:** son los escaneos completos de las 4 barajas históricas (319 archivos). Solo sirven de origen para `npm run cards:landing`, que genera las miniaturas de `public/cards/` (2,5 MB). Ninguna página los carga, pero se publican: el despliegue pesa 42 MB en vez de unos 13.
+- **Arreglo:**
+  - Mover la carpeta a `assets/decks/` (fuera de `public/`).
+  - Cambiar la ruta en `scripts/landing-cards.ts`.
+  - Actualizar los comentarios de `src/config/content.ts`.
+
+### W6 · La raíz `/` no tiene descripción ni vista previa — Falta
+- [x] **Hecho.** **Qué pasa:** `mistiquetarot.com` es lo que más se va a compartir. Su HTML solo tiene `<title>Mistique Tarot</title>`: ni `description`, ni `og:*`, ni `twitter:*`. Se comparte como un enlace pelado.
+- **Arreglo:** en `src/app/(root)/layout.tsx`, añadir `description`, `openGraph` (título, descripción, URL e imagen de W2) y `twitter`.
+
+### W7 · Las subpáginas no tienen imagen al compartir — Falta
+- [x] **Hecho.** **Qué pasa:** `src/app/[lang]/[page]/page.tsx` define su propio `openGraph` sin `images`. En Next, el `openGraph` del hijo sustituye entero al del padre, así que términos, privacidad, cookies, aviso legal, newsletter y contacto se comparten sin imagen.
+- **Arreglo:** añadir `images` con la imagen del idioma (W2).
+
+### W8 · Página 404 propia — Falta
+- [x] **Hecho: `app/global-not-found.tsx`.** **Qué pasa:** `out/404.html` es la página por defecto de Next («404: This page could not be found.»): en inglés, sin estilos y sin enlaces. Además, enlaces viejos como `/es/tarot/` (que ahora vive en la app) caen ahí.
+- **Arreglo:** hay tres raíces de layout (`(root)`, `[lang]` y `admin`), así que hace falta `app/global-not-found.tsx`. Es experimental: hay que activarlo con `experimental.globalNotFound` (ver `node_modules/next/dist/docs/app/api-reference/file-conventions/not-found.md`) y comprobar que funciona con `output: "export"`.
+- **Contenido:**
+  - estilo de la marca
+  - mensaje corto en los 5 idiomas
+  - enlaces a `/es/`, `/en/`…
+  - enlace a los significados de la app
+
+### W9 · PostHog sin consentimiento — Cambiar
+- [x] **Hecho.** **Qué pasa:** `src/components/Analytics.tsx` inicia PostHog en cuanto existe `NEXT_PUBLIC_POSTHOG_KEY`, sin mirar la cookie `mistique_consent`. La política de cookies lo clasifica como analítica. Hoy no está activo en producción (la clave no está en Vercel), pero lo estaría en cuanto se añada.
+- **Arreglo:**
+  - Iniciar PostHog solo si `readConsent()?.a` es `true`, y escuchar el cambio de consentimiento para iniciarlo más tarde.
+  - Al revocar el consentimiento, llamar a `posthog.opt_out_capturing()`.
+  - Archivos: `src/lib/consent.ts` y `Analytics.tsx`.
+
+---
+
+## 🟡 Media
+
+### W10 · Antispam de la newsletter — Falta
+- [ ] **Qué pasa:** la regla de Firestore valida la forma del documento, pero cualquiera puede crear miles de altas con un script; el campo trampa (honeypot) solo frena a los bots simples.
+- **Arreglo (recomendado):** una Cloud Function `subscribe` en la app (que ya tiene functions) con límite por IP y deduplicación por email. La landing llamaría a esa función en vez de escribir en Firestore.
+- **Alternativa:** Firebase App Check. Pero exigirlo en Firestore afecta también a la app, que tendría que integrarlo antes.
+
+### W11 · La política de privacidad no nombra la herramienta de envío — Cambiar (espera a M16)
+- [ ] Cuando elijas herramienta, añadirla como encargado del tratamiento (y la transferencia internacional, si la hay) en `src/content/legal/*.ts` (5 idiomas), y actualizar `legalUpdated`.
+- Lo mismo con lo que decidas en M7 y M8 sobre GA4.
+
+### W12 · README desfasado — Cambiar
+- [x] **Hecho.** **Líneas que ya no son ciertas:**
+  - **l.16:** `deploy:web` (Firebase) como despliegue. Producción es Vercel, que despliega solo al hacer push a `main`.
+  - **l.51:** demo de «mantener pulsada»; ahora se revela con un toque (`RevealDemo`).
+  - **l.66:** «Cartas reales: exportar con `npm run cards`…»; ya hecho.
+  - **l.67:** «Capturas… diario/estadísticas»; la sección ahora es una maqueta del diario.
+  - **l.115–120:** «Integración con el repo de la app» habla de Firebase Hosting.
+  - **l.130–131:** la tabla del admin menciona avisos, compras, polvo y «sumar/restar polvo», que ya no existen.
+- Añadir una sección «Despliegue (Vercel)» y enlazar estos dos documentos.
+
+### W13 · El brief original promete cosas que no existen — Cambiar
+- [x] **Hecho: aviso de documento histórico.** **Qué pasa:** `docs/landing-page.md` (331 líneas) habla de App Store y Google Play, «mantén pulsada» con campana, escudos lunares, misiones, logros, polvo de estrellas y «Sin registro». Si alguien (o una IA) lo toma como referencia, volverán a la web.
+- **Arreglo:** aviso al principio («documento histórico; la fuente de verdad son los diccionarios y la app») o actualizarlo.
+
+### W14 · Restos de Firebase Hosting — Sobra
+- [x] **Hecho: borrados (siguen en el historial de git).** **Qué pasa:** `firebase.json`, el script `deploy:web` de `package.json` y el comentario de `next.config.ts` («se despliega en Firebase Hosting») describen un despliegue que no se usa.
+- **Arreglo:** borrarlos, o dejarlos documentados como alternativa. En los dos casos, las cabeceras útiles pasan a `vercel.json` (W4).
+
+### W15 · Iconos sin usar — Sobra
+- [x] **Hecho.** Quitar `shield` y `bell` de `src/components/Icon.tsx`: son restos de los escudos y de la campana.
+
+### W16 · Textos alternativos sin usar — Cambiar
+- [x] **Hecho: `ogAlt` se usa; `cardAlt` sobraba (los abanicos ya tienen `aria-label`).** **`meta.ogAlt`:** no se usa. El `alt` de la imagen OG está fijo en «Mistique Tarot» en `src/app/[lang]/opengraph-image.tsx`. Usar el del idioma.
+- [ ] **`decks.cardAlt`:** no se usa. Las cartas de `Decks.tsx` llevan `alt=""`. Si son informativas, usar «La Estrella, baraja {deck}»; si son decorativas, borrar la clave en los 5 diccionarios.
+
+### W17 · Precarga de fuentes — Optimizar
+- [x] **Hecho: `src/styles/fonts.ts`.** **Qué pasa:** las 7 fuentes (Cinzel, Instrument Serif y Sans, vía `@fontsource`) se declaran en CSS sin precarga. El título del hero sale primero con la fuente del sistema y luego cambia, lo que puede causar saltos (CLS) y retrasar el LCP.
+- **Arreglo:** `next/font/local` con los mismos `woff2`, que añade precarga y `size-adjust` automáticos (leer antes la guía en `node_modules/next/dist/docs`). Como mínimo, `<link rel="preload">` para Instrument Serif 400 y Sans 400.
+
+---
+
+## ⚪ Baja
+
+### W18 · Contacto sin programa de correo — Optimizar
+- [ ] **Qué pasa:** el formulario abre `mailto:`. En un ordenador sin programa de correo configurado no pasa nada (el email se ve al lado, así que no es un bloqueo).
+- **Arreglo:** guardarlo en Firestore (`contact`) con una pestaña en `/admin/`, o pasar por la misma función de W10.
+
+### W19 · Datos estructurados de la marca — Falta
+- [x] **Hecho, salvo las redes: rellenar `site.social` cuando existan (M19).** Hoy solo hay `WebApplication` y `FAQPage` en `src/app/[lang]/page.tsx`. Añadir `Organization` con `logo`, `url`, `contactPoint` y `sameAs` con las redes de M19, y los iconos de redes en el pie.
+
+### W20 · Testimonios — Falta
+- [ ] Sección con reseñas reales (M20). `aggregateRating` (comentado en `page.tsx`) solo con datos verificables.
+
+### W21 · Capturas reales — Optimizar
+- [ ] Si llegan capturas por idioma (M21): sustituir las maquetas HTML del móvil del hero y del diario. Usar `webp` o `avif` con `width` y `height` para no causar saltos. Las maquetas actuales pesan menos, así que solo merece la pena si las capturas venden más.
+
+### W22 · Manifest — Falta
+- [ ] `app/manifest.ts` con nombre, iconos y `theme_color`. Valor bajo: la PWA es la app, no la landing.
+
+### W23 · Medir rendimiento — Optimizar
+- [ ] Pasar PageSpeed Insights (móvil) tras W1–W8. Objetivo: LCP < 2,5 s y CLS < 0,1.
+- **Datos de hoy en `/es/`:**
+  - HTML: 296 KB (39 KB con brotli)
+  - JS: 8 archivos, 602 KB sin comprimir; casi todo es React y el runtime de Next, normal en este stack
+  - CSS: 63 KB
+  - Imágenes: 106, todas con `loading="lazy"` salvo las 2 del hero
+  - Fuentes: 24 archivos (412 KB), pero el navegador solo descarga las que necesita
+
+### W24 · Core Web Vitals reales — Falta
+- [ ] Vercel Speed Insights da datos de usuarios reales. Comprobar antes cómo encaja con el banner de cookies.
+
+### W25 · Los significados en el dominio principal — Optimizar (decisión estratégica)
+- [ ] **Qué pasa:** las páginas de significados (`app.mistiquetarot.com/xx/tarot/`), el contenido que más búsquedas puede atraer, viven en el subdominio de la app. Google trata los subdominios casi como sitios aparte.
+- **Arreglo:** servirlas en `mistiquetarot.com/xx/tarot/` (rewrite en Vercel o generarlas en el build de la landing). Hoy solo se enlazan desde el menú y el pie.
+
+### W26 · Prueba automática antes de cada deploy — Falta
+- [ ] Un script (o Playwright en GitHub Actions) que, para cada idioma:
+  - abra la página y compruebe que no hay errores en la consola
+  - compruebe que el banner de cookies acepta y rechaza
+  - compruebe que todos los CTA van a `app.mistiquetarot.com`
+  - compruebe que la canonical responde 200
+- Así se evita romper producción sin darse cuenta, porque cada push a `main` despliega.
+
+---
+
+## Ya hecho (para no repetirlo)
+
+- `06354e0`: páginas legales, newsletter, contacto, banner de cookies con Consent Mode v2, GTM y Search Console.
+- `b3c9cdc`: la landing ya no promete lo que la app no tiene. Revelar con un toque, 1 consulta gratis al día, cuenta obligatoria y diario real.
+- `53577c1`: el panel `/admin/` recalcula Mistique+ igual que la app y ya no muestra polvo, XP, logros ni avisos.

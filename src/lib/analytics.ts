@@ -21,14 +21,16 @@ declare global {
   }
 }
 
+/** Eventos guardados (solo en memoria) hasta que PostHog cargue, si se acepta la analítica. */
 const queue: [string, Props][] = [];
+const MAX_QUEUE = 50;
 
 export function track(event: string, props: Props = {}) {
   if (typeof window === "undefined") return;
   if (process.env.NODE_ENV !== "production") console.debug("[analytics]", event, props);
   const ph = window.__mistiquePH;
   if (ph) ph.capture(event, props);
-  else queue.push([event, props]);
+  else if (queue.length < MAX_QUEUE) queue.push([event, props]);
   window.dataLayer?.push({ event, ...props });
 }
 

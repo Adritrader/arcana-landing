@@ -95,7 +95,6 @@ const pt: Dictionary = {
       solesio: { name: "Piemontês — Solesio", detail: "1865" },
       paris: { name: "Parisiense", detail: "c. 1600" },
     },
-    cardAlt: "A Estrela, baralho {deck}",
     starName: "A Estrela",
     originals: "Desenhados para o Mistique",
     historic: "Baralhos históricos",
@@ -280,6 +279,12 @@ const pt: Dictionary = {
       note: "Seu app de e-mail vai abrir com a mensagem pronta. Se não abrir, escreva para {email}.",
       direct: "Ou escreva diretamente para",
     },
+  },
+  notFound: {
+    title: "Esta página não existe",
+    text: "O link pode estar errado ou a página pode ter mudado de lugar.",
+    home: "Voltar ao início",
+    meanings: "Ver os significados das cartas",
   },
   root: {
     title: "Mistique Tarot",

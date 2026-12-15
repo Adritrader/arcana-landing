@@ -95,7 +95,6 @@ const it: Dictionary = {
       solesio: { name: "Piemontese — Solesio", detail: "1865" },
       paris: { name: "Parigino", detail: "c. 1600" },
     },
-    cardAlt: "La Stella, mazzo {deck}",
     starName: "La Stella",
     originals: "Disegnati per Mistique",
     historic: "Mazzi storici",
@@ -280,6 +279,12 @@ const it: Dictionary = {
       note: "Si aprirà la tua app di posta con il messaggio pronto. Se non si apre, scrivici a {email}.",
       direct: "Oppure scrivici direttamente a",
     },
+  },
+  notFound: {
+    title: "Questa pagina non esiste",
+    text: "Il link potrebbe essere sbagliato o la pagina potrebbe essere stata spostata.",
+    home: "Torna alla home",
+    meanings: "Vedi i significati delle carte",
   },
   root: {
     title: "Mistique Tarot",

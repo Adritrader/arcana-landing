@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "npx serve out",
     "check:i18n": "tsx scripts/check-i18n.ts",
-    "deploy:web": "next build && firebase deploy --only hosting",
-    "cards:landing": "tsx scripts/landing-cards.ts"
+    "cards:landing": "tsx scripts/landing-cards.ts",
+    "og": "tsx scripts/og-images.tsx"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.3.1",

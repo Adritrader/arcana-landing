@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+import type { PostHog } from "posthog-js";
 import { flushQueue, getUtm, track } from "@/lib/analytics";
+import { CHANGE_EVENT, readConsent, type Consent } from "@/lib/consent";
 import { detectPlatform } from "@/lib/platform";
 
 const PH_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const PH_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com";
 
 /**
- * - Carga PostHog solo si hay clave (sin cookies: persistencia en memoria).
+ * - Carga PostHog solo si hay clave **y** se ha aceptado la analítica en el banner (la política de cookies
+ *   lo cuenta como analítica). Persistencia en memoria, sin cookies. Si se retira el consentimiento, deja de medir.
  * - Google Analytics se configura dentro de Google Tag Manager (`GoogleTagManager.tsx`), con
  *   Consent Mode: los eventos de `track` llegan a GTM por el `dataLayer`.
  * - landing_view al cargar · landing_section_view al 50 % de cada `section[data-section]`
@@ -19,7 +22,13 @@ export function Analytics({ lang }: { lang: string }) {
     const platform = detectPlatform();
     const base = { lang, platform };
 
-    if (PH_KEY) {
+    let ph: PostHog | null = null;
+    let loading = false;
+    const startPosthog = () => {
+      if (!PH_KEY) return;
+      if (ph) return ph.opt_in_capturing();
+      if (loading) return;
+      loading = true;
       import("posthog-js").then(({ default: posthog }) => {
         posthog.init(PH_KEY, {
           api_host: PH_HOST,
@@ -28,9 +37,16 @@ export function Analytics({ lang }: { lang: string }) {
           autocapture: false,
         });
         posthog.register({ surface: "landing", lang });
+        ph = posthog;
         flushQueue(posthog);
       });
-    }
+    };
+    const onConsent = (e: Event) => {
+      if ((e as CustomEvent<Consent>).detail.analytics) startPosthog();
+      else ph?.opt_out_capturing();
+    };
+    if (readConsent()?.analytics) startPosthog();
+    window.addEventListener(CHANGE_EVENT, onConsent);
 
     track("landing_view", { ...base, ...getUtm(), referrer: document.referrer || undefined });
 
@@ -77,6 +93,7 @@ export function Analytics({ lang }: { lang: string }) {
     });
 
     return () => {
+      window.removeEventListener(CHANGE_EVENT, onConsent);
       document.removeEventListener("click", onClick);
       io.disconnect();
     };

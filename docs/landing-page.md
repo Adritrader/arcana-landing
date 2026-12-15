@@ -1,5 +1,10 @@
 # Landing page — Mistique
 
+> **Documento histórico (brief original).** Varias cosas de aquí ya no existen en el producto ni deben volver
+> a la web: apps de App Store y Google Play, «mantén pulsada» la carta con campana, escudos lunares, misiones,
+> niveles, logros, polvo de estrellas y «sin registro». La fuente de verdad son los diccionarios
+> (`src/i18n/dictionaries/`) y la app. Lo pendiente está en `docs/CHECKLIST-WEB.md`.
+
 Brief completo para diseñar y construir la landing de **Mistique — tarot diario**: objetivo, estructura sección a sección, textos listos para usar, dirección visual, SEO y medición.
 
 ---

@@ -16,6 +16,8 @@ export const site = {
   gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-WBM7DNJF",
   /** Meta `google-site-verification` de Google Search Console. */
   googleVerification: "NT-5HSfZlo3KEzjMHBc2Xigghl-i0o_0HugdoZp6Ah4",
+  /** Perfiles en redes (URL completas). Salen en el JSON-LD `Organization` (`sameAs`). */
+  social: [] as string[],
 };
 
 /**
@@ -31,6 +33,12 @@ export const owner = {
   /** Datos del Registro Mercantil, si es una sociedad. */
   registry: "",
 };
+
+/**
+ * Imagen para compartir de cada idioma (1200×630). La genera `npm run og` en `public/og/` como PNG
+ * estático: con extensión, el hosting la sirve como `image/png` y sin redirecciones.
+ */
+export const ogImage = (l: Locale, alt: string) => ({ url: `/og/${l}.png`, width: 1200, height: 630, type: "image/png", alt });
 
 /** Fecha de la última revisión de los textos legales (AAAA-MM-DD). */
 export const legalUpdated = "2026-12-15";

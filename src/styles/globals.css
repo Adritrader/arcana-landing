@@ -46,10 +46,11 @@
   --measure: 640px;
   --gutter: 20px;
 
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* `--font-*` los pone `next/font` (src/styles/fonts.ts) en <html>; sin ellos (admin), las de @fontsource. */
+  --serif: var(--font-serif, "Instrument Serif"), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-sans, "Instrument Sans"), system-ui, -apple-system, "Segoe UI", sans-serif;
   /* capitales romanas para marca, antetítulos y numerales */
-  --caps: "Cinzel", "Trajan Pro", Georgia, serif;
+  --caps: var(--font-caps, "Cinzel"), "Trajan Pro", Georgia, serif;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;

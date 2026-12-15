@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { site } from "@/config/site";
+import { ogImage, site } from "@/config/site";
+import { dictionaries } from "@/i18n";
 import { htmlLang, locales } from "@/i18n/config";
+
+// `/` es lo que más se comparte: lleva la descripción y la imagen de la versión por defecto (español).
+const t = dictionaries.es.meta;
+const image = ogImage("es", t.ogAlt);
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Mistique Tarot",
+  title: t.title,
+  description: t.description,
+  applicationName: site.name,
+  openGraph: { type: "website", url: "/", siteName: site.name, title: t.title, description: t.description, locale: htmlLang.es, images: [image] },
+  twitter: { card: "summary_large_image", title: t.title, description: t.description, images: [image] },
   alternates: {
     canonical: "/",
     languages: { ...Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}/`])), "x-default": "/" },

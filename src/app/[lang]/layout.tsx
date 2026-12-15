@@ -1,14 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import "@fontsource/cinzel/latin-500.css";
-import "@fontsource/cinzel/latin-600.css";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource/instrument-sans/400.css";
-import "@fontsource/instrument-sans/500.css";
-import "@fontsource/instrument-sans/600.css";
 import "@/styles/globals.css";
-import { site } from "@/config/site";
+import { fontVariables } from "@/styles/fonts";
+import { ogImage, site } from "@/config/site";
 import { CookieBanner } from "@/components/CookieBanner";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { getDictionary } from "@/i18n";
@@ -34,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const t = getDictionary(lang);
   const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}/`]));
   languages["x-default"] = "/";
+  const image = ogImage(lang, t.meta.ogAlt);
 
   return {
     metadataBase: new URL(site.url),
@@ -49,8 +44,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       description: t.meta.description,
       locale: htmlLang[lang].replace("-", "_"),
       alternateLocale: locales.filter((l) => l !== lang).map((l) => htmlLang[l].replace("-", "_")),
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: [image] },
     icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
     verification: { google: site.googleVerification },
   };
@@ -61,7 +57,7 @@ export default async function LangLayout({ children, params }: { children: React
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
   return (
-    <html lang={htmlLang[lang]} dir="ltr">
+    <html lang={htmlLang[lang]} dir="ltr" className={fontVariables}>
       <head>
         <GoogleTagManager />
       </head>

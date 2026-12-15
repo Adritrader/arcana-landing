@@ -1,11 +1,13 @@
 # Mistique Tarot — Landing (Next.js)
 
-Landing de **Mistique Tarot** construida a partir de `landing-page.md`.
+Landing de **Mistique Tarot**. Partió del brief `docs/landing-page.md`, que hoy es solo histórico: la fuente de
+verdad son los diccionarios y la app. Lo pendiente está en `docs/CHECKLIST-WEB.md` (código) y
+`docs/TAREAS-MANUALES.md` (paneles, cuentas y temas legales).
 De momento Mistique es **solo web**: todos los CTA llevan a la app web (`NEXT_PUBLIC_WEB_APP_URL`,
 por defecto `https://app.mistiquetarot.com`). No hay enlaces a App Store ni Google Play.
 Next.js 16 (App Router) con **export estático**: genera HTML plano por idioma en `out/`,
-indexable sin JavaScript. Producción está en **Vercel** (se despliega solo al hacer push a `main`);
-`firebase.json` sigue listo por si se prefiere Firebase Hosting.
+indexable sin JavaScript. Producción está en **Vercel**: cada push a `main` se despliega solo. Las cabeceras
+HTTP (seguridad y caché) están en `vercel.json`.
 
 ```bash
 npm install
@@ -13,7 +15,8 @@ cp .env.example .env.local   # rellenar URLs y analítica
 npm run dev                  # http://localhost:3000/es/
 npm run build                # genera out/
 npm run check:i18n           # mismas claves y marcadores en los 5 idiomas
-npm run deploy:web           # build + firebase deploy --only hosting
+npm run og                   # regenera public/og/<idioma>.png (si cambian los textos del hero)
+npm run cards:landing        # regenera public/cards/ desde assets/decks/
 ```
 
 ## Estructura
@@ -25,7 +28,7 @@ src/
     [lang]/layout.tsx          <html lang>, metadata, hreflang + x-default
     [lang]/page.tsx            las 12 secciones + JSON-LD (WebApplication + FAQPage)
     [lang]/[page]/page.tsx     términos, privacidad, cookies, aviso legal, newsletter y contacto
-    [lang]/opengraph-image.tsx imagen OG 1200×630 por idioma (generada en build)
+    global-not-found.tsx       404 de todo el sitio, en el idioma de la URL
     sitemap.ts · robots.ts
   components/                  una pieza por sección (Hero, Ritual, Spreads, Decks, Pricing, Faq…)
   config/
@@ -37,8 +40,12 @@ src/
   i18n/pages.ts                rutas traducidas de las páginas secundarias (/es/terminos/, /en/terms/…)
   lib/                         analytics, consentimiento, newsletter, fase lunar, tipo de dispositivo
   styles/globals.css           tokens "Observatorio" (colors.ts, Radii, Space)
-scripts/check-i18n.ts
-firebase.json
+  styles/fonts.ts              fuentes con next/font/local (precarga y respaldo ajustado)
+assets/decks/                  escaneos originales de las barajas (no se publican)
+public/cards/                  arcanos mayores ligeros para la landing (`npm run cards:landing`)
+public/og/                     imagen para compartir por idioma (`npm run og`)
+scripts/                       check-i18n, landing-cards, og-images
+vercel.json                    cabeceras HTTP
 ```
 
 ## Qué cubre del brief
@@ -48,7 +55,7 @@ firebase.json
 | §2–3 Secciones y textos | 12 secciones en orden, textos literales en es y traducidos a en / pt-BR / fr / it |
 | Hero: CTA | Un único botón a la app web (igual en móvil y escritorio) y nota «sin descargas». El mockup muestra la barra del navegador con el dominio de la app |
 | Hero: carta que gira | `FlipOnView` al entrar en pantalla; con reduced-motion aparece revelada |
-| El ritual | Demo interactiva: mantener pulsada la carta (ratón, táctil o Espacio/Intro) hace crecer el halo, vibra y la revela. Sin sonido |
+| El ritual | Demo interactiva: un toque (o Intro/Espacio) da la vuelta a la carta, como en la app. Vibra 30 ms si el móvil lo permite. Sin sonido |
 | Tiradas | Carrusel con scroll-snap y diagrama de cada tirada; datos en `config/content.ts` |
 | Barajas | Inclinación 3D con reflejo (imita `TarotCard.tsx`) |
 | Mistique+ | Interruptor anual/mensual, «Ahorra X %» calculado, precios desde `config/pricing.ts` |
@@ -63,8 +70,7 @@ firebase.json
 
 - [ ] **Dominio de la app web** en `.env`: `NEXT_PUBLIC_WEB_APP_URL` (por defecto `https://app.mistiquetarot.com`). La app debe aceptar `utm_*` y `paywall=annual|monthly` (CTA de Mistique+).
 - [ ] **Precios reales** en `src/config/pricing.ts` (ahora son de ejemplo) o leerlos de RevenueCat/Stripe en build.
-- [ ] **Cartas reales**: exportar con `npm run cards` a `public/decks/` y rellenar `image` en `config/content.ts`. Rider-Waite-Smith: **solo** el escaneo de 1909. Hasta entonces se muestra una ilustración SVG propia con la paleta de cada baraja.
-- [ ] **Capturas** de la app por idioma (diario/estadísticas) si se quiere sustituir la tarjeta HTML de la sección 8.
+- [ ] **Capturas** de la app por idioma si se quiere sustituir las maquetas HTML (móvil del hero y diario).
 - [ ] **Datos del titular** en `owner` (`config/site.ts`): NIF, domicilio y, si es sociedad, registro. Los exige el aviso legal (art. 10 LSSI); los campos vacíos no se muestran.
 - [ ] **Revisión legal**: los textos de `content/legal/` son una base redactada para Mistique; que los revise un abogado (sobre todo desistimiento, edad mínima y transferencias).
 - [ ] **GA4 dentro de GTM** (ver «Analítica») y comprobar en *Vista previa* de GTM que respeta el consentimiento.
@@ -115,9 +121,9 @@ Rutas por idioma en `i18n/pages.ts`; textos de interfaz en los diccionarios (`fo
 ## Integración con el repo de la app
 
 - **Textos**: los diccionarios tienen la misma forma que tendría un bloque `landing` en `src/i18n/ui/<idioma>.ts`. Si se prefiere una sola fuente, importar ese bloque desde aquí.
-- **Firebase Hosting**: `out/` contiene `/es/`, `/en/`… y `/index.html` (redirección). La app web vive en su propio subdominio (`app.…`), así que no comparte `rewrites` con la landing. Si las páginas de cartas se sirven en el mismo sitio que la landing, fusionar `out/` con su carpeta pública en el paso de build.
+- **Despliegue**: `out/` contiene `/es/`, `/en/`… y `/index.html` (redirección). La app web vive en su propio subdominio (`app.…`), así que no comparte rutas con la landing. Si las páginas de cartas se sirven algún día en el dominio principal (W25 del checklist), fusionar sus HTML con `out/` o usar un *rewrite* de Vercel.
 - **Sitemap**: si `scripts/build-seo.ts` ya genera `sitemap.xml`, renombrar el de aquí a `sitemap-landing.xml` y referenciarlo desde un índice.
-- **Redirección por `Accept-Language` en servidor**: Firebase Hosting tiene `i18n` nativo (`"i18n": { "root": "/localized" }`), pero exige otra estructura de carpetas; la redirección por script inline de `/` es más simple y ya respeta la elección guardada.
+- **Redirección por idioma**: `/` redirige con un script inline (elección guardada o idioma del navegador). Se podría hacer en el servidor con un *middleware* de Vercel, pero el export estático no lo necesita.
 
 ## Panel de administración (`/admin/`)
 
@@ -127,8 +133,8 @@ no se puede renombrar). El panel lee y escribe directamente en Firestore y `fire
 
 | Pestaña | Qué hace |
 |---|---|
-| Resumen | Usuarios totales, altas 7/30 días, Mistique+ activos, avisos, opiniones, compras |
-| Usuarios | Lista paginada (filtro Mistique+), abrir por UID, ficha con perfil, accesos premium, últimas tiradas y movimientos de polvo. Acciones: regalar/quitar Mistique+ (`promo`) y sumar/restar polvo |
+| Resumen | Usuarios totales, altas 7/30 días, Mistique+ activos, opiniones y conversión |
+| Usuarios | Lista paginada (filtro Mistique+), abrir por UID, ficha con perfil (suscripción, racha, consultas de hoy, tiradas, diario), accesos premium y últimas tiradas. Acción: regalar/quitar Mistique+ (`promo`) |
 | Opiniones | Colección `feedback` por tipo, marcar leída |
 | Newsletter | Altas de `newsletter`, descarga en CSV (sin repetidos) y baja |
 | Registro | `adminLog`: quién hizo qué desde el panel |
@@ -152,5 +158,6 @@ mantener el HTML por defecto y aplicar la variante solo tras hidratar.
 ## Rendimiento
 
 Todo es HTML estático; JS mínimo (React + pequeños componentes cliente). PostHog se carga de
-forma diferida y solo si hay clave; GTM, de forma asíncrona. Si hace falta bajar peso, quitar pesos de fuente sin usar
-en `app/[lang]/layout.tsx`.
+forma diferida y solo si hay clave **y** se ha aceptado la analítica; GTM, de forma asíncrona. Las fuentes van con
+`next/font/local` (`styles/fonts.ts`): se precargan Instrument Serif y Sans; Cinzel no. Si hace falta bajar peso,
+quitar pesos sin usar de ese archivo. Las imágenes de `public/cards/` y `public/og/` se cachean desde `vercel.json`.

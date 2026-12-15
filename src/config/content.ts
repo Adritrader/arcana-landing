@@ -1,7 +1,7 @@
 /**
  * Datos de producto (no textos). Copiados de la app:
  *  - tiradas: `shared/spreads.ts`
- *  - barajas: catálogo de `public/decks/`
+ *  - barajas: catálogo de `assets/decks/` (escaneos originales, no se publican)
  * Si cambian en la app, actualizar aquí. Los nombres traducidos viven en los diccionarios.
  */
 
@@ -23,7 +23,7 @@ export const spreads = [
 export type SpreadId = (typeof spreads)[number]["id"];
 
 /**
- * `folder`: carpeta de la baraja en `public/decks/` (escaneos históricos). Las versiones ligeras
+ * `folder`: carpeta de la baraja en `assets/decks/` (escaneos históricos). Las versiones ligeras
  * que usa la landing salen de `npm run cards:landing` en `public/cards/<folder>/`.
  * Las barajas originales (sin carpeta) se dibujan en SVG con la paleta de `style`.
  * Legal: para Rider-Waite-Smith usar SOLO el escaneo de 1909.

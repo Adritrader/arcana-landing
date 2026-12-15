@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { site } from "@/config/site";
+import { ogImage, site } from "@/config/site";
 import { legalContent } from "@/content/legal";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
@@ -50,11 +50,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [htmlLang[l], pageUrl(key, l)]));
   languages["x-default"] = pageUrl(key, "es");
   const full = `${title} — ${site.name}`;
+  // `openGraph` y `twitter` sustituyen enteros a los del layout: hay que repetir la imagen.
+  const image = ogImage(lang, getDictionary(lang).meta.ogAlt);
   return {
     title: full,
     description,
     alternates: { canonical: pageUrl(key, lang), languages },
-    openGraph: { type: "website", url: pageUrl(key, lang), siteName: site.name, title: full, description },
+    openGraph: {
+      type: "website",
+      url: pageUrl(key, lang),
+      siteName: site.name,
+      title: full,
+      description,
+      locale: htmlLang[lang].replace("-", "_"),
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title: full, description, images: [image] },
   };
 }
 

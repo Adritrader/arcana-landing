@@ -1,7 +1,7 @@
 import { site } from "@/config/site";
 import { getPrices } from "@/config/pricing";
 import { getDictionary } from "@/i18n";
-import { htmlLang, isLocale, type Locale } from "@/i18n/config";
+import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
 import { Analytics } from "@/components/Analytics";
 import { Decks } from "@/components/Decks";
 import { Effects } from "@/components/Effects";
@@ -22,6 +22,22 @@ import { Stats } from "@/components/Stats";
 function jsonLd(lang: Locale) {
   const t = getDictionary(lang);
   const prices = getPrices(lang);
+  const org = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${site.url}/#organization`,
+    name: site.name,
+    url: site.url,
+    logo: `${site.url}/apple-touch-icon.png`,
+    email: site.contactEmail,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: site.contactEmail,
+      availableLanguage: locales.map((l) => htmlLang[l]),
+    },
+    ...(site.social.length ? { sameAs: site.social } : {}),
+  };
   const app = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -33,7 +49,7 @@ function jsonLd(lang: Locale) {
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript. Requires HTML5.",
     offers: { "@type": "Offer", price: "0", priceCurrency: prices.currency },
-    publisher: { "@type": "Organization", name: site.company },
+    publisher: { "@id": org["@id"] },
     // aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "1200" }, // ← cuando haya reseñas
   };
   const faq = {
@@ -46,7 +62,7 @@ function jsonLd(lang: Locale) {
       acceptedAnswer: { "@type": "Answer", text: i.a },
     })),
   };
-  return JSON.stringify([app, faq]).replace(/</g, "\\u003c");
+  return JSON.stringify([org, app, faq]).replace(/</g, "\\u003c");
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {

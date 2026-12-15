@@ -44,7 +44,8 @@ const smallStars = [
 export function CardArt({ style, label, id }: { style: DeckStyle; label: string; id: string }) {
   const p = palettes[style];
   const gid = `g-${id}`;
-  const font = p.serif ? "Instrument Serif, Georgia, serif" : "Instrument Sans, Arial, sans-serif";
+  // Variables de `globals.css` (las define `next/font`): el nombre real de la familia lleva un hash.
+  const font = { fontFamily: p.serif ? "var(--serif)" : "var(--sans)" };
   return (
     <svg viewBox="0 0 120 200" className="card-art" role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -60,7 +61,7 @@ export function CardArt({ style, label, id }: { style: DeckStyle; label: string;
       <rect width="120" height="200" fill={`url(#${gid})`} />
       <rect x="6" y="6" width="108" height="188" rx="4" fill="none" stroke={p.frame} strokeWidth={p.frameWidth} />
       {style === "celeste" && <rect x="9.5" y="9.5" width="101" height="181" rx="3" fill="none" stroke={p.frame} strokeOpacity="0.4" strokeWidth="0.6" />}
-      <text x="60" y="22" textAnchor="middle" fontFamily={font} fontSize="10" fill={p.ink} letterSpacing="1.5">XVII</text>
+      <text x="60" y="22" textAnchor="middle" style={font} fontSize="10" fill={p.ink} letterSpacing="1.5">XVII</text>
       <circle cx="60" cy="74" r="34" fill={`url(#${gid}-halo)`} />
       <path d={starPath(60, 74, 24, 8)} fill={p.star} stroke={p.ink} strokeWidth={style === "celeste" ? 0 : 0.8} />
       <path d={starPath(60, 74, 12, 4)} fill="none" stroke={p.ink} strokeOpacity="0.55" strokeWidth="0.6" />
@@ -76,7 +77,7 @@ export function CardArt({ style, label, id }: { style: DeckStyle; label: string;
       <path d="M44 120 q-6 6 -2 12 h10 q4 -6 -2 -12 z" fill="none" stroke={p.ink} strokeWidth="0.9" />
       <path d="M50 132 q4 10 2 18" fill="none" stroke={p.water} strokeWidth="1.2" strokeLinecap="round" />
       <rect x="14" y="172" width="92" height="15" rx="2" fill={p.banner} stroke={p.banner === "transparent" ? "none" : p.ink} strokeWidth="0.8" />
-      <text x="60" y="183" textAnchor="middle" fontFamily={font} fontSize={p.serif ? 10.5 : 8} fill={p.bannerInk} letterSpacing={p.serif ? 0.4 : 1.2}>
+      <text x="60" y="183" textAnchor="middle" style={font} fontSize={p.serif ? 10.5 : 8} fill={p.bannerInk} letterSpacing={p.serif ? 0.4 : 1.2}>
         {p.serif ? label : label.toUpperCase()}
       </text>
     </svg>

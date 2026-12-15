@@ -1,17 +1,20 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+/**
+ * Genera la imagen para compartir (Open Graph / Twitter) de cada idioma: `public/og/<idioma>.png`, 1200×630.
+ *
+ * Son archivos estáticos con extensión a propósito: un `opengraph-image.tsx` en un export estático sale
+ * sin extensión, el hosting lo sirve como `application/octet-stream` y además le añade la barra final
+ * con una redirección, así que WhatsApp, Facebook o LinkedIn pueden no enseñar la vista previa.
+ *
+ * Uso: npm run og (volver a ejecutar si cambian `hero.title`, `hero.micro` o `hero.cardName`).
+ */
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
-import { getDictionary } from "@/i18n";
-import { isLocale, locales } from "@/i18n/config";
+import { dictionaries } from "../src/i18n";
+import { locales, type Locale } from "../src/i18n/config";
 
-export const dynamic = "force-static";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-export const alt = "Mistique Tarot";
-
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
+const OG_SIZE = { width: 1200, height: 630 };
+const root = path.join(__dirname, "..");
 
 function star(cx: number, cy: number, o: number, i: number, n = 8) {
   let d = "";
@@ -23,13 +26,9 @@ function star(cx: number, cy: number, o: number, i: number, n = 8) {
   return d + "Z";
 }
 
-/** Imagen OG 1200×630: carta revelada sobre fondo `night` + titular (brief §5). */
-export default async function OgImage({ params }: { params: Promise<{ lang: string }> }) {
-  const { lang } = await params;
-  const t = getDictionary(isLocale(lang) ? lang : "es");
-  const serif = await readFile(
-    join(process.cwd(), "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff"),
-  );
+/** Carta revelada sobre el fondo `night` y el titular de cada idioma. */
+function render(lang: Locale, serif: Buffer) {
+  const t = dictionaries[lang];
   let seed = 11;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   const dots = Array.from({ length: 90 }, () => ({
@@ -87,6 +86,22 @@ export default async function OgImage({ params }: { params: Promise<{ lang: stri
         </div>
       </div>
     ),
-    { ...size, fonts: [{ name: "Instrument Serif", data: serif, weight: 400, style: "normal" }] },
+    { ...OG_SIZE, fonts: [{ name: "Instrument Serif", data: serif, weight: 400, style: "normal" }] },
   );
 }
+
+async function main() {
+  const serif = await readFile(path.join(root, "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff"));
+  const out = path.join(root, "public", "og");
+  await mkdir(out, { recursive: true });
+  for (const lang of locales) {
+    const png = Buffer.from(await render(lang, serif).arrayBuffer());
+    await writeFile(path.join(out, `${lang}.png`), png);
+    console.log(`✓ public/og/${lang}.png (${Math.round(png.length / 1024)} KB)`);
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

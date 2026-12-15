@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 /**
  * Export estático: genera /out con HTML plano por idioma (/es/, /en/, /pt/, /fr/, /it/).
- * Google lo indexa sin ejecutar JS y se despliega en Firebase Hosting igual que las
- * páginas de cartas de `npm run seo`.
+ * Google lo indexa sin ejecutar JS. Se publica en Vercel (cada push a `main`); las cabeceras
+ * HTTP (seguridad y caché) están en `vercel.json`.
  */
 const nextConfig: NextConfig = {
   output: "export",
@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   experimental: {
+    // 404 propia para todo el sitio (`app/global-not-found.tsx`): hay varios layouts raíz.
+    globalNotFound: true,
     // `next build` avisa y propone actualizar cuando la versión instalada tiene un aviso de seguridad publicado.
     agentUpgrade: "security",
   },

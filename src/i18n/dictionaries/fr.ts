@@ -95,7 +95,6 @@ const fr: Dictionary = {
       solesio: { name: "Piémontais — Solesio", detail: "1865" },
       paris: { name: "Parisien", detail: "v. 1600" },
     },
-    cardAlt: "L’Étoile, jeu {deck}",
     starName: "L’Étoile",
     originals: "Dessinés pour Mistique",
     historic: "Jeux historiques",
@@ -280,6 +279,12 @@ const fr: Dictionary = {
       note: "Votre messagerie s’ouvrira avec le message prêt. Si elle ne s’ouvre pas, écrivez-nous à {email}.",
       direct: "Ou écrivez-nous directement à",
     },
+  },
+  notFound: {
+    title: "Cette page n’existe pas",
+    text: "Le lien est peut-être erroné, ou la page a été déplacée.",
+    home: "Retour à l’accueil",
+    meanings: "Voir la signification des cartes",
   },
   root: {
     title: "Mistique Tarot",

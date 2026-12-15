@@ -1,11 +1,5 @@
 /** Iconos de trazo fino (1.5 px) al estilo de `Icon.tsx` de la app. */
 const paths: Record<string, React.ReactNode> = {
-  shield: (
-    <>
-      <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
-      <path d="M14.5 9.2a3.2 3.2 0 1 0 0 5.6 3.6 3.6 0 1 1 0-5.6z" />
-    </>
-  ),
   target: (
     <>
       <circle cx="12" cy="12" r="8.5" />
@@ -27,12 +21,6 @@ const paths: Record<string, React.ReactNode> = {
     </>
   ),
   moon: <path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" />,
-  bell: (
-    <>
-      <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16z" />
-      <path d="M10 20.5a2 2 0 0 0 4 0" />
-    </>
-  ),
   check: <path d="M5 12.5l4.2 4L19 7" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   left: <path d="M15 5l-7 7 7 7" />,

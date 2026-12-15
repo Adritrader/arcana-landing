@@ -1,0 +1,192 @@
+# Tareas manuales — Mistique Tarot
+
+Lo que no se puede hacer desde el código: paneles (Vercel, Firebase, Stripe, Google, Porkbun),
+decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción (`www.mistiquetarot.com`).
+
+- Marca `[x]` al terminar.
+- `→ W#` indica qué punto de [CHECKLIST-WEB.md](CHECKLIST-WEB.md) desbloquea o depende de esta tarea.
+
+## Orden recomendado
+
+| # | Tarea | Tiempo | Por qué primero |
+|---|---|---|---|
+| 1 | [M1](#m1) Dominio principal en Vercel | 5 min | Arregla canonical, hreflang y sitemap sin tocar código |
+| 2 | [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
+| 3 | [M3](#m3) Regla de Firestore de la newsletter | 10 min | Sin ella las altas fallan |
+| 4 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
+| 5 | [M5](#m5) Precios y [M6](#m6) moneda | 15 min | La landing enseña USD y BRL, pero Stripe cobra en una sola moneda |
+| 6 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
+| 7 | El resto | — | Por secciones, abajo |
+
+---
+
+## Vercel
+
+### M1
+- [ ] **Elegir el dominio principal.**
+  - **Situación:** `mistiquetarot.com` redirige (308) a `www.mistiquetarot.com`. Pero la canonical, los hreflang, el sitemap, `robots.txt` y la `og:image` apuntan a `mistiquetarot.com`. Google ve una canonical que redirige, una señal contradictoria.
+  - **Opción A (recomendada, sin código):** Vercel → proyecto → *Settings → Domains*. Pon `mistiquetarot.com` como principal y `www.mistiquetarot.com` como *Redirect to mistiquetarot.com* (308).
+  - **Opción B:** quedarte con `www` y avisarme para cambiar `site.url` (→ W1).
+  - **Hecho cuando:** `https://mistiquetarot.com/es/` responde 200 y `https://www.mistiquetarot.com/es/` redirige a él.
+
+### M2
+- [ ] **Añadir las variables de Firebase.**
+  - **Dónde:** Vercel → *Settings → Environment Variables*. Añade las 6 `NEXT_PUBLIC_FIREBASE_*` con los valores de tu `.env.local`, en *Production* y *Preview*.
+  - **Después:** *Deployments → Redeploy*. Las `NEXT_PUBLIC_*` se graban al compilar, así que sin redeploy no surten efecto.
+  - Si quieres PostHog, añade también `NEXT_PUBLIC_POSTHOG_KEY`: desde W9 solo se carga si el visitante acepta la analítica.
+  - **Hecho cuando:** en `/admin/` el botón «Entrar con Google» abre el login sin error.
+
+---
+
+## Firebase (proyecto de la app)
+
+### M3
+- [ ] **Desplegar la regla de la newsletter.**
+  - **Qué:** en el repo de la app, `firestore.rules`, pega el bloque `match /newsletter/{id}` del README de la landing (sección «Páginas legales, newsletter y contacto»). Va antes del `match /{document=**}` final. Luego ejecuta `firebase deploy --only firestore:rules`.
+  - Si quieres, lo preparo yo en el repo de la app y tú solo despliegas.
+  - **Hecho cuando:** te das de alta con un email de prueba en `/es/newsletter/` y aparece en `/admin/#newsletter`.
+
+### M4
+- [ ] **Autorizar el dominio en Authentication.**
+  - **Dónde:** Firebase Console → *Authentication → Settings → Authorized domains*. Comprueba que están `mistiquetarot.com` y `www.mistiquetarot.com`.
+  - **Por qué:** si faltan, el login de `/admin/` falla con `auth/unauthorized-domain`.
+
+---
+
+## Stripe y precios
+
+### M5
+- [ ] **Confirmar los precios reales.**
+  - **Qué:** mira en Stripe (*Product catalog*) los precios de `STRIPE_PRICE_MONTHLY` y `STRIPE_PRICE_YEARLY`. Pásamelos o cámbialos en `src/config/pricing.ts`.
+  - **Ahora pone (valores de ejemplo):** 4,99 €/mes y 29,99 €/año. La landing calcula con ellos el «Ahorra 50 %» y el precio tachado.
+
+### M6
+- [ ] **Decidir la moneda.** → W3
+  - **Situación:** la app lee un único precio de Stripe por plan, con una sola moneda (`price.currency`). La landing enseña USD en inglés y BRL en portugués. Un brasileño vería R$ 119,90 y en la app le cobrarían en euros.
+  - **Opción A (recomendada):** la misma moneda de Stripe en todos los idiomas. Lo cambio yo (W3).
+  - **Opción B:** precios multimoneda en Stripe y adaptar el paywall de la app. Requiere trabajo en la app.
+
+### M12
+- [ ] **Consentimiento en el checkout (pregúntalo al abogado, M14).**
+  - **Contexto:** en la UE, para empezar al momento un servicio digital (y cobrar tras los 7 días de prueba) suele hacer falta el consentimiento expreso del cliente y que reconozca que pierde el derecho de desistimiento.
+  - **Cómo:** Stripe Checkout lo permite con `consent_collection.terms_of_service`, que se cambia en `functions/src/billing.ts` de la app, y con la URL de los términos en *Settings → Public details*.
+
+---
+
+## Google (GTM, GA4, Search Console)
+
+### M7
+- [ ] **Desactivar la recogida automática de datos del usuario.**
+  - **Situación:** el contenedor publicado (`GTM-WBM7DNJF`, versión 1) ya lleva la etiqueta de Google `G-VMMVTSE5LY` con medición mejorada, y además la **recogida automática de datos proporcionados por el usuario**. Esa función busca emails y teléfonos en los formularios, y la landing tiene dos (newsletter y contacto). La política de privacidad no la menciona.
+  - **Dónde:** GA4 → *Administrar → Recogida y modificación de datos → Recogida de datos*. Desactiva *Recogida de datos proporcionados por el usuario* y la detección automática en la configuración de la etiqueta de Google.
+
+### M8
+- [ ] **Configurar los eventos y el consentimiento en GTM.**
+  1. **Etiqueta de eventos:** crea una etiqueta *GA4 Event*.
+     - Activador: *Evento personalizado*, nombre `landing_.*|newsletter_signup|contact_mailto`, con regex activado.
+     - Nombre del evento: `{{Event}}`.
+     - Parámetros: variables de capa de datos `cta`, `plan`, `section`, `lang`, `platform`.
+  2. **Eventos clave en GA4:** `landing_cta_click` y `newsletter_signup`.
+  3. **Consentimiento:** decide el modo.
+     - **Básico (más prudente):** en las etiquetas de Google, *Configuración avanzada → Configuración de consentimiento → Requerir `analytics_storage`*. Sin aceptar no se envía nada.
+     - **Avanzado:** envía pings sin cookies. Coméntalo con el abogado.
+  4. **Prueba:** con *Vista previa* (Tag Assistant), al rechazar no debe salir ningún hit de GA4 con cookies y al aceptar sí.
+  5. **Publica** el contenedor.
+  6. **Ajustes de GA4:** retención de datos a 14 meses y vincular Search Console.
+
+### M9
+- [ ] **Configurar Search Console.**
+  - **Propiedad:** mejor de tipo *Dominio* (registro TXT en Porkbun), que cubre `mistiquetarot.com`, `www` y `app`. La meta de verificación ya está en todas las páginas por si usas *Prefijo de URL*. En ese caso, el prefijo debe ser el dominio que elijas en M1.
+  - **Sitemaps:** envía `https://mistiquetarot.com/sitemap.xml`, y también el de la app si genera uno para `/xx/tarot/`.
+  - **Indexación:** inspecciona `/es/` y solicita la indexación. Unos días después, revisa *Indexación de páginas*.
+- [ ] (Opcional) Bing Webmaster Tools: importa la propiedad desde Search Console.
+
+---
+
+## Dominio y correo (Porkbun)
+
+### M10
+- [ ] **Probar `hola@mistiquetarot.com`.**
+  - **Situación:** el MX es el reenvío de Porkbun (`fwd1/fwd2.porkbun.com`). Esa dirección sale en contacto y en todos los textos legales.
+  - **Prueba:** comprueba en *Email Forwarding* adónde reenvía y mándale un correo desde otra cuenta.
+
+### M11
+- [ ] **Poder responder como `hola@` y añadir DMARC.**
+  - **Responder:** el reenvío no permite enviar. Necesitas un buzón con SMTP (Zoho Mail gratis, Google Workspace o el correo de Porkbun) y *Enviar como* en Gmail. Si añades un proveedor, inclúyelo en el **único** registro SPF que debe haber.
+  - **DMARC:** no hay ninguno. Crea un TXT en `_dmarc.mistiquetarot.com` con `v=DMARC1; p=none; rua=mailto:<tu buzón>`. Empieza con `p=none` y, cuando los informes salgan limpios, pasa a `quarantine`. Gmail y Yahoo lo exigen para envíos masivos, así que hará falta para la newsletter.
+
+---
+
+## Legal
+
+### M13
+- [ ] **Rellenar los datos del titular** en `src/config/site.ts` → `owner`: NIF/CIF, domicilio y registro mercantil si es sociedad. O pásamelos y los pongo yo. Mientras estén vacíos, el aviso legal no los muestra.
+  - Si «VD Digital Solutions» es un nombre comercial y no una sociedad, el aviso legal debe llevar tu nombre y NIF de autónomo. Confírmalo con el abogado.
+
+### M14
+- [ ] **Revisión de los textos legales por un abogado** (`src/content/legal/es.ts` primero, después las traducciones).
+  - **Puntos a revisar:**
+    - desistimiento y prueba gratis (M12)
+    - edad mínima
+    - transferencias internacionales (Google, Stripe, Vercel, PostHog)
+    - modo de consentimiento de GA4 (M8)
+    - newsletter (M16)
+  - **Después:** actualiza `legalUpdated` en `src/config/site.ts`.
+
+### M15
+- [ ] **Contratos de encargado de tratamiento (DPA) y registro de actividades.**
+  - **Contratos que aceptar:**
+    - Firebase/Google Cloud: *Configuración del proyecto → Privacidad de datos*
+    - GA4: *Configuración de la cuenta → Términos de tratamiento de datos*
+    - Vercel: su DPA
+    - PostHog: si lo usas
+  - **Registro de actividades:** un documento sencillo con el registro del art. 30 del RGPD (qué datos, para qué, quién los trata y cuánto tiempo se guardan).
+
+---
+
+## Newsletter
+
+### M16
+- [ ] **Elegir la herramienta de envío** (Brevo, MailerLite, Mailchimp…).
+  - **Pasos:**
+    - Importa el CSV de `/admin/#newsletter`.
+    - Activa el doble opt-in.
+    - Pon el enlace de baja en cada envío.
+    - Dime cuál es para añadirla como encargado en la política de privacidad (→ W11).
+  - **Compromiso:** la página promete «la luna del mes», así que haz al menos un envío al mes.
+
+---
+
+## App (repo `arcana`)
+
+Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese repo si me lo pides.
+
+### M17
+- [ ] **Respetar la cookie `mistique_consent`.**
+  - **Qué:** la app debe leer la cookie (compartida en `.mistiquetarot.com`, formato `{"v":1,"a":analítica,"m":publicidad}`) y no arrancar GA4 ni PostHog hasta que haya `a: true`.
+  - **Por qué:** la política de cookies de la landing ya lo promete.
+
+### M18
+- [ ] **Avisarme si cambias `recomputePremium`** (`functions/src/entitlements.ts`). El panel `/admin/` tiene una copia que debe dar exactamente el mismo resultado.
+
+---
+
+## Contenido y marca
+
+### M19
+- [ ] **Redes sociales:** si creas Instagram, TikTok o Pinterest, pásame las URL (→ W19: pie y `sameAs`).
+
+### M20
+- [ ] **Reseñas reales** (con permiso) para una sección de testimonios (→ W20).
+  - La valoración media en JSON-LD solo debe ponerse con reseñas verificables.
+
+### M21
+- [ ] (Opcional) **Capturas reales de la app** en cada idioma, si quieres sustituir las maquetas del móvil y del diario (→ W21).
+
+---
+
+## Tu ordenador
+
+### M22
+- [ ] **Liberar espacio en C:** quedan unos 400 MB.
+  - En este proyecto puedes borrar `.next/` (160 MB) y `out/` (42 MB) sin miedo: se regeneran con `npm run build`.
