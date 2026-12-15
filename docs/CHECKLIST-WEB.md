@@ -23,7 +23,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 
 | ID | Prioridad | Tipo | Qué | Depende de |
 |---|---|---|---|---|
-| W1 | 🔴 | Cambiar | La canonical, los hreflang y el sitemap apuntan a un dominio que redirige | M1 |
+| ✅ W1 | 🔴 | Cambiar | La canonical, los hreflang y el sitemap apuntan a un dominio que redirige | M1 |
 | ✅ W2 | 🔴 | Cambiar | La imagen OG pasa por 2 redirecciones y se sirve como `application/octet-stream` | — |
 | W3 | 🔴 | Cambiar | Precios en USD y BRL, pero Stripe cobra en una sola moneda | M5, M6 |
 | ✅ W4 | 🟠 | Falta | `vercel.json` con cabeceras de seguridad y caché | — |
@@ -55,7 +55,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 ## 🔴 Crítico
 
 ### W1 · La canonical apunta a un dominio que redirige — Cambiar
-- [ ] **Qué pasa:** `https://mistiquetarot.com/es/` responde con 308 a `https://www.mistiquetarot.com/es/`. Pero el HTML publicado declara como canonical, hreflang, `og:url`, sitemap y `robots.txt` las URL **sin** `www`. Google recibe una canonical que redirige y tiene que adivinar cuál es la buena.
+- [x] **Hecho con M1 (opción A), sin tocar código: canonical, hreflang, sitemap y og:image responden 200.** **Qué pasa:** `https://mistiquetarot.com/es/` responde con 308 a `https://www.mistiquetarot.com/es/`. Pero el HTML publicado declara como canonical, hreflang, `og:url`, sitemap y `robots.txt` las URL **sin** `www`. Google recibe una canonical que redirige y tiene que adivinar cuál es la buena.
 - **Arreglo:**
   - Con la opción A de M1 (sin `www` como principal), no hay que tocar código.
   - Con la opción B (`www`): cambiar el valor por defecto de `site.url` en `src/config/site.ts` y `.env.example` a `https://www.mistiquetarot.com`, o definir `NEXT_PUBLIC_SITE_URL` en Vercel.

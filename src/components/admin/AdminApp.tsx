@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
 import { collection, getDocs, limit, query } from "firebase/firestore";
 import { Logo } from "@/components/Logo";
-import { auth, db, firebaseConfigured } from "@/lib/firebase";
+import { auth, db } from "@/lib/firebase";
 import { AuditLog } from "./AuditLog";
 import { Feedback } from "./Feedback";
+import { Gate } from "./Gate";
 import { Newsletter } from "./Newsletter";
 import { Overview } from "./Overview";
 import { Users } from "./Users";
@@ -68,13 +69,6 @@ export function AdminApp() {
     }
   };
 
-  if (!firebaseConfigured) {
-    return (
-      <Gate>
-        <p>Falta la configuración de Firebase. Rellena las variables <code>NEXT_PUBLIC_FIREBASE_*</code> en <code>.env.local</code>.</p>
-      </Gate>
-    );
-  }
   if (session.state === "loading") return <p className="adm-center adm-mute">Comprobando sesión…</p>;
   if (session.state === "out") {
     return (
@@ -138,19 +132,5 @@ export function AdminApp() {
         {tab === "registro" && <AuditLog />}
       </main>
     </div>
-  );
-}
-
-function Gate({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="adm-gate">
-      <div className="adm-card adm-gate__card">
-        <div className="adm-brand">
-          <Logo size={32} />
-          <span>Mistique · Admin</span>
-        </div>
-        {children}
-      </div>
-    </main>
   );
 }

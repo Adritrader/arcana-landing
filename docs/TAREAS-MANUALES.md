@@ -10,7 +10,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 
 | # | Tarea | Tiempo | Por qué primero |
 |---|---|---|---|
-| 1 | [M1](#m1) Dominio principal en Vercel | 5 min | Arregla canonical, hreflang y sitemap sin tocar código |
+| 1 | ✅ [M1](#m1) Dominio principal en Vercel | 5 min | Arregla canonical, hreflang y sitemap sin tocar código |
 | 2 | [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
 | 3 | [M3](#m3) Regla de Firestore de la newsletter | 10 min | Sin ella las altas fallan |
 | 4 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
@@ -23,7 +23,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 ## Vercel
 
 ### M1
-- [ ] **Elegir el dominio principal.**
+- [x] **Elegir el dominio principal.** ✅ Hecho con la opción A: `mistiquetarot.com` es el principal y `www` redirige a él (comprobado el 15-12-2026; cierra W1).
   - **Situación:** `mistiquetarot.com` redirige (308) a `www.mistiquetarot.com`. Pero la canonical, los hreflang, el sitemap, `robots.txt` y la `og:image` apuntan a `mistiquetarot.com`. Google ve una canonical que redirige, una señal contradictoria.
   - **Opción A (recomendada, sin código):** Vercel → proyecto → *Settings → Domains*. Pon `mistiquetarot.com` como principal y `www.mistiquetarot.com` como *Redirect to mistiquetarot.com* (308).
   - **Opción B:** quedarte con `www` y avisarme para cambiar `site.url` (→ W1).
