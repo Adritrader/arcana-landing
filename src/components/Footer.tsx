@@ -1,7 +1,7 @@
 import { meaningsUrl, site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
-import { pageUrl } from "@/i18n/pages";
+import { pageUrl, toolPageKeys } from "@/i18n/pages";
 import { CookieSettingsButton } from "./CookieBanner";
 import { LangMenu, type LangPaths } from "./LangMenu";
 import { Brand } from "./Logo";
@@ -16,6 +16,16 @@ export function Footer({ lang, t, alternates }: { lang: Locale; t: Dictionary; a
           <Brand href={`/${lang}/`} size={36} />
           <p className="footer__disclaimer">{f.disclaimer}</p>
         </div>
+        <nav aria-label={t.tools.eyebrow}>
+          <p className="footer__title">{t.tools.eyebrow}</p>
+          <ul className="footer__links">
+            {toolPageKeys.map((k) => (
+              <li key={k}>
+                <a href={pageUrl(k, lang)}>{t.tools.items[k].name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav aria-label={f.product}>
           <p className="footer__title">{f.product}</p>
           <ul className="footer__links">

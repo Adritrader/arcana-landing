@@ -6,12 +6,13 @@ import { htmlLang } from "@/i18n/config";
  *
  * Mistique cobra en **euros en todos los idiomas**: la app usa un único precio de Stripe por plan
  * (`STRIPE_PRICE_MONTHLY` / `STRIPE_PRICE_YEARLY` en sus functions), así que la landing enseña esa
- * misma moneda, con el formato de número de cada idioma (29,99 € · €29.99 · € 29,99).
+ * misma moneda, con el formato de número de cada idioma (39,99 € · €39.99 · € 39,99).
  *
- * Mantener los importes iguales que en Stripe. ⚠️ Son de EJEMPLO hasta confirmarlos (docs/TAREAS-MANUALES.md, M5).
+ * Importes recomendados en la auditoría de diciembre de 2026: 5,99 €/mes y 39,99 €/año.
+ * Mantenerlos iguales que en Stripe: hasta crear allí esos precios (docs/TAREAS-MANUALES.md, M5), la app cobra otros.
  */
 const CURRENCY = "EUR";
-const prices = { monthly: 4.99, annual: 29.99 };
+const prices = { monthly: 5.99, annual: 39.99 };
 
 export const TRIAL_DAYS = 7;
 

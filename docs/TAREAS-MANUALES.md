@@ -14,9 +14,10 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | 2 | ✅ [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
 | 3 | [M3](#m3) Regla de Firestore de la newsletter | 10 min | Sin ella las altas fallan |
 | 4 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
-| 5 | [M5](#m5) Precios (✅ [M6](#m6) moneda: euros) | 5 min | Los importes de la landing aún son de ejemplo |
-| 6 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
-| 7 | El resto | — | Por secciones, abajo |
+| 5 | [M5](#m5) Precios en Stripe: 5,99 €/mes y 39,99 €/año (✅ [M6](#m6) moneda: euros) | 10 min | La landing ya enseña esos importes y la app aún cobra otros |
+| 6 | [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
+| 7 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
+| 8 | El resto | — | Por secciones, abajo |
 
 ---
 
@@ -56,10 +57,11 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 ## Stripe y precios
 
 ### M5
-- [ ] **Confirmar los precios reales.**
-  - **Qué:** mira en Stripe (*Product catalog*) los precios de `STRIPE_PRICE_MONTHLY` y `STRIPE_PRICE_YEARLY`. Pásamelos o cámbialos en `src/config/pricing.ts`.
-  - **Ahora pone (valores de ejemplo):** 4,99 €/mes y 29,99 €/año. La landing calcula con ellos el «Ahorra 50 %» y el precio tachado.
-  - **Comprueba también** que los dos precios de Stripe están creados **en EUR**: la landing ya enseña euros en todos los idiomas (M6).
+- [ ] **Crear en Stripe los precios recomendados por la auditoría.**
+  - **La landing ya enseña:** 5,99 €/mes y 39,99 €/año (`src/config/pricing.ts`), con «Ahorra 44 %» y 7 días gratis en el anual.
+  - **Qué hacer:** en Stripe (*Product catalog*) crea dos precios nuevos **en EUR**: 5,99 € mensual y 39,99 € anual. Los precios de Stripe no se editan: se crean nuevos y se archivan los viejos.
+  - **Después:** pon sus IDs en `STRIPE_PRICE_MONTHLY` y `STRIPE_PRICE_YEARLY` de las functions de la app y despliega. Hasta entonces la landing y la app enseñan importes distintos.
+  - **Precio de fundador (opcional):** 29,99 € el primer año para los primeros 200. Se hace con un cupón de Stripe (importe fijo, *once*, límite de 200 canjes) y un código de promoción. No necesita código en la landing.
 
 ### M6
 - [x] **Decidir la moneda.** ✅ Euros en todos los idiomas (W3 hecho).
@@ -84,10 +86,12 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 ### M8
 - [ ] **Configurar los eventos y el consentimiento en GTM.**
   1. **Etiqueta de eventos:** crea una etiqueta *GA4 Event*.
-     - Activador: *Evento personalizado*, nombre `landing_.*|newsletter_signup|contact_mailto`, con regex activado.
+     - Activador: *Evento personalizado*, nombre `landing_.*|tool_.*|newsletter_signup|contact_mailto`, con regex activado.
      - Nombre del evento: `{{Event}}`.
-     - Parámetros: variables de capa de datos `cta`, `plan`, `section`, `lang`, `platform`.
-  2. **Eventos clave en GA4:** `landing_cta_click` y `newsletter_signup`.
+     - Parámetros: variables de capa de datos `cta`, `plan`, `section`, `lang`, `platform`, `tool`, `has_question`.
+  2. **Eventos clave en GA4:** `landing_cta_click`, `tool_reading` y `newsletter_signup`.
+     - **Tiradas gratis:** `tool_shuffle` (baraja) y `tool_reading` (termina la lectura) llevan `tool` = `daily`, `yesno`, `three` o `love`. Los botones hacia la app desde una tirada llegan como `landing_cta_click` con `cta` = `tool-daily`, `tool-three`…, y a la app con `utm_content` igual. La pregunta nunca se envía.
+     - **Embudo útil en GA4:** `tool_shuffle` → `tool_reading` → `landing_cta_click` (cta empieza por `tool-`).
   3. **Consentimiento:** decide el modo.
      - **Básico (más prudente):** en las etiquetas de Google, *Configuración avanzada → Configuración de consentimiento → Requerir `analytics_storage`*. Sin aceptar no se envía nada.
      - **Avanzado:** envía pings sin cookies. Coméntalo con el abogado.
@@ -169,6 +173,17 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
 
 ### M18
 - [ ] **Avisarme si cambias `recomputePremium`** (`functions/src/entitlements.ts`). El panel `/admin/` tiene una copia que debe dar exactamente el mismo resultado.
+
+### M23
+- [ ] **Poner `SITE_URL` en el build de la app.**
+  - **Situación (comprobado el 15-12-2026):** las páginas de significados de `app.mistiquetarot.com` (`/es/tarot/el-loco/`…) llevan el canonical a `https://mistique.example.com/…`. Google puede no indexarlas o atribuirlas a otro dominio.
+  - **Causa:** `scripts/build-seo.ts` de la app lee `SITE_URL` del entorno o de `.env`, y si no existe usa `https://mistique.example.com`.
+  - **Qué:** añade `SITE_URL=https://app.mistiquetarot.com` a las variables del proyecto de la app en Vercel (y a su `.env` local), vuelve a desplegar y comprueba el canonical de una carta.
+  - **Puedo hacerlo yo** en una sesión sobre el repo de la app si me lo pides.
+
+### M24
+- [ ] **Si cambias textos de cartas en la app, avísame (o ejecuta `npm run sync:tarot` aquí).**
+  - Las tiradas gratis de la landing usan una copia de los significados y de las reglas de la app (`src/tarot/`). Se actualiza con `npm run sync:tarot` (lee `../arcana`) y un nuevo despliegue.
 
 ---
 

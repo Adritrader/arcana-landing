@@ -21,7 +21,7 @@ const layouts: Record<SpreadId, [number, number, number?][]> = {
   }),
 };
 
-function Diagram({ id }: { id: SpreadId }) {
+export function Diagram({ id }: { id: SpreadId }) {
   const pts = layouts[id];
   const small = pts.length >= 7;
   const w = small ? 11 : 16;

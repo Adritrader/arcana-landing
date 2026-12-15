@@ -47,8 +47,14 @@ export const legalUpdated = "2026-12-15";
 const appLocation = new URL(site.webAppUrl, site.url);
 export const webAppHost = (appLocation.host + appLocation.pathname).replace(/\/$/, "");
 
-/** Significados de las cartas: páginas SEO que publica la app web (`npm run seo` en el repo de la app). */
-export const meaningsUrl = (l: Locale) => `${site.webAppUrl}/${l}/tarot/`;
+/**
+ * Significados de las cartas: páginas SEO que publica la app web (`npm run seo` en el repo de la app).
+ * La ruta sale de `scripts/seo-texts.ts` de la app: `tarot` en todos los idiomas menos en italiano.
+ */
+export const meaningsUrl = (l: Locale) => `${site.webAppUrl}/${l}/${l === "it" ? "tarocchi" : "tarot"}/`;
+
+/** Página de una carta en la app web (`slug` y ruta, tal como los copia `npm run sync:tarot`). */
+export const cardUrl = (l: Locale, path: string, slug: string) => `${site.webAppUrl}/${l}/${path}/${slug}/`;
 
 /**
  * Enlace a la app web. Cada CTA lleva su propio `utm_content` para unir el embudo

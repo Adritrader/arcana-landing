@@ -84,16 +84,17 @@ export function CardArt({ style, label, id }: { style: DeckStyle; label: string;
   );
 }
 
-export function CardBack() {
+/** Reverso de las cartas. `id` distinto en cada copia cuando hay varias en la página (el degradado va por id). */
+export function CardBack({ id = "back-g" }: { id?: string } = {}) {
   return (
     <svg viewBox="0 0 120 200" className="card-art" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="back-g" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#1F2345" />
           <stop offset="1" stopColor="#0D0F1F" />
         </linearGradient>
       </defs>
-      <rect width="120" height="200" fill="url(#back-g)" />
+      <rect width="120" height="200" fill={`url(#${id})`} />
       <rect x="6" y="6" width="108" height="188" rx="4" fill="none" stroke="#E8CF9A" strokeWidth="1.2" />
       <rect x="10" y="10" width="100" height="180" rx="3" fill="none" stroke="#E8CF9A" strokeOpacity="0.35" strokeWidth="0.6" strokeDasharray="1 2.5" />
       <circle cx="60" cy="100" r="34" fill="none" stroke="#E8CF9A" strokeOpacity="0.55" strokeWidth="0.7" />

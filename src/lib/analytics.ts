@@ -6,7 +6,7 @@
  *
  * Eventos (brief §6):
  *  landing_view · landing_cta_click · landing_section_view · landing_faq_open · landing_lang_change
- *  newsletter_signup · contact_mailto
+ *  newsletter_signup · contact_mailto · tool_shuffle · tool_reading (tiradas gratis, con `tool`)
  */
 
 type Props = Record<string, string | number | boolean | undefined>;

@@ -198,13 +198,15 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 
 ### W25 · Los significados en el dominio principal — Optimizar (decisión estratégica)
 - [ ] **Qué pasa:** las páginas de significados (`app.mistiquetarot.com/xx/tarot/`), el contenido que más búsquedas puede atraer, viven en el subdominio de la app. Google trata los subdominios casi como sitios aparte.
-- **Arreglo:** servirlas en `mistiquetarot.com/xx/tarot/` (rewrite en Vercel o generarlas en el build de la landing). Hoy solo se enlazan desde el menú y el pie.
+- **Arreglo:** servirlas en `mistiquetarot.com/xx/tarot/` (rewrite en Vercel o generarlas en el build de la landing). Se enlazan desde el menú, el pie y cada carta de las tiradas gratis.
+- **Antes, M23:** hoy su canonical apunta a `mistique.example.com` (falta `SITE_URL` en el build de la app).
 
 ### W26 · Prueba automática antes de cada deploy — Falta
 - [ ] Un script (o Playwright en GitHub Actions) que, para cada idioma:
   - abra la página y compruebe que no hay errores en la consola
   - compruebe que el banner de cookies acepta y rechaza
-  - compruebe que todos los CTA van a `app.mistiquetarot.com`
+  - compruebe que los CTA van a `app.mistiquetarot.com` (salvo el del hero, que va a la carta del día gratis)
+  - haga una tirada gratis en cada idioma y compruebe que salen las cartas y la lectura
   - compruebe que la canonical responde 200
 - Así se evita romper producción sin darse cuenta, porque cada push a `main` despliega.
 
@@ -215,3 +217,9 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - `06354e0`: páginas legales, newsletter, contacto, banner de cookies con Consent Mode v2, GTM y Search Console.
 - `b3c9cdc`: la landing ya no promete lo que la app no tiene. Revelar con un toque, 1 consulta gratis al día, cuenta obligatoria y diario real.
 - `53577c1`: el panel `/admin/` recalcula Mistique+ igual que la app y ya no muestra polvo, XP, logros ni avisos.
+- Auditoría estratégica (15-12-2026), lo que tocaba a la landing:
+  - **Tiradas gratis sin cuenta** en los 5 idiomas: carta del día, sí o no, tres cartas y tirada del corazón, con la baraja RWS 1909 y los textos y reglas de la app (sin IA). Cada una con su URL, metadatos, JSON-LD (`WebPage` + `BreadcrumbList`) y entrada en el sitemap.
+  - **Titular «sin IA»** en el hero; el CTA lleva a la carta del día gratis. FAQ de la cuenta actualizada.
+  - **Precios recomendados**: 5,99 €/mes y 39,99 €/año (falta crearlos en Stripe, M5).
+  - **Enlaces internos**: sección de tiradas gratis en la portada, columna en el pie y enlaces de cada carta a su significado en la app.
+  - **Medición**: `tool_shuffle`, `tool_reading` y CTA `tool-*` (configurarlos en GTM, M8).

@@ -4,17 +4,18 @@ import { ogImage, site } from "@/config/site";
 import { legalContent } from "@/content/legal";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
-import { isLegal, pageFromSlug, pageKeys, pageUrl, slugs, type PageKey } from "@/i18n/pages";
+import { isLegal, isTool, pageFromSlug, pageKeys, pageUrl, slugs, type PageKey } from "@/i18n/pages";
 import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LegalDoc } from "@/components/LegalDoc";
 import { Starfield } from "@/components/Starfield";
 import { ContactPage, NewsletterPage } from "@/components/SubPages";
+import { ToolPage } from "@/components/ToolPage";
 import type { LangPaths } from "@/components/LangMenu";
 
 /**
- * Páginas secundarias: términos, privacidad, cookies, aviso legal, newsletter y contacto.
+ * Páginas secundarias: tiradas gratis, términos, privacidad, cookies, aviso legal, newsletter y contacto.
  * Cada idioma tiene su propia ruta (`/es/terminos/`, `/en/terms/`…), definida en `i18n/pages.ts`.
  */
 export const dynamicParams = false;
@@ -37,6 +38,7 @@ const alternatesOf = (key: PageKey) => Object.fromEntries(locales.map((l) => [l,
 
 function titleOf(key: PageKey, lang: Locale) {
   const t = getDictionary(lang);
+  if (isTool(key)) return { title: t.tools.items[key].title, description: t.tools.items[key].meta };
   if (isLegal(key)) return { title: legalContent[lang][key].title, description: legalContent[lang][key].description };
   if (key === "newsletter") return { title: t.pages.newsletter.title, description: t.pages.newsletter.meta };
   return { title: t.pages.contact.title, description: t.pages.contact.meta };
@@ -82,7 +84,9 @@ export default async function SubPage({ params }: Props) {
       <Starfield />
       <Header lang={lang} t={t} alternates={alternates} />
       <main id="main" className="container page">
-        {isLegal(key) ? (
+        {isTool(key) ? (
+          <ToolPage tool={key} lang={lang} t={t} />
+        ) : isLegal(key) ? (
           <LegalDoc doc={legalContent[lang][key]} page={key} lang={lang} t={t} />
         ) : key === "newsletter" ? (
           <NewsletterPage lang={lang} t={t} />

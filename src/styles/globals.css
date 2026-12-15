@@ -3789,3 +3789,93 @@ label.consent__row {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Tiradas gratis: tarjetas de la portada y del pie de cada tirada
+   (la tirada en sí está en tarot.css, que solo cargan sus páginas)
+   ========================================================================== */
+.toolcards {
+  display: grid;
+  gap: var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .toolcards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .toolcards {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+}
+.toolcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  height: 100%;
+  padding: var(--s-4) var(--s-4) var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: rgba(23, 26, 53, 0.6);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.25s, transform 0.25s var(--ease), background 0.25s;
+}
+.toolcard:hover,
+.toolcard:focus-visible {
+  border-color: rgba(232, 207, 154, 0.5);
+  background: rgba(31, 35, 69, 0.75);
+  transform: translateY(-3px);
+}
+.toolcard .spread__diagram {
+  height: 104px;
+  margin-bottom: var(--s-2);
+}
+.toolcard:hover .spread__diagram rect {
+  animation: deal 0.6s var(--ease) both;
+  fill: rgba(232, 207, 154, 0.28);
+}
+.toolcard__count {
+  color: var(--text-mute);
+  font-size: 13.5px;
+}
+.toolcard__name {
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.12;
+}
+.toolcard__text {
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.toolcard__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--s-2);
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* --- pie con columna de tiradas gratis: cinco columnas en escritorio --- */
+@media (min-width: 820px) {
+  .footer__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1100px) {
+  .footer__grid {
+    grid-template-columns: 1.4fr repeat(4, 1fr);
+  }
+  .footer__brand {
+    grid-column: auto;
+  }
+}

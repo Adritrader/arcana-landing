@@ -1,0 +1,2087 @@
+{
+ "lang": "pt",
+ "meaningsPath": "tarot",
+ "cards": [
+  {
+   "id": "m00",
+   "name": "O Louco",
+   "numeral": "0",
+   "major": true,
+   "element": "aire",
+   "astro": "Urano",
+   "up": [
+    "começo",
+    "liberdade",
+    "confiança"
+   ],
+   "rev": [
+    "imprudência",
+    "dispersão",
+    "medo do salto"
+   ],
+   "meaningUp": "Um caminho novo se abre e você não precisa ter tudo resolvido para dar o primeiro passo. A inocência aqui é uma força: olhe o mundo com olhos novos.",
+   "meaningRev": "O impulso sem rumo pode levar você à beira do abismo sem rede. Ou o contrário: o medo te paralisa justo quando é hora de pular.",
+   "love": "Uma relação leve e espontânea, ou o convite para soltar expectativas e se deixar surpreender.",
+   "work": "Projeto novo, mudança de rumo ou ideia ainda não testada. Comece pequeno, mas comece.",
+   "advice": "Confie no processo e viaje leve.",
+   "yesNo": "sí",
+   "slug": "o-louco"
+  },
+  {
+   "id": "m01",
+   "name": "O Mago",
+   "numeral": "I",
+   "major": true,
+   "element": "aire",
+   "astro": "Mercúrio",
+   "up": [
+    "vontade",
+    "habilidade",
+    "manifestação"
+   ],
+   "rev": [
+    "manipulação",
+    "talento adormecido",
+    "engano"
+   ],
+   "meaningUp": "Você tem sobre a mesa tudo de que precisa. É hora de concentrar a intenção e transformar a ideia em algo concreto.",
+   "meaningRev": "Recursos desperdiçados ou palavras que prometem mais do que entregam. Veja se alguém, inclusive você, está fazendo truques.",
+   "love": "Atração magnética e conversa brilhante. Certifique-se de que há sinceridade por trás do charme.",
+   "work": "Bom momento para apresentar, negociar ou lançar. Sua comunicação abre portas.",
+   "advice": "O que você nomeia com clareza começa a existir.",
+   "yesNo": "sí",
+   "slug": "o-mago"
+  },
+  {
+   "id": "m02",
+   "name": "A Sacerdotisa",
+   "numeral": "II",
+   "major": true,
+   "element": "agua",
+   "astro": "Lua",
+   "up": [
+    "intuição",
+    "mistério",
+    "saber interior"
+   ],
+   "rev": [
+    "segredos",
+    "desconexão",
+    "ruído mental"
+   ],
+   "meaningUp": "A resposta não está fora, mas no silêncio. Observe, escute seus sonhos e deixe o oculto se revelar no próprio ritmo.",
+   "meaningRev": "Você ignora um pressentimento ou há informações escondidas. Ruído demais abafa sua voz interior.",
+   "love": "Um vínculo profundo que ainda não foi dito em voz alta. Paciência: nem tudo se força.",
+   "work": "Pesquise antes de decidir. Há dados que ainda não vieram à tona.",
+   "advice": "Fique em silêncio e escute o que você já sabe.",
+   "yesNo": "quizás",
+   "slug": "a-sacerdotisa"
+  },
+  {
+   "id": "m03",
+   "name": "A Imperatriz",
+   "numeral": "III",
+   "major": true,
+   "element": "tierra",
+   "astro": "Vênus",
+   "up": [
+    "abundância",
+    "criatividade",
+    "cuidado"
+   ],
+   "rev": [
+    "bloqueio criativo",
+    "dependência",
+    "descuido consigo"
+   ],
+   "meaningUp": "Fertilidade em sentido amplo: ideias, projetos e afetos que crescem. Aproveite os sentidos e nutra o que você ama.",
+   "meaningRev": "Você dá tanto aos outros que esquece de si, ou a criatividade secou por falta de descanso.",
+   "love": "Ternura, sensualidade e compromisso afetuoso. Uma fase de florescimento.",
+   "work": "Projetos que dão frutos. Criar com prazer funciona melhor do que criar sob pressão.",
+   "advice": "Cuide da raiz e a flor virá.",
+   "yesNo": "sí",
+   "slug": "a-imperatriz"
+  },
+  {
+   "id": "m04",
+   "name": "O Imperador",
+   "numeral": "IV",
+   "major": true,
+   "element": "fuego",
+   "astro": "Áries",
+   "up": [
+    "estrutura",
+    "autoridade",
+    "estabilidade"
+   ],
+   "rev": [
+    "rigidez",
+    "controle",
+    "falta de disciplina"
+   ],
+   "meaningUp": "Ordem, limites claros e liderança. Construir algo duradouro exige um plano e firmeza para sustentá-lo.",
+   "meaningRev": "O controle vira tirania, ou falta a estrutura que daria forma aos seus planos.",
+   "love": "Segurança e proteção. Cuidado para não confundir cuidar com mandar.",
+   "work": "Assuma o comando, defina processos e prazos. Bom momento para empreender com a cabeça.",
+   "advice": "Faça a fundação antes de erguer as paredes.",
+   "yesNo": "sí",
+   "slug": "o-imperador"
+  },
+  {
+   "id": "m05",
+   "name": "O Hierofante",
+   "numeral": "V",
+   "major": true,
+   "element": "tierra",
+   "astro": "Touro",
+   "up": [
+    "tradição",
+    "ensino",
+    "pertencimento"
+   ],
+   "rev": [
+    "rebeldia",
+    "dogma",
+    "caminho próprio"
+   ],
+   "meaningUp": "Aprender com quem já percorreu o caminho. Instituições, rituais e mestres que trazem sentido e comunidade.",
+   "meaningRev": "As regras herdadas ficaram pequenas. É hora de questionar e encontrar sua própria forma de crer.",
+   "love": "Compromisso formal, valores em comum ou a aprovação das pessoas próximas.",
+   "work": "Formação, mentoria ou trabalhar dentro de uma organização sólida.",
+   "advice": "Encontre um bom mestre e depois aprenda a ser o seu.",
+   "yesNo": "sí",
+   "slug": "o-hierofante"
+  },
+  {
+   "id": "m06",
+   "name": "Os Enamorados",
+   "numeral": "VI",
+   "major": true,
+   "element": "aire",
+   "astro": "Gêmeos",
+   "up": [
+    "união",
+    "escolha",
+    "valores"
+   ],
+   "rev": [
+    "desarmonia",
+    "dúvida",
+    "desalinhamento"
+   ],
+   "meaningUp": "Uma conexão verdadeira e uma decisão que nasce do coração. Escolher pelos seus valores alinha você consigo.",
+   "meaningRev": "Você hesita entre dois caminhos, ou uma relação já não reflete quem você é. Falta coerência entre o que sente e o que faz.",
+   "love": "Afinidade profunda, paixão ou uma decisão importante a dois.",
+   "work": "Uma parceria promissora ou a escolha entre duas propostas. Decida pelo que você valoriza.",
+   "advice": "Escolha o que faz você ser mais você.",
+   "yesNo": "sí",
+   "slug": "os-enamorados"
+  },
+  {
+   "id": "m07",
+   "name": "O Carro",
+   "numeral": "VII",
+   "major": true,
+   "element": "agua",
+   "astro": "Câncer",
+   "up": [
+    "avanço",
+    "determinação",
+    "vitória"
+   ],
+   "rev": [
+    "descontrole",
+    "forças opostas",
+    "estagnação"
+   ],
+   "meaningUp": "Você avança com força ao alinhar impulsos opostos na mesma direção. A vitória vem pela vontade.",
+   "meaningRev": "Cada parte de você puxa para um lado. Sem direção clara, o movimento vira caos.",
+   "love": "Avançar juntos, mudanças de casa ou viagens a dois. Que ninguém segure as rédeas sozinho.",
+   "work": "Progresso rápido, promoção ou um objetivo conquistado com esforço.",
+   "advice": "Segure as rédeas e olhe para o horizonte.",
+   "yesNo": "sí",
+   "slug": "o-carro"
+  },
+  {
+   "id": "m08",
+   "name": "A Força",
+   "numeral": "VIII",
+   "major": true,
+   "element": "fuego",
+   "astro": "Leão",
+   "up": [
+    "coragem",
+    "compaixão",
+    "serenidade"
+   ],
+   "rev": [
+    "insegurança",
+    "impulsividade",
+    "esgotamento"
+   ],
+   "meaningUp": "A verdadeira força é suave. Você doma o selvagem com paciência, não com violência, e isso te torna invencível.",
+   "meaningRev": "Você duvida de si ou reage com rispidez. Sua energia precisa de cuidado antes de exigir mais dela.",
+   "love": "Paciência e ternura que curam. Uma relação sustentada pela confiança.",
+   "work": "Você lida com a pressão com calma. Sua serenidade inspira os outros.",
+   "advice": "Acalme, não domine.",
+   "yesNo": "sí",
+   "slug": "a-forca"
+  },
+  {
+   "id": "m09",
+   "name": "O Eremita",
+   "numeral": "IX",
+   "major": true,
+   "element": "tierra",
+   "astro": "Virgem",
+   "up": [
+    "introspecção",
+    "sabedoria",
+    "solidão fértil"
+   ],
+   "rev": [
+    "isolamento",
+    "desconexão",
+    "fuga"
+   ],
+   "meaningUp": "Recolher-se por um tempo devolve a clareza. Sua própria luz basta para o próximo trecho do caminho.",
+   "meaningRev": "A solidão virou clausura, ou você evita olhar para dentro com tanto barulho.",
+   "love": "Necessidade de espaço próprio. Uma pausa que pode fortalecer o vínculo.",
+   "work": "Estudo, especialização ou trabalho solo. Aprofunde em vez de se dispersar.",
+   "advice": "Acenda sua lanterna e caminhe devagar.",
+   "yesNo": "quizás",
+   "slug": "o-eremita"
+  },
+  {
+   "id": "m10",
+   "name": "A Roda da Fortuna",
+   "numeral": "X",
+   "major": true,
+   "element": "fuego",
+   "astro": "Júpiter",
+   "up": [
+    "ciclos",
+    "destino",
+    "virada"
+   ],
+   "rev": [
+    "resistência à mudança",
+    "má fase",
+    "repetição"
+   ],
+   "meaningUp": "A roda gira e traz uma mudança de sorte. O que começa agora faz parte de um ciclo maior.",
+   "meaningRev": "Você se agarra ao que vai embora ou repete um padrão conhecido. Lembre-se: nenhuma fase é eterna.",
+   "love": "Encontros que parecem coisa do destino, ou uma nova etapa na relação.",
+   "work": "Oportunidade inesperada. Suba na roda quando ela passar.",
+   "advice": "Flua com o giro em vez de freá-lo.",
+   "yesNo": "sí",
+   "slug": "a-roda-da-fortuna"
+  },
+  {
+   "id": "m11",
+   "name": "A Justiça",
+   "numeral": "XI",
+   "major": true,
+   "element": "aire",
+   "astro": "Libra",
+   "up": [
+    "equilíbrio",
+    "verdade",
+    "causa e efeito"
+   ],
+   "rev": [
+    "injustiça",
+    "parcialidade",
+    "fugir da responsabilidade"
+   ],
+   "meaningUp": "Toda ação tem consequência. Aja com honestidade e o resultado será justo.",
+   "meaningRev": "Algo não foi bem medido, ou você está fugindo da sua parte. A verdade acaba aparecendo.",
+   "love": "Relação equilibrada, acordos claros. Dê e receba na mesma medida.",
+   "work": "Contratos, questões legais ou decisões objetivas. Leia as letras miúdas.",
+   "advice": "Seja justo consigo e com os outros.",
+   "yesNo": "quizás",
+   "slug": "a-justica"
+  },
+  {
+   "id": "m12",
+   "name": "O Enforcado",
+   "numeral": "XII",
+   "major": true,
+   "element": "agua",
+   "astro": "Netuno",
+   "up": [
+    "pausa",
+    "nova perspectiva",
+    "entrega"
+   ],
+   "rev": [
+    "estagnação",
+    "sacrifício inútil",
+    "indecisão"
+   ],
+   "meaningUp": "Parar não é perder tempo. Olhe o problema de cabeça para baixo e verá o que antes estava oculto.",
+   "meaningRev": "Você espera sem sentido ou se sacrifica por algo que não merece. É hora de soltar ou decidir.",
+   "love": "Uma relação em suspenso. Observe sem forçar: a resposta virá.",
+   "work": "Projeto parado. Use a pausa para repensar a estratégia.",
+   "advice": "Solte o controle e mude o ângulo.",
+   "yesNo": "quizás",
+   "slug": "o-enforcado"
+  },
+  {
+   "id": "m13",
+   "name": "A Morte",
+   "numeral": "XIII",
+   "major": true,
+   "element": "agua",
+   "astro": "Escorpião",
+   "up": [
+    "transformação",
+    "fim",
+    "renovação"
+   ],
+   "rev": [
+    "resistência",
+    "medo da mudança",
+    "estagnação"
+   ],
+   "meaningUp": "Algo termina para que outra coisa possa nascer. Não é literal: é uma troca de pele necessária.",
+   "meaningRev": "Você resiste a encerrar uma etapa que já acabou. Quanto mais segura, mais pesa.",
+   "love": "Fim de uma dinâmica, às vezes da própria relação. O novo precisa de espaço.",
+   "work": "Fim de ciclo, reestruturação ou mudança profunda de rumo profissional.",
+   "advice": "Deixe ir o que já foi.",
+   "yesNo": "no",
+   "slug": "a-morte"
+  },
+  {
+   "id": "m14",
+   "name": "A Temperança",
+   "numeral": "XIV",
+   "major": true,
+   "element": "fuego",
+   "astro": "Sagitário",
+   "up": [
+    "equilíbrio",
+    "paciência",
+    "alquimia"
+   ],
+   "rev": [
+    "excesso",
+    "desequilíbrio",
+    "pressa"
+   ],
+   "meaningUp": "Misturar na medida certa. A paciência transforma ingredientes opostos em algo novo e harmonioso.",
+   "meaningRev": "Você vai ao extremo em algo: trabalho, gastos, emoções. Recupere o meio-termo.",
+   "love": "Relação serena, cuidada dia a dia. Reconciliações são possíveis.",
+   "work": "Colaboração e ritmo sustentável. O que você fizer com calma vai durar.",
+   "advice": "Nem tanto ao mar, nem tanto à terra.",
+   "yesNo": "sí",
+   "slug": "a-temperanca"
+  },
+  {
+   "id": "m15",
+   "name": "O Diabo",
+   "numeral": "XV",
+   "major": true,
+   "element": "tierra",
+   "astro": "Capricórnio",
+   "up": [
+    "apego",
+    "tentação",
+    "sombra"
+   ],
+   "rev": [
+    "libertação",
+    "despertar",
+    "romper correntes"
+   ],
+   "meaningUp": "Algo prende você: um hábito, uma relação ou um medo. As correntes costumam estar mais frouxas do que parece.",
+   "meaningRev": "Você reconhece a armadilha e começa a se libertar. É hora de cortar o que te consome.",
+   "love": "Paixão intensa, mas também possessividade ou dependência. Veja o que te mantém ali.",
+   "work": "Ambição ou um trabalho que escraviza. A que preço?",
+   "advice": "Dê nome à sua corrente e solte-a.",
+   "yesNo": "no",
+   "slug": "o-diabo"
+  },
+  {
+   "id": "m16",
+   "name": "A Torre",
+   "numeral": "XVI",
+   "major": true,
+   "element": "fuego",
+   "astro": "Marte",
+   "up": [
+    "ruptura",
+    "revelação",
+    "abalo"
+   ],
+   "rev": [
+    "crise evitada",
+    "medo do colapso",
+    "mudança interna"
+   ],
+   "meaningUp": "O que foi construído sobre bases falsas cai de uma vez. Dói, mas o raio também ilumina a verdade.",
+   "meaningRev": "Você tenta escorar o que está balançando, ou a transformação acontece por dentro, sem barulho.",
+   "love": "Uma revelação que muda tudo. O que é autêntico vai sobreviver.",
+   "work": "Mudanças bruscas, demissões ou viradas inesperadas. Abra espaço para reconstruir melhor.",
+   "advice": "Deixe cair o que não é verdade.",
+   "yesNo": "no",
+   "slug": "a-torre"
+  },
+  {
+   "id": "m17",
+   "name": "A Estrela",
+   "numeral": "XVII",
+   "major": true,
+   "element": "aire",
+   "astro": "Aquário",
+   "up": [
+    "esperança",
+    "cura",
+    "inspiração"
+   ],
+   "rev": [
+    "desânimo",
+    "falta de fé",
+    "desconexão"
+   ],
+   "meaningUp": "Depois da tempestade vem a calma. Há motivos para acreditar: você está se curando e o futuro brilha.",
+   "meaningRev": "Você perdeu a confiança em si ou no caminho. A luz continua lá, mesmo que agora não a veja.",
+   "love": "Amor sincero e curador. Abrir-se sem medo atrai o que você deseja.",
+   "work": "Inspiração e visão de longo prazo. Compartilhe suas ideias.",
+   "advice": "Siga a luz mais distante.",
+   "yesNo": "sí",
+   "slug": "a-estrela"
+  },
+  {
+   "id": "m18",
+   "name": "A Lua",
+   "numeral": "XVIII",
+   "major": true,
+   "element": "agua",
+   "astro": "Peixes",
+   "up": [
+    "ilusão",
+    "sonhos",
+    "incerteza"
+   ],
+   "rev": [
+    "clareza",
+    "medos que se dissolvem",
+    "verdade revelada"
+   ],
+   "meaningUp": "Nem tudo é o que parece. Caminhe com cuidado entre sombras e escute seu inconsciente.",
+   "meaningRev": "A névoa começa a se dissipar. Os medos perdem força quando você os encara.",
+   "love": "Dúvidas, idealização ou algo não dito. Peça clareza antes de supor.",
+   "work": "Informações confusas. Não assine nada sem entender por completo.",
+   "advice": "Confie no seu instinto, não nos seus medos.",
+   "yesNo": "quizás",
+   "slug": "a-lua"
+  },
+  {
+   "id": "m19",
+   "name": "O Sol",
+   "numeral": "XIX",
+   "major": true,
+   "element": "fuego",
+   "astro": "Sol",
+   "up": [
+    "alegria",
+    "sucesso",
+    "vitalidade"
+   ],
+   "rev": [
+    "otimismo excessivo",
+    "atraso",
+    "brilho apagado"
+   ],
+   "meaningUp": "Clareza, celebração e energia. Tudo se ilumina: é o seu momento de brilhar sem pedir licença.",
+   "meaningRev": "A alegria está aí, mas algo a encobre. Ou talvez a expectativa esteja alta demais.",
+   "love": "Felicidade compartilhada, relação luminosa e sincera.",
+   "work": "Sucesso visível e reconhecimento. Mostre seu trabalho.",
+   "advice": "Deixe-se ver.",
+   "yesNo": "sí",
+   "slug": "o-sol"
+  },
+  {
+   "id": "m20",
+   "name": "O Julgamento",
+   "numeral": "XX",
+   "major": true,
+   "element": "fuego",
+   "astro": "Plutão",
+   "up": [
+    "despertar",
+    "chamado",
+    "renascimento"
+   ],
+   "rev": [
+    "autocrítica",
+    "dúvida",
+    "ignorar o chamado"
+   ],
+   "meaningUp": "Um chamado interior desperta você. Faça um balanço, perdoe o passado e renasça com propósito.",
+   "meaningRev": "Você se julga com dureza ou faz ouvidos moucos ao que a alma pede.",
+   "love": "Segundas chances ou uma decisão definitiva depois de refletir.",
+   "work": "Vocação. Hora de se dedicar ao que realmente te chama.",
+   "advice": "Responda ao chamado.",
+   "yesNo": "sí",
+   "slug": "o-julgamento"
+  },
+  {
+   "id": "m21",
+   "name": "O Mundo",
+   "numeral": "XXI",
+   "major": true,
+   "element": "tierra",
+   "astro": "Saturno",
+   "up": [
+    "plenitude",
+    "conquista",
+    "integração"
+   ],
+   "rev": [
+    "ciclo incompleto",
+    "atalhos",
+    "falta de fechamento"
+   ],
+   "meaningUp": "Um ciclo se completa com sucesso. Celebre a jornada e prepare-se para a próxima dança.",
+   "meaningRev": "Falta fechar algo para seguir. Não busque atalhos no fim do caminho.",
+   "love": "Plenitude e união completa. A relação chega a uma nova etapa.",
+   "work": "Meta cumprida, projeto concluído ou expansão internacional.",
+   "advice": "Celebre o que conquistou antes de recomeçar.",
+   "yesNo": "sí",
+   "slug": "o-mundo"
+  },
+  {
+   "id": "bastos-01",
+   "name": "Ás de Paus",
+   "numeral": "Ás",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "faísca",
+    "inspiração",
+    "potencial"
+   ],
+   "rev": [
+    "atraso",
+    "falta de impulso",
+    "ideia vazia"
+   ],
+   "meaningUp": "Uma faísca criativa acende algo novo. Você tem energia para começar: aproveite enquanto arde.",
+   "meaningRev": "A ideia existe, mas não pega fogo. Veja se falta motivação ou só o momento certo.",
+   "love": "Atração repentina e desejo vivo.",
+   "work": "Um projeto nasce com força. Dê o primeiro passo hoje.",
+   "advice": "Aja enquanto a chama está viva.",
+   "yesNo": "sí",
+   "slug": "as-de-paus"
+  },
+  {
+   "id": "bastos-02",
+   "name": "Dois de Paus",
+   "numeral": "II",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "planejamento",
+    "visão",
+    "decisão"
+   ],
+   "rev": [
+    "medo do desconhecido",
+    "falta de plano"
+   ],
+   "meaningUp": "Você olha o horizonte com o mundo na mão. Hora de decidir para onde expandir.",
+   "meaningRev": "Você fica na zona conhecida por medo de sair. Sem plano, a visão vira sonho.",
+   "love": "Planejar um futuro juntos ou decidir se vale apostar.",
+   "work": "Estratégia de longo prazo. Escolha um mercado, um caminho.",
+   "advice": "Trace o mapa antes de partir.",
+   "yesNo": "sí",
+   "slug": "dois-de-paus"
+  },
+  {
+   "id": "bastos-03",
+   "name": "Três de Paus",
+   "numeral": "III",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "expansão",
+    "horizonte",
+    "espera ativa"
+   ],
+   "rev": [
+    "obstáculos",
+    "atrasos",
+    "visão curta"
+   ],
+   "meaningUp": "O que você plantou começa a se mover. Olhe mais longe: seus navios estão chegando.",
+   "meaningRev": "Os resultados demoram mais do que o previsto. Ajuste expectativas sem desistir.",
+   "love": "Relação a distância ou voltada para o futuro.",
+   "work": "Comércio, viagens ou crescimento no exterior.",
+   "advice": "Olhe longe e prepare-se para receber.",
+   "yesNo": "sí",
+   "slug": "tres-de-paus"
+  },
+  {
+   "id": "bastos-04",
+   "name": "Quatro de Paus",
+   "numeral": "IV",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "celebração",
+    "lar",
+    "estabilidade"
+   ],
+   "rev": [
+    "tensão em casa",
+    "transição",
+    "festa adiada"
+   ],
+   "meaningUp": "Uma conquista merece ser celebrada. Lar, comunidade e alegria compartilhada.",
+   "meaningRev": "Algo impede a celebração ou há atritos no ambiente próximo.",
+   "love": "Compromisso, morar junto, festas a dois.",
+   "work": "Marco alcançado. Reconheça a equipe.",
+   "advice": "Pare para celebrar o que construiu.",
+   "yesNo": "sí",
+   "slug": "quatro-de-paus"
+  },
+  {
+   "id": "bastos-05",
+   "name": "Cinco de Paus",
+   "numeral": "V",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "competição",
+    "atrito",
+    "desafio"
+   ],
+   "rev": [
+    "evitar conflito",
+    "tensão interna",
+    "trégua"
+   ],
+   "meaningUp": "Muitas vozes se chocam ao mesmo tempo. O atrito pode ser criativo se ninguém jogar sujo.",
+   "meaningRev": "Você evita uma discussão necessária ou o conflito se volta para dentro.",
+   "love": "Brigas de ego. Escutem mais do que debatem.",
+   "work": "Competição no mercado ou na equipe. Destaque-se com jogo limpo.",
+   "advice": "Compita consigo, não com todos.",
+   "yesNo": "quizás",
+   "slug": "cinco-de-paus"
+  },
+  {
+   "id": "bastos-06",
+   "name": "Seis de Paus",
+   "numeral": "VI",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "vitória",
+    "reconhecimento",
+    "confiança"
+   ],
+   "rev": [
+    "ego",
+    "queda de popularidade",
+    "insegurança"
+   ],
+   "meaningUp": "Você volta vitorioso e os outros veem. Aproveite o reconhecimento merecido.",
+   "meaningRev": "O sucesso demora ou se apoia em aparências.",
+   "love": "Orgulho do casal, relação que se mostra ao mundo.",
+   "work": "Promoção, prêmio ou boa reputação.",
+   "advice": "Receba o aplauso sem morar nele.",
+   "yesNo": "sí",
+   "slug": "seis-de-paus"
+  },
+  {
+   "id": "bastos-07",
+   "name": "Sete de Paus",
+   "numeral": "VII",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "defesa",
+    "perseverança",
+    "firmeza"
+   ],
+   "rev": [
+    "esgotamento",
+    "rendição",
+    "sentir-se superado"
+   ],
+   "meaningUp": "Você está em terreno alto: defenda sua posição com convicção, mesmo sob pressão.",
+   "meaningRev": "A luta desgasta. Escolha quais batalhas merecem sua energia.",
+   "love": "Defender a relação de pressões externas.",
+   "work": "Proteger sua ideia da concorrência.",
+   "advice": "Mantenha sua posição.",
+   "yesNo": "sí",
+   "slug": "sete-de-paus"
+  },
+  {
+   "id": "bastos-08",
+   "name": "Oito de Paus",
+   "numeral": "VIII",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "velocidade",
+    "notícias",
+    "movimento"
+   ],
+   "rev": [
+    "atrasos",
+    "pressa",
+    "frustração"
+   ],
+   "meaningUp": "Tudo acelera: mensagens, viagens, respostas. As coisas fluem sem obstáculos.",
+   "meaningRev": "As notícias não chegam ou a pressa te faz tropeçar.",
+   "love": "Mensagens, paixões súbitas e avanços rápidos.",
+   "work": "Decisões ágeis e comunicações importantes.",
+   "advice": "Mova-se com o vento a favor.",
+   "yesNo": "sí",
+   "slug": "oito-de-paus"
+  },
+  {
+   "id": "bastos-09",
+   "name": "Nove de Paus",
+   "numeral": "IX",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "resiliência",
+    "última prova",
+    "perseverança"
+   ],
+   "rev": [
+    "paranoia",
+    "cansaço",
+    "rigidez defensiva"
+   ],
+   "meaningUp": "Você está cansado, mas quase chegando. Uma última prova antes da meta.",
+   "meaningRev": "Você se defende de tudo, até do que não te ataca.",
+   "love": "Feridas do passado que geram desconfiança.",
+   "work": "Último esforço antes da entrega.",
+   "advice": "Mais um passo: você está perto.",
+   "yesNo": "quizás",
+   "slug": "nove-de-paus"
+  },
+  {
+   "id": "bastos-10",
+   "name": "Dez de Paus",
+   "numeral": "X",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "fardo",
+    "responsabilidade",
+    "excesso"
+   ],
+   "rev": [
+    "delegar",
+    "soltar peso",
+    "esgotamento"
+   ],
+   "meaningUp": "Você carrega peso demais. O sucesso veio, mas agora pesa. Veja o que pode soltar.",
+   "meaningRev": "Você começa a delegar, ou o peso já te venceu.",
+   "love": "Um dos dois sustenta a relação sozinho.",
+   "work": "Excesso de tarefas. Priorize ou delegue.",
+   "advice": "Você não precisa carregar tudo.",
+   "yesNo": "no",
+   "slug": "dez-de-paus"
+  },
+  {
+   "id": "bastos-11",
+   "name": "Valete de Paus",
+   "numeral": "Valete",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "entusiasmo",
+    "exploração",
+    "mensagem"
+   ],
+   "rev": [
+    "ideias pela metade",
+    "impaciência",
+    "imaturidade"
+   ],
+   "meaningUp": "Uma curiosidade nova te acende. Explore, aprenda e se jogue na descoberta.",
+   "meaningRev": "Muito entusiasmo e pouco percurso. Termine o que começa.",
+   "love": "Paquera divertida, energia jovem.",
+   "work": "Formação ou primeiro emprego com empolgação.",
+   "advice": "Seja aprendiz com fogo.",
+   "yesNo": "sí",
+   "slug": "valete-de-paus"
+  },
+  {
+   "id": "bastos-12",
+   "name": "Cavaleiro de Paus",
+   "numeral": "Cavaleiro",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "aventura",
+    "impulso",
+    "paixão"
+   ],
+   "rev": [
+    "impulsividade",
+    "imprudência",
+    "dispersão"
+   ],
+   "meaningUp": "Você galopa atrás do que deseja. Coragem e vontade de devorar o mundo.",
+   "meaningRev": "Você corre tanto que não sabe para onde. Freie antes de se queimar.",
+   "love": "Paixão intensa, talvez passageira.",
+   "work": "Mudanças rápidas ou troca de emprego.",
+   "advice": "Lance-se, mas com rumo.",
+   "yesNo": "sí",
+   "slug": "cavaleiro-de-paus"
+  },
+  {
+   "id": "bastos-13",
+   "name": "Rainha de Paus",
+   "numeral": "Rainha",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "carisma",
+    "segurança",
+    "calor"
+   ],
+   "rev": [
+    "ciúmes",
+    "insegurança",
+    "exigência"
+   ],
+   "meaningUp": "Você brilha com confiança e contagia energia. Liderança calorosa e magnética.",
+   "meaningRev": "A insegurança se disfarça de controle ou ciúmes.",
+   "love": "Sedução segura e relação vibrante.",
+   "work": "Liderança inspiradora, boa imagem pública.",
+   "advice": "Confie na sua luz.",
+   "yesNo": "sí",
+   "slug": "rainha-de-paus"
+  },
+  {
+   "id": "bastos-14",
+   "name": "Rei de Paus",
+   "numeral": "Rei",
+   "major": false,
+   "suit": "bastos",
+   "element": "fuego",
+   "up": [
+    "visão",
+    "liderança",
+    "empreendedorismo"
+   ],
+   "rev": [
+    "autoritarismo",
+    "impaciência",
+    "expectativas exageradas"
+   ],
+   "meaningUp": "Um líder com visão que transforma ideias em fatos. Inspire pelo exemplo.",
+   "meaningRev": "A liderança vira imposição ou você perde a paciência com os outros.",
+   "love": "Parceiro protetor e apaixonado.",
+   "work": "Empreender, dirigir, arriscar com cabeça.",
+   "advice": "Lidere com fogo e visão.",
+   "yesNo": "sí",
+   "slug": "rei-de-paus"
+  },
+  {
+   "id": "copas-01",
+   "name": "Ás de Copas",
+   "numeral": "Ás",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "amor novo",
+    "emoção",
+    "abertura"
+   ],
+   "rev": [
+    "bloqueio emocional",
+    "vazio",
+    "amor contido"
+   ],
+   "meaningUp": "O coração transborda. Um sentimento novo, puro e generoso começa a fluir.",
+   "meaningRev": "As emoções estagnam ou você não se permite sentir.",
+   "love": "Início de um amor ou reconciliação profunda.",
+   "work": "Trabalho que te preenche emocionalmente.",
+   "advice": "Abra o coração e deixe fluir.",
+   "yesNo": "sí",
+   "slug": "as-de-copas"
+  },
+  {
+   "id": "copas-02",
+   "name": "Dois de Copas",
+   "numeral": "II",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "conexão",
+    "reciprocidade",
+    "pacto"
+   ],
+   "rev": [
+    "desequilíbrio",
+    "rompimento",
+    "mal-entendido"
+   ],
+   "meaningUp": "Duas almas se reconhecem. Um vínculo de igual para igual, baseado no respeito.",
+   "meaningRev": "A reciprocidade falha ou há um mal-entendido entre duas pessoas.",
+   "love": "Atração mútua e compromisso.",
+   "work": "Aliança ou sócio de confiança.",
+   "advice": "Busque um igual, não um salvador.",
+   "yesNo": "sí",
+   "slug": "dois-de-copas"
+  },
+  {
+   "id": "copas-03",
+   "name": "Três de Copas",
+   "numeral": "III",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "amizade",
+    "celebração",
+    "comunidade"
+   ],
+   "rev": [
+    "excesso",
+    "fofoca",
+    "isolamento"
+   ],
+   "meaningUp": "Um brinde entre amigos. A alegria compartilhada multiplica a sorte.",
+   "meaningRev": "Festa demais ou grupos que não somam.",
+   "love": "Amor apoiado pelos amigos. Celebrações.",
+   "work": "Bom clima na equipe.",
+   "advice": "Cerque-se de quem te celebra.",
+   "yesNo": "sí",
+   "slug": "tres-de-copas"
+  },
+  {
+   "id": "copas-04",
+   "name": "Quatro de Copas",
+   "numeral": "IV",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "apatia",
+    "contemplação",
+    "reavaliar"
+   ],
+   "rev": [
+    "nova motivação",
+    "aceitar proposta",
+    "despertar"
+   ],
+   "meaningUp": "Algo te entedia e você não vê a taça que te oferecem. Olhe de novo.",
+   "meaningRev": "Você sai da letargia e aceita o que antes recusava.",
+   "love": "Desinteresse ou rotina. Façam algo diferente.",
+   "work": "Desmotivação. Busque um desafio novo.",
+   "advice": "Repare no que estão te oferecendo.",
+   "yesNo": "quizás",
+   "slug": "quatro-de-copas"
+  },
+  {
+   "id": "copas-05",
+   "name": "Cinco de Copas",
+   "numeral": "V",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "perda",
+    "luto",
+    "decepção"
+   ],
+   "rev": [
+    "aceitação",
+    "perdão",
+    "seguir em frente"
+   ],
+   "meaningUp": "Você chora o que foi derramado e não vê as taças que continuam de pé. O luto é necessário, mas não eterno.",
+   "meaningRev": "Você começa a soltar a tristeza e a ver o que ainda tem.",
+   "love": "Decepção ou término. Dê-se tempo.",
+   "work": "Um projeto que falhou e ensina.",
+   "advice": "Vire-se: ainda há taças cheias.",
+   "yesNo": "no",
+   "slug": "cinco-de-copas"
+  },
+  {
+   "id": "copas-06",
+   "name": "Seis de Copas",
+   "numeral": "VI",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "nostalgia",
+    "infância",
+    "inocência"
+   ],
+   "rev": [
+    "viver no passado",
+    "idealizar",
+    "amadurecer"
+   ],
+   "meaningUp": "Lembranças doces e gestos simples. Reconecte-se com sua criança interior.",
+   "meaningRev": "O passado te prende. O antes não foi tão perfeito assim.",
+   "love": "Um amor do passado ou ternura simples.",
+   "work": "Voltar a algo que te fazia feliz.",
+   "advice": "Brinque como quando era criança.",
+   "yesNo": "sí",
+   "slug": "seis-de-copas"
+  },
+  {
+   "id": "copas-07",
+   "name": "Sete de Copas",
+   "numeral": "VII",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "fantasia",
+    "opções",
+    "ilusão"
+   ],
+   "rev": [
+    "clareza",
+    "decisão",
+    "foco"
+   ],
+   "meaningUp": "Muitas opções brilham, mas nem todas são reais. Separe o desejo da miragem.",
+   "meaningRev": "A névoa se dissipa e você finalmente escolhe.",
+   "love": "Idealizar alguém ou ter várias opções.",
+   "work": "Caminhos demais: concretize um.",
+   "advice": "Escolha uma taça e beba.",
+   "yesNo": "quizás",
+   "slug": "sete-de-copas"
+  },
+  {
+   "id": "copas-08",
+   "name": "Oito de Copas",
+   "numeral": "VIII",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "partir",
+    "busca",
+    "desapego"
+   ],
+   "rev": [
+    "medo de ir",
+    "estagnação",
+    "voltar"
+   ],
+   "meaningUp": "Você deixa para trás o que já não preenche para buscar algo mais profundo.",
+   "meaningRev": "Você sabe que deve ir, mas não ousa, ou volta por medo.",
+   "love": "Afastar-se de uma relação que não nutre.",
+   "work": "Deixar um emprego em busca de sentido.",
+   "advice": "Vá em direção ao que te chama.",
+   "yesNo": "no",
+   "slug": "oito-de-copas"
+  },
+  {
+   "id": "copas-09",
+   "name": "Nove de Copas",
+   "numeral": "IX",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "desejo realizado",
+    "satisfação",
+    "gratidão"
+   ],
+   "rev": [
+    "insatisfação",
+    "materialismo",
+    "excesso"
+   ],
+   "meaningUp": "A carta do desejo: o que você pediu chega. Aproveite e agradeça.",
+   "meaningRev": "Você tem o que queria e ainda assim falta algo.",
+   "love": "Felicidade e plenitude emocional.",
+   "work": "Conquista satisfatória.",
+   "advice": "Faça seu pedido com clareza.",
+   "yesNo": "sí",
+   "slug": "nove-de-copas"
+  },
+  {
+   "id": "copas-10",
+   "name": "Dez de Copas",
+   "numeral": "X",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "harmonia",
+    "família",
+    "plenitude"
+   ],
+   "rev": [
+    "discórdia",
+    "expectativas",
+    "desconexão familiar"
+   ],
+   "meaningUp": "Um arco-íris sobre o lar: harmonia, família e felicidade duradoura.",
+   "meaningRev": "A imagem de felicidade não corresponde à realidade.",
+   "love": "Relação estável e feliz.",
+   "work": "Equilíbrio entre trabalho e vida.",
+   "advice": "Cuide do que te faz sentir em casa.",
+   "yesNo": "sí",
+   "slug": "dez-de-copas"
+  },
+  {
+   "id": "copas-11",
+   "name": "Valete de Copas",
+   "numeral": "Valete",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "sensibilidade",
+    "mensagem",
+    "criatividade"
+   ],
+   "rev": [
+    "imaturidade emocional",
+    "bloqueio criativo"
+   ],
+   "meaningUp": "Uma surpresa terna ou uma ideia criativa inesperada. Escute sua sensibilidade.",
+   "meaningRev": "Emoções à flor da pele ou criatividade bloqueada.",
+   "love": "Declaração ou mensagem romântica.",
+   "work": "Ideia criativa que vale explorar.",
+   "advice": "Ouse sentir em voz alta.",
+   "yesNo": "sí",
+   "slug": "valete-de-copas"
+  },
+  {
+   "id": "copas-12",
+   "name": "Cavaleiro de Copas",
+   "numeral": "Cavaleiro",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "romance",
+    "proposta",
+    "idealismo"
+   ],
+   "rev": [
+    "promessas vazias",
+    "ciúmes",
+    "decepção"
+   ],
+   "meaningUp": "Chega alguém com o coração na mão. Romance, propostas e cavalheirismo.",
+   "meaningRev": "Promessas bonitas sem ações por trás.",
+   "love": "Proposta romântica ou cortejo.",
+   "work": "Uma oferta atraente: analise-a.",
+   "advice": "Siga o coração de olhos abertos.",
+   "yesNo": "sí",
+   "slug": "cavaleiro-de-copas"
+  },
+  {
+   "id": "copas-13",
+   "name": "Rainha de Copas",
+   "numeral": "Rainha",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "empatia",
+    "intuição",
+    "cuidado"
+   ],
+   "rev": [
+    "dependência",
+    "cuidar demais",
+    "transbordar"
+   ],
+   "meaningUp": "Inteligência emocional profunda. Você cuida sem se perder.",
+   "meaningRev": "Você absorve as emoções alheias até se esgotar.",
+   "love": "Amor compassivo e compreensivo.",
+   "work": "Trabalho de cuidado, terapia ou arte.",
+   "advice": "Cuide de si como cuida dos outros.",
+   "yesNo": "sí",
+   "slug": "rainha-de-copas"
+  },
+  {
+   "id": "copas-14",
+   "name": "Rei de Copas",
+   "numeral": "Rei",
+   "major": false,
+   "suit": "copas",
+   "element": "agua",
+   "up": [
+    "equilíbrio emocional",
+    "diplomacia",
+    "calma"
+   ],
+   "rev": [
+    "manipulação",
+    "frieza",
+    "repressão"
+   ],
+   "meaningUp": "Você domina suas emoções sem negá-las. Calma no meio do mar.",
+   "meaningRev": "Você controla tanto o que sente que parece frio.",
+   "love": "Parceiro maduro e estável.",
+   "work": "Liderança serena e diplomática.",
+   "advice": "Seja o porto na tempestade.",
+   "yesNo": "sí",
+   "slug": "rei-de-copas"
+  },
+  {
+   "id": "espadas-01",
+   "name": "Ás de Espadas",
+   "numeral": "Ás",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "clareza",
+    "verdade",
+    "ideia nova"
+   ],
+   "rev": [
+    "confusão",
+    "crueldade",
+    "mal-entendido"
+   ],
+   "meaningUp": "Uma ideia corta a névoa. A verdade se impõe com clareza e força.",
+   "meaningRev": "Pensamentos confusos ou palavras que ferem.",
+   "love": "Conversa sincera que esclarece tudo.",
+   "work": "Ideia brilhante ou decisão firme.",
+   "advice": "Diga a verdade com precisão.",
+   "yesNo": "sí",
+   "slug": "as-de-espadas"
+  },
+  {
+   "id": "espadas-02",
+   "name": "Dois de Espadas",
+   "numeral": "II",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "indecisão",
+    "bloqueio",
+    "trégua"
+   ],
+   "rev": [
+    "decidir",
+    "informação revelada",
+    "ansiedade"
+   ],
+   "meaningUp": "Você venda os olhos para não escolher. A trégua não pode durar para sempre.",
+   "meaningRev": "A decisão não pode mais esperar, ou a tensão explode.",
+   "love": "Evitar uma conversa necessária.",
+   "work": "Escolher entre duas opções difíceis.",
+   "advice": "Tire a venda.",
+   "yesNo": "quizás",
+   "slug": "dois-de-espadas"
+  },
+  {
+   "id": "espadas-03",
+   "name": "Três de Espadas",
+   "numeral": "III",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "dor",
+    "verdade que dói",
+    "separação"
+   ],
+   "rev": [
+    "cura",
+    "perdão",
+    "liberar a tristeza"
+   ],
+   "meaningUp": "Uma verdade atravessa o coração. Dói, mas permite curar de verdade.",
+   "meaningRev": "Você começa a se recuperar de uma ferida.",
+   "love": "Desilusão amorosa ou terceiros.",
+   "work": "Decepção profissional.",
+   "advice": "Permita-se sentir para poder soltar.",
+   "yesNo": "no",
+   "slug": "tres-de-espadas"
+  },
+  {
+   "id": "espadas-04",
+   "name": "Quatro de Espadas",
+   "numeral": "IV",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "descanso",
+    "recuperação",
+    "pausa"
+   ],
+   "rev": [
+    "esgotamento",
+    "inquietação",
+    "voltar à ação"
+   ],
+   "meaningUp": "Baixe a espada e descanse. Recuperar forças também é avançar.",
+   "meaningRev": "Você se recusa a parar ou volta antes de estar pronto.",
+   "love": "Vocês precisam de uma pausa para respirar.",
+   "work": "Férias ou afastamento necessário.",
+   "advice": "Descanse sem culpa.",
+   "yesNo": "quizás",
+   "slug": "quatro-de-espadas"
+  },
+  {
+   "id": "espadas-05",
+   "name": "Cinco de Espadas",
+   "numeral": "V",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "conflito",
+    "ego",
+    "vitória vazia"
+   ],
+   "rev": [
+    "reconciliação",
+    "arrependimento",
+    "deixar ir"
+   ],
+   "meaningUp": "Ganhar a qualquer preço deixa um gosto amargo. Vale a pena esta batalha?",
+   "meaningRev": "Você busca reparar ou se retira de um conflito.",
+   "love": "Discussões em que ninguém ganha.",
+   "work": "Concorrência desleal.",
+   "advice": "Escolha a paz em vez de ter razão.",
+   "yesNo": "no",
+   "slug": "cinco-de-espadas"
+  },
+  {
+   "id": "espadas-06",
+   "name": "Seis de Espadas",
+   "numeral": "VI",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "transição",
+    "afastar-se",
+    "calma após a tempestade"
+   ],
+   "rev": [
+    "bagagem emocional",
+    "resistência",
+    "voltar atrás"
+   ],
+   "meaningUp": "Você deixa águas turbulentas por outras mais tranquilas. A viagem cura.",
+   "meaningRev": "Você leva o problema junto ou não consegue partir.",
+   "love": "Deixar para trás juntos uma fase difícil.",
+   "work": "Troca de emprego para algo melhor.",
+   "advice": "Reme para águas calmas.",
+   "yesNo": "sí",
+   "slug": "seis-de-espadas"
+  },
+  {
+   "id": "espadas-07",
+   "name": "Sete de Espadas",
+   "numeral": "VII",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "estratégia",
+    "discrição",
+    "astúcia"
+   ],
+   "rev": [
+    "engano descoberto",
+    "confissão",
+    "consciência"
+   ],
+   "meaningUp": "Você age com cautela e estratégia. Cuidado para não cruzar a linha do engano.",
+   "meaningRev": "Algo oculto vem à tona.",
+   "love": "Segredos na relação.",
+   "work": "Jogue com cautela; proteja suas ideias.",
+   "advice": "Seja astuto, não trapaceiro.",
+   "yesNo": "no",
+   "slug": "sete-de-espadas"
+  },
+  {
+   "id": "espadas-08",
+   "name": "Oito de Espadas",
+   "numeral": "VIII",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "restrição",
+    "vitimismo",
+    "sentir-se preso"
+   ],
+   "rev": [
+    "libertação",
+    "nova perspectiva",
+    "autoaceitação"
+   ],
+   "meaningUp": "Você se sente preso, mas as amarras estão frouxas. A saída está na sua mente.",
+   "meaningRev": "Você começa a ver a saída e se liberta.",
+   "love": "Sentir-se limitado na relação.",
+   "work": "Trabalho que restringe sua liberdade.",
+   "advice": "As cordas estão frouxas.",
+   "yesNo": "no",
+   "slug": "oito-de-espadas"
+  },
+  {
+   "id": "espadas-09",
+   "name": "Nove de Espadas",
+   "numeral": "IX",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "ansiedade",
+    "insônia",
+    "preocupação"
+   ],
+   "rev": [
+    "esperança",
+    "alívio",
+    "pedir ajuda"
+   ],
+   "meaningUp": "A mente gira à noite. Muito do que você teme não aconteceu.",
+   "meaningRev": "Você começa a ver a luz e a falar do que te preocupa.",
+   "love": "Medos que sabotam o vínculo.",
+   "work": "Estresse e pressão mental.",
+   "advice": "Escreva o que teme e olhe à luz do dia.",
+   "yesNo": "no",
+   "slug": "nove-de-espadas"
+  },
+  {
+   "id": "espadas-10",
+   "name": "Dez de Espadas",
+   "numeral": "X",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "fim",
+    "chegar ao fundo",
+    "fechamento"
+   ],
+   "rev": [
+    "recuperação",
+    "ressurgir",
+    "o pior passou"
+   ],
+   "meaningUp": "Um final doloroso, mas definitivo. Daqui só dá para subir.",
+   "meaningRev": "O pior passou e você começa a se levantar.",
+   "love": "Fim de uma relação ou dinâmica.",
+   "work": "Encerramento abrupto. Um novo amanhecer depois.",
+   "advice": "Depois da noite mais escura, amanhece.",
+   "yesNo": "no",
+   "slug": "dez-de-espadas"
+  },
+  {
+   "id": "espadas-11",
+   "name": "Valete de Espadas",
+   "numeral": "Valete",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "curiosidade",
+    "vigilância",
+    "ideias"
+   ],
+   "rev": [
+    "fofoca",
+    "palavras sem ação",
+    "impulsividade"
+   ],
+   "meaningUp": "Mente desperta e curiosa. Observe, pergunte e aprenda.",
+   "meaningRev": "Você fala mais do que faz ou se enrola em boatos.",
+   "love": "Comunicação divertida ou vigilância excessiva.",
+   "work": "Pesquisar, aprender, analisar.",
+   "advice": "Pergunte antes de julgar.",
+   "yesNo": "quizás",
+   "slug": "valete-de-espadas"
+  },
+  {
+   "id": "espadas-12",
+   "name": "Cavaleiro de Espadas",
+   "numeral": "Cavaleiro",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "ação mental",
+    "ambição",
+    "decisão rápida"
+   ],
+   "rev": [
+    "precipitação",
+    "agressividade",
+    "sem plano"
+   ],
+   "meaningUp": "Você investe com a mente afiada rumo ao seu objetivo. Rapidez e decisão.",
+   "meaningRev": "Você ataca sem pensar e leva os outros junto.",
+   "love": "Romance impulsivo ou discussões rápidas.",
+   "work": "Avançar com determinação.",
+   "advice": "Corte rápido, mas mire bem.",
+   "yesNo": "sí",
+   "slug": "cavaleiro-de-espadas"
+  },
+  {
+   "id": "espadas-13",
+   "name": "Rainha de Espadas",
+   "numeral": "Rainha",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "independência",
+    "lucidez",
+    "limites"
+   ],
+   "rev": [
+    "frieza",
+    "amargura",
+    "dureza"
+   ],
+   "meaningUp": "Lucidez que nasce da experiência. Você diz o que pensa com elegância.",
+   "meaningRev": "A ferida do passado te deixa fria ou cortante.",
+   "love": "Relação com limites claros.",
+   "work": "Julgamento certeiro; profissional independente.",
+   "advice": "Coloque limites com clareza.",
+   "yesNo": "quizás",
+   "slug": "rainha-de-espadas"
+  },
+  {
+   "id": "espadas-14",
+   "name": "Rei de Espadas",
+   "numeral": "Rei",
+   "major": false,
+   "suit": "espadas",
+   "element": "aire",
+   "up": [
+    "autoridade intelectual",
+    "ética",
+    "verdade"
+   ],
+   "rev": [
+    "abuso de poder",
+    "manipulação",
+    "rigidez"
+   ],
+   "meaningUp": "A razão a serviço da justiça. Decisões firmes baseadas em fatos.",
+   "meaningRev": "A lógica é usada para dominar ou manipular.",
+   "love": "Parceiro racional; falta calor.",
+   "work": "Consultoria, direito, liderança técnica.",
+   "advice": "Decida com a cabeça e com ética.",
+   "yesNo": "sí",
+   "slug": "rei-de-espadas"
+  },
+  {
+   "id": "oros-01",
+   "name": "Ás de Ouros",
+   "numeral": "Ás",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "oportunidade",
+    "prosperidade",
+    "semente"
+   ],
+   "rev": [
+    "oportunidade perdida",
+    "mau planejamento"
+   ],
+   "meaningUp": "Uma semente de prosperidade cai na sua mão. Uma oportunidade material real.",
+   "meaningRev": "Você deixa passar uma chance ou o planejamento falha.",
+   "love": "Relação com futuro sólido.",
+   "work": "Novo emprego, investimento ou renda.",
+   "advice": "Plante a semente hoje.",
+   "yesNo": "sí",
+   "slug": "as-de-ouros"
+  },
+  {
+   "id": "oros-02",
+   "name": "Dois de Ouros",
+   "numeral": "II",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "malabarismo",
+    "adaptabilidade",
+    "prioridades"
+   ],
+   "rev": [
+    "desordem",
+    "sobrecarga",
+    "desequilíbrio"
+   ],
+   "meaningUp": "Você equilibra várias coisas ao mesmo tempo com graça. Flexibilidade diante das mudanças.",
+   "meaningRev": "Bolas demais no ar. Você tenta dar conta de tudo e algo acaba caindo.",
+   "love": "Conciliar a relação com outras responsabilidades.",
+   "work": "Multitarefa; organize suas prioridades.",
+   "advice": "Dance com a mudança.",
+   "yesNo": "quizás",
+   "slug": "dois-de-ouros"
+  },
+  {
+   "id": "oros-03",
+   "name": "Três de Ouros",
+   "numeral": "III",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "colaboração",
+    "ofício",
+    "aprendizado"
+   ],
+   "rev": [
+    "falta de equipe",
+    "trabalho medíocre"
+   ],
+   "meaningUp": "O trabalho bem feito em equipe. Sua habilidade é reconhecida.",
+   "meaningRev": "Falta coordenação ou a qualidade é descuidada.",
+   "love": "Construir a relação juntos.",
+   "work": "Projeto colaborativo com reconhecimento.",
+   "advice": "Faça sua parte com maestria.",
+   "yesNo": "sí",
+   "slug": "tres-de-ouros"
+  },
+  {
+   "id": "oros-04",
+   "name": "Quatro de Ouros",
+   "numeral": "IV",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "segurança",
+    "economia",
+    "controle"
+   ],
+   "rev": [
+    "avareza",
+    "medo de perder",
+    "soltar"
+   ],
+   "meaningUp": "Você protege o que tem. Bom, desde que isso não impeça de aproveitar.",
+   "meaningRev": "Você se agarra por medo ou começa a soltar.",
+   "love": "Possessividade ou necessidade de segurança.",
+   "work": "Economia prudente; não se feche.",
+   "advice": "Guarde, mas não se tranque.",
+   "yesNo": "quizás",
+   "slug": "quatro-de-ouros"
+  },
+  {
+   "id": "oros-05",
+   "name": "Cinco de Ouros",
+   "numeral": "V",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "escassez",
+    "dificuldade",
+    "exclusão"
+   ],
+   "rev": [
+    "recuperação",
+    "ajuda",
+    "sair do buraco"
+   ],
+   "meaningUp": "Tempos difíceis no material ou sentir-se de fora. A ajuda está mais perto do que você pensa.",
+   "meaningRev": "Você começa a sair do buraco.",
+   "love": "Sentir-se só na relação.",
+   "work": "Perda financeira. Peça apoio.",
+   "advice": "Peça ajuda: há uma porta aberta.",
+   "yesNo": "no",
+   "slug": "cinco-de-ouros"
+  },
+  {
+   "id": "oros-06",
+   "name": "Seis de Ouros",
+   "numeral": "VI",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "generosidade",
+    "dar e receber",
+    "equilíbrio"
+   ],
+   "rev": [
+    "dívidas",
+    "condições",
+    "desigualdade"
+   ],
+   "meaningUp": "Você dá e recebe em equilíbrio. A generosidade volta multiplicada.",
+   "meaningRev": "Ajuda com condições ou desequilíbrio de poder.",
+   "love": "Relação generosa e recíproca.",
+   "work": "Aumento, bolsa ou apoio financeiro.",
+   "advice": "Compartilhe o que sobra.",
+   "yesNo": "sí",
+   "slug": "seis-de-ouros"
+  },
+  {
+   "id": "oros-07",
+   "name": "Sete de Ouros",
+   "numeral": "VII",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "paciência",
+    "investimento",
+    "avaliação"
+   ],
+   "rev": [
+    "impaciência",
+    "pouco fruto",
+    "desistir"
+   ],
+   "meaningUp": "Seu esforço começa a amadurecer. Avalie o progresso e tenha paciência.",
+   "meaningRev": "A colheita demora e você se frustra.",
+   "love": "Relação que cresce devagar.",
+   "work": "Investimento de longo prazo.",
+   "advice": "Regue e espere.",
+   "yesNo": "quizás",
+   "slug": "sete-de-ouros"
+  },
+  {
+   "id": "oros-08",
+   "name": "Oito de Ouros",
+   "numeral": "VIII",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "maestria",
+    "dedicação",
+    "habilidade"
+   ],
+   "rev": [
+    "perfeccionismo",
+    "rotina",
+    "sem propósito"
+   ],
+   "meaningUp": "Aprimorar seu ofício com dedicação. A prática constante leva à excelência.",
+   "meaningRev": "Você repete sem sentido ou o perfeccionismo te paralisa.",
+   "love": "Trabalhar a relação dia a dia.",
+   "work": "Formação, ofício, especialização.",
+   "advice": "Pratique com amor.",
+   "yesNo": "sí",
+   "slug": "oito-de-ouros"
+  },
+  {
+   "id": "oros-09",
+   "name": "Nove de Ouros",
+   "numeral": "IX",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "abundância",
+    "independência",
+    "prazer"
+   ],
+   "rev": [
+    "dependência",
+    "vazio",
+    "excesso"
+   ],
+   "meaningUp": "Você desfruta do que cultivou com seu esforço. Independência e elegância.",
+   "meaningRev": "Você depende dos outros ou o luxo não preenche.",
+   "love": "Independência dentro do casal.",
+   "work": "Estabilidade financeira.",
+   "advice": "Aproveite seu jardim.",
+   "yesNo": "sí",
+   "slug": "nove-de-ouros"
+  },
+  {
+   "id": "oros-10",
+   "name": "Dez de Ouros",
+   "numeral": "X",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "legado",
+    "riqueza",
+    "família"
+   ],
+   "rev": [
+    "perda patrimonial",
+    "conflitos familiares"
+   ],
+   "meaningUp": "Prosperidade duradoura que se transmite. Raízes, família e legado.",
+   "meaningRev": "Disputas por herança ou instabilidade.",
+   "love": "Compromisso de longo prazo e família.",
+   "work": "Negócio familiar ou segurança de longo prazo.",
+   "advice": "Construa para quem vem depois.",
+   "yesNo": "sí",
+   "slug": "dez-de-ouros"
+  },
+  {
+   "id": "oros-11",
+   "name": "Valete de Ouros",
+   "numeral": "Valete",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "estudo",
+    "ambição",
+    "oportunidade"
+   ],
+   "rev": [
+    "procrastinação",
+    "falta de foco"
+   ],
+   "meaningUp": "Uma mensagem sobre dinheiro ou estudos. Você quer aprender e construir.",
+   "meaningRev": "Você deixa para amanhã o que poderia começar hoje.",
+   "love": "Começo sério e promissor.",
+   "work": "Formação, estágio ou novo emprego.",
+   "advice": "Estude o que você quer se tornar.",
+   "yesNo": "sí",
+   "slug": "valete-de-ouros"
+  },
+  {
+   "id": "oros-12",
+   "name": "Cavaleiro de Ouros",
+   "numeral": "Cavaleiro",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "constância",
+    "responsabilidade",
+    "método"
+   ],
+   "rev": [
+    "estagnação",
+    "tédio",
+    "preguiça"
+   ],
+   "meaningUp": "Você avança devagar, mas com segurança. Trabalho constante, confiável e metódico.",
+   "meaningRev": "A rotina te estagna ou você perde o ritmo.",
+   "love": "Relação estável e leal.",
+   "work": "Progresso firme com esforço.",
+   "advice": "Passo a passo se chega longe.",
+   "yesNo": "sí",
+   "slug": "cavaleiro-de-ouros"
+  },
+  {
+   "id": "oros-13",
+   "name": "Rainha de Ouros",
+   "numeral": "Rainha",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "prosperidade",
+    "cuidado prático",
+    "segurança"
+   ],
+   "rev": [
+    "descuido consigo",
+    "desequilíbrio entre trabalho e casa"
+   ],
+   "meaningUp": "Abundância com os pés no chão. Você cuida do lar e das finanças.",
+   "meaningRev": "Você descuida do seu bem-estar por cuidar de tudo.",
+   "love": "Parceira que cuida e dá segurança.",
+   "work": "Gestão sábia de recursos.",
+   "advice": "Nutra seu corpo e sua casa.",
+   "yesNo": "sí",
+   "slug": "rainha-de-ouros"
+  },
+  {
+   "id": "oros-14",
+   "name": "Rei de Ouros",
+   "numeral": "Rei",
+   "major": false,
+   "suit": "oros",
+   "element": "tierra",
+   "up": [
+    "sucesso material",
+    "liderança",
+    "estabilidade"
+   ],
+   "rev": [
+    "materialismo",
+    "teimosia",
+    "avareza"
+   ],
+   "meaningUp": "Você construiu um reino sólido. Riqueza, sucesso e generosidade.",
+   "meaningRev": "O dinheiro vira o centro de tudo.",
+   "love": "Parceiro estável e protetor.",
+   "work": "Sucesso empresarial, investimento acertado.",
+   "advice": "Seja generoso com seu reino.",
+   "yesNo": "sí",
+   "slug": "rei-de-ouros"
+  }
+ ],
+ "suitName": {
+  "bastos": "Paus",
+  "copas": "Copas",
+  "espadas": "Espadas",
+  "oros": "Ouros"
+ },
+ "suitTheme": {
+  "bastos": "ação, paixão e projetos",
+  "copas": "emoções, vínculos e intuição",
+  "espadas": "mente, verdade e conflito",
+  "oros": "dinheiro, corpo e o mundo material"
+ },
+ "element": {
+  "fuego": "fogo",
+  "agua": "água",
+  "aire": "ar",
+  "tierra": "terra",
+  "éter": "éter"
+ },
+ "ui": {
+  "yes": "Sim",
+  "no": "Não",
+  "maybe": "Talvez",
+  "reversed": "Invertida",
+  "upright": "Normal",
+  "synthesisTitle": "A leitura como um todo",
+  "closing": "Se for guardar uma só ideia, que seja esta:",
+  "synthesis": {
+   "majorsMany": "{{n}} de {{total}} cartas são arcanos maiores. O que está em jogo não é pouca coisa: é um capítulo importante do seu caminho.",
+   "majorsNone": "Nenhum arcano maior apareceu. O assunto é do dia a dia e depende sobretudo das suas decisões.",
+   "dominant": "Predomina o naipe de {{suit}} ({{n}} cartas): a chave está em {{theme}}.",
+   "balanced": "Os naipes se dividem na tiragem: há várias frentes abertas ao mesmo tempo. Escolha uma e comece por ela.",
+   "reversedMany": "{{n}} de {{total}} cartas saíram invertidas. Há energia bloqueada ou voltada para dentro: não force, revise antes de avançar.",
+   "reversedNone": "Todas as cartas saíram na posição normal: a energia flui e o caminho está bem aberto.",
+   "court": "Aparecem {{n}} cartas da corte: outras pessoas têm um papel importante nesta história.",
+   "aces_one": "Um Ás anuncia um começo: algo novo está nascendo.",
+   "aces_other": "Aparecem {{count}} ases: vários começos ao mesmo tempo. Escolha qual regar primeiro."
+  },
+  "spreads": {
+   "si-no": {
+    "name": "Sim ou não",
+    "description": "Uma carta, uma resposta clara (com nuances).",
+    "prompt": "Faça uma pergunta que possa ser respondida com sim ou não.",
+    "positions": [
+     [
+      "Resposta",
+      "O que o oráculo responde"
+     ]
+    ]
+   },
+   "tres": {
+    "name": "Passado, presente, futuro",
+    "description": "A tiragem clássica para entender o arco de uma situação.",
+    "prompt": "Que situação você quer compreender?",
+    "positions": [
+     [
+      "Passado",
+      "O que te trouxe até aqui"
+     ],
+     [
+      "Presente",
+      "O que acontece agora"
+     ],
+     [
+      "Futuro",
+      "Para onde caminha"
+     ]
+    ]
+   },
+   "amor": {
+    "name": "Tiragem do coração",
+    "description": "O que existe entre você e outra pessoa.",
+    "prompt": "Pense na pessoa ou no amor que você busca.",
+    "positions": [
+     [
+      "Você",
+      "O que você traz"
+     ],
+     [
+      "A outra pessoa",
+      "O que a outra pessoa traz"
+     ],
+     [
+      "O vínculo",
+      "A energia da relação"
+     ],
+     [
+      "O obstáculo",
+      "O que precisa ser trabalhado"
+     ],
+     [
+      "O potencial",
+      "Para onde pode crescer"
+     ]
+    ]
+   }
+  },
+  "predictionTitle": "Sua previsão",
+  "today": "Seu dia",
+  "verdicts": {
+   "muy-favorable": "Muito favorável",
+   "favorable": "Favorável",
+   "incierto": "Incerto",
+   "obstaculos": "Com obstáculos",
+   "desfavorable": "Desfavorável"
+  },
+  "tendency": "Tendência",
+  "headline": {
+   "amor": {
+    "muy-favorable": "O amor está a seu favor: começa uma fase de proximidade e boas notícias.",
+    "favorable": "As cartas veem avanços no amor se você der o passo que é seu.",
+    "incierto": "No amor ainda não há nada decidido: o que você fizer vai pesar na balança.",
+    "obstaculos": "Haverá tensões ou esperas no amor; a paciência será sua melhor aliada.",
+    "desfavorable": "As cartas aconselham não forçar nada no amor por enquanto: proteja seu coração."
+   },
+   "general": {
+    "muy-favorable": "O que vem é muito promissor: as cartas veem um período de crescimento.",
+    "favorable": "O caminho se mostra favorável; avance com confiança.",
+    "incierto": "O futuro está aberto: suas próximas decisões farão a diferença.",
+    "obstaculos": "Haverá obstáculos no caminho, mas nenhum que você não possa superar.",
+    "desfavorable": "Vem aí uma fase exigente: prepare-se e não se precipite."
+   }
+  },
+  "card": {
+   "meaning": "Significado",
+   "love": "Amor",
+   "work": "Trabalho e propósito",
+   "yesNo": "Sim ou não",
+   "advice": "Conselho"
+  },
+  "explain": {
+   "tendencyTitle": "Como a previsão é calculada",
+   "tendencyBody": "Cada carta tem uma resposta tradicional: sim, talvez ou não. Se sai invertida, desce um degrau. Depois vem a ponderação: a carta do resultado conta em dobro, e as cartas reforçadas pelas vizinhas pesam mais que as enfraquecidas. A média dá a tendência (de 0 a 100) e o veredito.",
+   "dignityTitle": "Dignidades elementais",
+   "dignityBody": "É uma técnica clássica do tarô: cada carta é lida junto com as que a cercam. Fogo e ar são amigos, assim como água e terra. O fogo choca com a água e o ar com a terra. Uma carta cercada de elementos amigos se reforça; cercada de contrários, se enfraquece."
+  },
+  "dignitySummary": "Dignidades: {{strong}} reforçadas e {{weak}} enfraquecidas pelas vizinhas."
+ }
+}
