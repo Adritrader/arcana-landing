@@ -52,7 +52,7 @@ vercel.json                    cabeceras HTTP y redirección de las antiguas tir
 
 | Brief | Implementación |
 |---|---|
-| §2–3 Secciones y textos | 12 secciones en orden, textos literales en es y traducidos a en / pt-BR / fr / it |
+| §2–3 Secciones y textos | Hero, cifras, ritual, tiradas, barajas, hábitos (con el diario dentro desde el 16-12-2026), planes, FAQ y CTA final; textos en es y traducidos a en / pt-BR / fr / it |
 | Hero: CTA | Un único botón a la app web (igual en móvil y escritorio) y nota «sin descargas». El mockup muestra la barra del navegador con el dominio de la app. Las tiradas se hacen en la app, no en la landing |
 | Hero: carta que gira | `FlipOnView` al entrar en pantalla; con reduced-motion aparece revelada |
 | El ritual | Demo interactiva: un toque (o Intro/Espacio) da la vuelta a la carta, como en la app. Vibra 30 ms si el móvil lo permite. Sin sonido |

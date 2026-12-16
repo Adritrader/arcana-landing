@@ -126,10 +126,8 @@ const en: Dictionary = {
     ],
   },
   journal: {
-    eyebrow: "Journal",
     title: "Your tarot journal",
     text: "Write down what each card brings to mind and how you feel. Your notes and readings are saved so you can reread them whenever you like, and over time you'll see patterns you can't see now.",
-    mockTitle: "Your journal",
     entries: [
       { when: "Today", card: "The Star", mood: "Calm", text: "I feel calmer than yesterday. The Star reminds me that not everything depends on me." },
       { when: "Yesterday", card: "Past, present, future", mood: "Hopeful", text: "The future comes up as the Six of Cups: going back to something that made me happy." },

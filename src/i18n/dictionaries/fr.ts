@@ -126,10 +126,8 @@ const fr: Dictionary = {
     ],
   },
   journal: {
-    eyebrow: "Journal",
     title: "Votre journal de tarot",
     text: "Notez ce que chaque carte vous inspire et ce que vous ressentez. Vos notes et vos lectures restent enregistrées pour les relire quand vous voulez, et avec le temps vous verrez des schémas que vous ne voyez pas encore.",
-    mockTitle: "Votre journal",
     entries: [
       { when: "Aujourd’hui", card: "L’Étoile", mood: "Calme", text: "Je me sens plus sereine qu’hier. L’Étoile me rappelle que tout ne dépend pas de moi." },
       { when: "Hier", card: "Passé, présent, futur", mood: "Espoir", text: "Le futur sort avec le Six de Coupes : revenir à quelque chose qui me rendait heureuse." },

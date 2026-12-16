@@ -129,10 +129,8 @@ const es = {
     ],
   },
   journal: {
-    eyebrow: "Diario",
     title: "Tu diario de tarot",
     text: "Anota qué te sugiere cada carta y cómo te sientes. Tus notas y tus lecturas quedan guardadas para releerlas cuando quieras, y con el tiempo verás patrones que ahora no ves.",
-    mockTitle: "Tu diario",
     entries: [
       { when: "Hoy", card: "La Estrella", mood: "Calma", text: "Me siento más tranquila que ayer. La Estrella me recuerda que no todo depende de mí." },
       { when: "Ayer", card: "Pasado, presente, futuro", mood: "Ilusión", text: "El futuro sale con el Seis de Copas: volver a algo que me hacía feliz." },

@@ -126,10 +126,8 @@ const pt: Dictionary = {
     ],
   },
   journal: {
-    eyebrow: "Diário",
     title: "Seu diário de tarô",
     text: "Anote o que cada carta sugere e como você se sente. Suas notas e leituras ficam guardadas para reler quando quiser, e com o tempo você vai ver padrões que agora não vê.",
-    mockTitle: "Seu diário",
     entries: [
       { when: "Hoje", card: "A Estrela", mood: "Calma", text: "Estou mais tranquila que ontem. A Estrela me lembra que nem tudo depende de mim." },
       { when: "Ontem", card: "Passado, presente, futuro", mood: "Esperança", text: "O futuro sai com o Seis de Copas: voltar a algo que me fazia feliz." },

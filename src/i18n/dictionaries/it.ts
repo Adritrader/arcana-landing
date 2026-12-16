@@ -126,10 +126,8 @@ const it: Dictionary = {
     ],
   },
   journal: {
-    eyebrow: "Diario",
     title: "Il tuo diario dei tarocchi",
     text: "Annota cosa ti suggerisce ogni carta e come ti senti. Le tue note e le tue letture restano salvate per rileggerle quando vuoi, e col tempo vedrai schemi che ora non vedi.",
-    mockTitle: "Il tuo diario",
     entries: [
       { when: "Oggi", card: "La Stella", mood: "Calma", text: "Mi sento più tranquilla di ieri. La Stella mi ricorda che non tutto dipende da me." },
       { when: "Ieri", card: "Passato, presente, futuro", mood: "Speranza", text: "Il futuro esce con il Sei di Coppe: tornare a qualcosa che mi rendeva felice." },

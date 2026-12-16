@@ -11,7 +11,6 @@ import { Footer } from "@/components/Footer";
 import { Habits } from "@/components/Habits";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Journal } from "@/components/Journal";
 import { Divider } from "@/components/Ornaments";
 import { Pricing } from "@/components/Pricing";
 import { Ritual } from "@/components/Ritual";
@@ -84,7 +83,6 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <Decks t={t} />
         <Divider />
         <Habits t={t} />
-        <Journal t={t} />
         <Divider />
         <Pricing t={t} prices={prices} />
         <Faq t={t} />

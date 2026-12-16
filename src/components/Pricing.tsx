@@ -31,7 +31,7 @@ export function Pricing({ t, prices }: { t: Dictionary; prices: Prices }) {
     <section id="plus" className="section" data-section="plans" aria-labelledby="plus-title">
       <div className="container">
         <div className="section__head section__head--center">
-          <Chapter n="VI">{p.eyebrow}</Chapter>
+          <Chapter n="V">{p.eyebrow}</Chapter>
           <h2 id="plus-title" className="h2">
             {titleA}
             {titleB && (

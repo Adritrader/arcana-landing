@@ -85,6 +85,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 
 ### M8
 - [ ] **Configurar los eventos y el consentimiento en GTM.**
+  - **Situación (comprobado en producción el 16-12-2026):** GA4 ya recibe las visitas (`page_view`) y el scroll (medición mejorada). Pero los eventos propios de la landing (`landing_cta_click` con qué botón, `landing_section_view` con qué sección, `landing_faq_open`, `newsletter_signup`…) se quedan en el `dataLayer`. El contenedor publicado (versión 1) solo tiene la etiqueta de Google, sin ninguna etiqueta de evento que los reenvíe. Con el paso 1 empiezan a llegar.
   1. **Etiqueta de eventos:** crea una etiqueta *GA4 Event*.
      - Activador: *Evento personalizado*, nombre `landing_.*|newsletter_signup|contact_mailto`, con regex activado.
      - Nombre del evento: `{{Event}}`.

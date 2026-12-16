@@ -50,7 +50,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | W25 | ⚪ | Optimizar | Los significados de las cartas viven en el subdominio de la app | — |
 | W26 | ⚪ | Falta | Prueba automática antes de cada deploy | — |
 | W27 | 🟠 | Cambiar | «Saca tu carta gratis» lleva a un registro antes de ver la carta | decisión / app |
-| W28 | 🟡 | Optimizar | Ritual, Hábitos y Diario cuentan casi lo mismo; la carta que gira sale 3 veces | decisión |
+| ✅ W28 | 🟡 | Optimizar | Ritual, Hábitos y Diario cuentan casi lo mismo; la carta que gira sale 3 veces | decisión |
 | W29 | ⚪ | Optimizar | El HTML de la portada pesa 284 KB (47 KB comprimido) | — |
 
 ---
@@ -219,7 +219,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - Medirlo antes y después con M8 (`landing_cta_click` → altas en la app).
 
 ### W28 · Secciones que se repiten — Optimizar (decisión)
-- [ ] **Qué pasa:** Ritual, Hábitos y Diario hablan de lo mismo (volver cada día), y la carta que se da la vuelta aparece en el hero, en el ritual y en el CTA final. La página es larga para lo que cuenta.
+- [x] **Hecho el 16-12-2026: el Diario es ahora una tarjeta grande dentro de Hábitos (dos columnas y dos filas en escritorio); Planes pasa a ser el capítulo V y Dudas el VI. La carta que gira se queda en hero, ritual y CTA final.** **Qué pasa:** Ritual, Hábitos y Diario hablan de lo mismo (volver cada día), y la carta que se da la vuelta aparece en el hero, en el ritual y en el CTA final. La página es larga para lo que cuenta.
 - **Arreglo propuesto:** fusionar Hábitos y Diario en una sección, y dejar la carta que gira solo en el hero y en el ritual. Mejor decidirlo con datos de scroll (`landing_section_view`, M8).
 
 ### W29 · HTML de la portada más ligero — Optimizar
