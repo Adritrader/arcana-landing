@@ -243,7 +243,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - Auditoría estratégica (15-12-2026), lo que tocaba a la landing:
   - **Precios recomendados**: 5,99 €/mes y 39,99 €/año, ya creados en Stripe (M5).
 - 16-12-2026, revisión de UX/UI y rendimiento:
-  - **Fuera las tiradas gratis de la landing** (van en la app) y todo lo de «sin IA» (titular, descripción, FAQ y términos). Las 20 URL que estuvieron publicadas redirigen (308) a la portada de su idioma (`vercel.json`).
+  - **Fuera las tiradas gratis de la landing** (van en la app) y todo lo de «sin IA» (titular, descripción, FAQ y términos). Las 20 URL que estuvieron publicadas redirigen (308) a la portada de su idioma (`vercel.json`). El título y la descripción de la portada (Google y redes) tampoco dicen ya «tiradas gratis»: ahora «Carta del día y tarot diario» en los 5 idiomas.
   - **Tiradas**: rejilla de 5 × 2 en escritorio, con la frase de cada tirada de la app; la etiqueta Mistique+ solo en las de pago.
   - **Móvil**: menos espacio entre secciones, pasos del ritual y hábitos en formato compacto, pie en dos columnas. Cabecera más opaca.
   - **Hero y cinta**: una sola nota bajo el botón; la píldora de la luna, corta en móvil (una línea); fuera la cinta de nombres de tiradas bajo las cifras; la cinta de arcanos, en una fila (88 → 44 imágenes).

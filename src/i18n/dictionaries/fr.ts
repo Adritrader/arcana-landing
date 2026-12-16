@@ -2,9 +2,9 @@ import type { Dictionary } from "./es";
 
 const fr: Dictionary = {
   meta: {
-    title: "Mistique Tarot — Carte du jour et tirages gratuits",
+    title: "Mistique Tarot — Carte du jour et tarot quotidien",
     description:
-      "Tirez votre carte du jour et faites des tirages de tarot gratuits. 78 cartes aux significations écrites à la main, des jeux historiques et un rituel quotidien. Dans votre navigateur, sans rien télécharger.",
+      "Tirez votre carte du jour et consultez le tarot chaque jour. 78 cartes aux significations écrites à la main, des jeux historiques et un rituel quotidien. Dans votre navigateur, sans rien télécharger.",
     ogAlt: "L’Étoile révélée sur un ciel nocturne — Mistique Tarot",
   },
   a11y: {
