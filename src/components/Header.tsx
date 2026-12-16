@@ -1,4 +1,5 @@
 import { appUrl, meaningsUrl } from "@/config/site";
+import { blogUrl, hasBlog } from "@/content/blog";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { LangMenu, type LangPaths } from "./LangMenu";
@@ -13,6 +14,7 @@ export function Header({ lang, t, alternates }: { lang: Locale; t: Dictionary; a
     { href: `${home}#barajas`, label: t.nav.decks },
     { href: `${home}#plus`, label: t.nav.plus },
     { href: meaningsUrl(lang), label: t.nav.meanings },
+    ...(hasBlog(lang) ? [{ href: blogUrl(lang), label: t.blog.nav }] : []),
   ];
   return (
     <header className="topbar">

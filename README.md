@@ -17,6 +17,7 @@ npm run build                # genera out/
 npm run check:i18n           # mismas claves y marcadores en los 5 idiomas
 npm run og                   # regenera public/og/<idioma>.png (si cambian los textos del hero)
 npm run cards:landing        # regenera public/cards/ desde assets/decks/
+npm run sync:cards           # copia de la app (../arcana) nombres, slugs, palabras clave y sí/no de las 78 cartas
 ```
 
 ## Estructura
@@ -25,9 +26,10 @@ npm run cards:landing        # regenera public/cards/ desde assets/decks/
 src/
   app/
     (root)/page.tsx            /  → redirige a /es/ /en/ /pt/ /fr/ /it/ (elección guardada o idioma del navegador)
-    [lang]/layout.tsx          <html lang>, metadata, hreflang + x-default
-    [lang]/page.tsx            las secciones de la portada + JSON-LD (WebApplication + FAQPage)
+    [lang]/layout.tsx          <html lang>, metadata, hreflang + x-default (sin generateStaticParams: cada página genera sus idiomas)
+    [lang]/page.tsx            las secciones de la portada + JSON-LD (Organization, WebSite, WebApplication, FAQPage)
     [lang]/[page]/page.tsx     términos, privacidad, cookies, aviso legal, newsletter y contacto
+    [lang]/blog/               índice del blog y artículos (solo en los idiomas con artículos) + JSON-LD Blog/BlogPosting
     global-not-found.tsx       404 de todo el sitio, en el idioma de la URL
     sitemap.ts · robots.ts
   components/                  una pieza por sección (Hero, Ritual, Spreads, Decks, Pricing, Faq…)
@@ -36,6 +38,8 @@ src/
     pricing.ts                 ÚNICA fuente de precios (euros en todos los idiomas, como Stripe)
     content.ts                 tiradas y barajas (copia de shared/spreads.ts y del catálogo)
   content/legal/*.ts           textos legales por idioma (`es.ts` es la referencia)
+  content/blog/                artículos del blog (`<idioma>/<slug>.ts`) y su registro (`index.ts`)
+  content/cards.generated.ts   datos de las 78 cartas copiados de la app (`npm run sync:cards`; no editar a mano)
   i18n/dictionaries/*.ts       textos; `es.ts` es la referencia y tipa al resto
   i18n/pages.ts                rutas traducidas de las páginas secundarias (/es/terminos/, /en/terms/…)
   lib/                         analytics, consentimiento, newsletter, fase lunar, tipo de dispositivo
@@ -44,7 +48,7 @@ src/
 assets/decks/                  escaneos originales de las barajas (no se publican)
 public/cards/                  arcanos mayores ligeros para la landing (`npm run cards:landing`)
 public/og/                     imagen para compartir por idioma (`npm run og`)
-scripts/                       check-i18n, landing-cards, og-images
+scripts/                       check-i18n, landing-cards, og-images, sync-cards
 vercel.json                    cabeceras HTTP y redirección de las antiguas tiradas gratis (16-12-2026) a la portada
 ```
 
@@ -118,11 +122,22 @@ Rutas por idioma en `i18n/pages.ts`; textos de interfaz en los diccionarios (`fo
 
   Mientras falte la regla (o las variables de Firebase en Vercel), el formulario muestra un error con el email de contacto.
 
+## Blog
+
+Estrategia, mapa de palabras clave, calendario y plantilla de cada artículo: [docs/ESTRATEGIA-SEO.md](docs/ESTRATEGIA-SEO.md).
+
+- **Añadir un artículo:** crea `src/content/blog/<idioma>/<slug>.ts` (formato en `content/blog/types.ts`) y súmalo a la lista `posts` de `content/blog/index.ts`. El índice, el sitemap, el JSON-LD, el hreflang y el enlace «Blog» del menú se generan solos. En cuanto un idioma tiene un artículo, aparece su blog.
+- **Enlaces en el texto:** `[texto](card:m17)` va al significado de la carta en la app (`card:index` al índice de cartas), `[texto](blog:<slug>)` a otro artículo del mismo idioma y `[texto](app:<cta>)` a la app con UTM (`utm_content=<cta>`).
+- **Bloques especiales:** `cards` (ficha de cada carta con imagen y palabras clave), `yesNo` (tabla de sí/no de un palo o de los arcanos mayores), `steps`, `table`, `note` y `cta`. La caja `cta` lleva a la app con `utm_content=blog_<slug>`.
+- **Traducciones:** son archivos aparte, con su propio slug; `translations` une las versiones.
+- **Fechas:** `updated` es la fecha que publica el sitemap; cámbiala solo si el contenido cambia de verdad.
+
 ## Integración con el repo de la app
 
 - **Textos**: los diccionarios tienen la misma forma que tendría un bloque `landing` en `src/i18n/ui/<idioma>.ts`. Si se prefiere una sola fuente, importar ese bloque desde aquí.
 - **Despliegue**: `out/` contiene `/es/`, `/en/`… y `/index.html` (redirección). La app web vive en su propio subdominio (`app.…`), así que no comparte rutas con la landing. Si las páginas de cartas se sirven algún día en el dominio principal (W25 del checklist), fusionar sus HTML con `out/` o usar un *rewrite* de Vercel.
-- **Sitemap**: si `scripts/build-seo.ts` ya genera `sitemap.xml`, renombrar el de aquí a `sitemap-landing.xml` y referenciarlo desde un índice.
+- **Sitemap**: la app publica el suyo en `app.mistiquetarot.com/sitemap.xml` (las 395 páginas de significados). No chocan porque son dominios distintos; se envían los dos en Search Console.
+- **Datos de las cartas**: `npm run sync:cards` lee `shared/deck.ts` y `src/i18n/cards/` de la app (por defecto en `../arcana`) y escribe `src/content/cards.generated.ts`. Hay que repetirlo si cambian los nombres, los slugs o las palabras clave en la app.
 - **Redirección por idioma**: `/` redirige con un script inline (elección guardada o idioma del navegador). Se podría hacer en el servidor con un *middleware* de Vercel, pero el export estático no lo necesita.
 
 ## Panel de administración (`/admin/`)

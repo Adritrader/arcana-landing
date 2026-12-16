@@ -4,7 +4,7 @@ const pt: Dictionary = {
   meta: {
     title: "Mistique Tarot — Carta do dia e tarô diário",
     description:
-      "Tire sua carta do dia e consulte o tarô todos os dias. 78 cartas com significados escritos à mão, baralhos históricos e um ritual diário. No seu navegador, sem baixar nada.",
+      "Tire sua carta do dia e consulte o tarô todos os dias: 78 cartas com significados escritos à mão, baralhos históricos e um ritual diário. Sem baixar nada.",
     ogAlt: "A Estrela revelada sobre um céu noturno — Mistique Tarot",
   },
   a11y: {
@@ -212,6 +212,26 @@ const pt: Dictionary = {
     disclaimer: "O Mistique é entretenimento e reflexão pessoal; não substitui aconselhamento profissional.",
     creditsLabel: "Baralhos históricos",
     credits: "Bibliothèque nationale de France (Gallica), Wikimedia Commons, Tarotarium.",
+  },
+  blog: {
+    nav: "Blog",
+    title: "Blog de tarô",
+    metaTitle: "Blog de tarô: significados, tiragens e carta do dia",
+    description: "Guias para ler o tarô: o significado das cartas, tiragens passo a passo e como aproveitar sua carta do dia. Da equipe do Mistique Tarot.",
+    intro: "Guias para aprender a ler as cartas: o que cada uma significa, como fazer as tiragens e como transformar a carta do dia em um hábito.",
+    readTime: "{n} min de leitura",
+    updated: "Atualizado em {date}",
+    toc: "Neste artigo",
+    related: "Continue lendo",
+    read: "Ler o artigo",
+    meaning: "Significado completo",
+    card: "Carta",
+    upright: "Normal",
+    reversed: "Invertida",
+    yes: "Sim",
+    no: "Não",
+    maybe: "Talvez",
+    coverAlt: "{card}, no baralho Rider-Waite-Smith de 1909",
   },
   consent: {
     label: "Preferências de cookies",

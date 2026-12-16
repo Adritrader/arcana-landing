@@ -1,4 +1,5 @@
 import { meaningsUrl, site } from "@/config/site";
+import { blogUrl, hasBlog } from "@/content/blog";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { pageUrl } from "@/i18n/pages";
@@ -20,6 +21,7 @@ export function Footer({ lang, t, alternates }: { lang: Locale; t: Dictionary; a
           <p className="footer__title">{f.product}</p>
           <ul className="footer__links">
             <li><a href={meaningsUrl(lang)}>{f.meanings}</a></li>
+            {hasBlog(lang) && <li><a href={blogUrl(lang)}>{t.blog.title}</a></li>}
             <li><a href={pageUrl("newsletter", lang)}>{f.newsletter}</a></li>
             <li><a href={pageUrl("contact", lang)}>{f.contact}</a></li>
           </ul>

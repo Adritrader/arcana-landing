@@ -18,6 +18,10 @@ import { Spreads } from "@/components/Spreads";
 import { Starfield } from "@/components/Starfield";
 import { Stats } from "@/components/Stats";
 
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
 function jsonLd(lang: Locale) {
   const t = getDictionary(lang);
   const prices = getPrices(lang);
@@ -36,6 +40,16 @@ function jsonLd(lang: Locale) {
       availableLanguage: locales.map((l) => htmlLang[l]),
     },
     ...(site.social.length ? { sameAs: site.social } : {}),
+  };
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    name: site.name,
+    url: `${site.url}/${lang}/`,
+    description: t.meta.description,
+    inLanguage: htmlLang[lang],
+    publisher: { "@id": org["@id"] },
   };
   const app = {
     "@context": "https://schema.org",
@@ -61,7 +75,7 @@ function jsonLd(lang: Locale) {
       acceptedAnswer: { "@type": "Answer", text: i.a },
     })),
   };
-  return JSON.stringify([org, app, faq]).replace(/</g, "\\u003c");
+  return JSON.stringify([org, website, app, faq]).replace(/</g, "\\u003c");
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {

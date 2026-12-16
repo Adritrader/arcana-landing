@@ -52,6 +52,8 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | W27 | 🟠 | Cambiar | «Saca tu carta gratis» lleva a un registro antes de ver la carta (hecho en la app, falta publicarlo) | tú: desplegar funciones y subir la app |
 | ✅ W28 | 🟡 | Optimizar | Ritual, Hábitos y Diario cuentan casi lo mismo; la carta que gira sale 3 veces | decisión |
 | W29 | ⚪ | Optimizar | El HTML de la portada pesa 284 KB (47 KB comprimido) | — |
+| W30 | 🟡 | Falta | Los artículos del blog comparten la imagen para compartir de la portada | — |
+| W31 | 🟡 | Falta | Las páginas de significados (app) no enlazan a las guías del blog | — |
 
 ---
 
@@ -232,6 +234,14 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - [ ] **Qué pasa:** `/es/` pesa 284 KB sin comprimir (47 KB comprimido). Next repite el contenido para React, y las ~380 estrellas del cielo van como estilos en línea (dos veces).
 - **Arreglo:** pasar las estrellas a una regla CSS generada en build (o a una imagen de fondo pequeña), y revisar si se pueden precargar menos fuentes sin que el titular cambie de letra al cargar (W17).
 
+### W30 · Imagen para compartir de cada artículo — Falta
+- [ ] **Qué pasa:** los artículos del blog usan `public/og/<idioma>.png`, la misma imagen que la portada. Al compartir un artículo, la vista previa no dice de qué trata.
+- **Arreglo:** ampliar `npm run og` para generar `public/og/blog/<slug>.png` (1200×630) con la carta de portada y el título, y usarla en `openGraph.images` del artículo y en el `image` del `BlogPosting`.
+
+### W31 · Los significados enlazan al blog — Falta
+- [ ] **Qué pasa:** el blog enlaza a las 78 páginas de significados, pero ellas no enlazan de vuelta. Se pierde a quien llega por una carta y querría aprender más, y Google ve menos relación entre las dos webs.
+- **Arreglo (repo de la app, `scripts/build-seo.ts`):** al final de cada carta, un bloque «Aprende más» con 2–3 guías. Por ejemplo: arcanos mayores → «Los 22 arcanos mayores»; todas → «Tarot sí o no»; la carta del día → «Carta del día del tarot». Solo en los idiomas con blog.
+
 ---
 
 ## Ya hecho (para no repetirlo)
@@ -248,3 +258,8 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - **Hero y cinta**: una sola nota bajo el botón; la píldora de la luna, corta en móvil (una línea); fuera la cinta de nombres de tiradas bajo las cifras; la cinta de arcanos, en una fila (88 → 44 imágenes).
   - **Contraste**: el gris secundario (`--text-mute`) pasa de 3,6–4,5:1 a 5,1–6,4:1, AA en todos los fondos.
   - **Fluidez**: las animaciones en bucle solo mueven `transform` y `opacity` (las hace la GPU). Fuera el desenfoque de la aurora, del revelado y del titular; el borde de Mistique+ solo gira al pasar el ratón; el astrolabio gira como dos capas; el grano va dentro del cielo fijo. En reposo, el trabajo del hilo principal baja de ~50 % a ~3 % pasados los primeros segundos (medido en Edge sin pantalla).
+- 16-12-2026, SEO y contenido ([ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md)):
+  - **Blog en español** (`/es/blog/`) con 4 guías: carta del día, arcanos mayores, tirada de tres cartas y tarot sí o no. Enlazan a los 78 significados (comprobados: todos responden 200) y terminan con un botón a la app (`utm_content=blog_<slug>`).
+  - **Datos estructurados:** `Blog`, `BlogPosting` y `BreadcrumbList` en el blog; `WebSite` en la portada. **Sitemap** con el blog y fechas reales (`lastmod`) en artículos y textos legales.
+  - **Descripciones** de la portada recortadas a ≤ 155 caracteres en los 5 idiomas, para que Google no las corte.
+  - Enlace «Blog» en el menú y el pie, solo en los idiomas con artículos.

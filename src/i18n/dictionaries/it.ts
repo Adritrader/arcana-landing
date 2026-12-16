@@ -4,7 +4,7 @@ const it: Dictionary = {
   meta: {
     title: "Mistique Tarot — Carta del giorno e tarocchi quotidiani",
     description:
-      "Pesca la tua carta del giorno e consulta i tarocchi ogni giorno. 78 carte con significati scritti a mano, mazzi storici e un rituale quotidiano. Nel tuo browser, senza scaricare nulla.",
+      "Pesca la tua carta del giorno e consulta i tarocchi ogni giorno: 78 carte con significati scritti a mano, mazzi storici e un rituale quotidiano.",
     ogAlt: "La Stella rivelata su un cielo notturno — Mistique Tarot",
   },
   a11y: {
@@ -212,6 +212,26 @@ const it: Dictionary = {
     disclaimer: "Mistique è intrattenimento e riflessione personale; non sostituisce un consiglio professionale.",
     creditsLabel: "Mazzi storici",
     credits: "Bibliothèque nationale de France (Gallica), Wikimedia Commons, Tarotarium.",
+  },
+  blog: {
+    nav: "Blog",
+    title: "Blog di tarocchi",
+    metaTitle: "Blog di tarocchi: significati, stese e carta del giorno",
+    description: "Guide per leggere i tarocchi: il significato delle carte, le stese passo dopo passo e come sfruttare la tua carta del giorno. Dal team di Mistique Tarot.",
+    intro: "Guide per imparare a leggere le carte: che cosa significa ognuna, come fare le stese e come trasformare la carta del giorno in un’abitudine.",
+    readTime: "{n} min di lettura",
+    updated: "Aggiornato il {date}",
+    toc: "In questo articolo",
+    related: "Continua a leggere",
+    read: "Leggi l’articolo",
+    meaning: "Significato completo",
+    card: "Carta",
+    upright: "Dritta",
+    reversed: "Rovesciata",
+    yes: "Sì",
+    no: "No",
+    maybe: "Forse",
+    coverAlt: "{card}, nel mazzo Rider-Waite-Smith del 1909",
   },
   consent: {
     label: "Preferenze sui cookie",

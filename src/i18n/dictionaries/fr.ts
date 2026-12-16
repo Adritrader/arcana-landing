@@ -4,7 +4,7 @@ const fr: Dictionary = {
   meta: {
     title: "Mistique Tarot — Carte du jour et tarot quotidien",
     description:
-      "Tirez votre carte du jour et consultez le tarot chaque jour. 78 cartes aux significations écrites à la main, des jeux historiques et un rituel quotidien. Dans votre navigateur, sans rien télécharger.",
+      "Tirez votre carte du jour et consultez le tarot chaque jour : 78 cartes aux significations écrites à la main, des jeux historiques et un rituel quotidien.",
     ogAlt: "L’Étoile révélée sur un ciel nocturne — Mistique Tarot",
   },
   a11y: {
@@ -212,6 +212,26 @@ const fr: Dictionary = {
     disclaimer: "Mistique est un divertissement et un outil de réflexion personnelle ; il ne remplace pas un conseil professionnel.",
     creditsLabel: "Jeux historiques",
     credits: "Bibliothèque nationale de France (Gallica), Wikimedia Commons, Tarotarium.",
+  },
+  blog: {
+    nav: "Blog",
+    title: "Blog de tarot",
+    metaTitle: "Blog de tarot : significations, tirages et carte du jour",
+    description: "Des guides pour lire le tarot : la signification des cartes, les tirages pas à pas et comment profiter de votre carte du jour. Par l’équipe de Mistique Tarot.",
+    intro: "Des guides pour apprendre à lire les cartes : ce que signifie chacune, comment faire les tirages et comment faire de la carte du jour une habitude.",
+    readTime: "{n} min de lecture",
+    updated: "Mis à jour le {date}",
+    toc: "Dans cet article",
+    related: "À lire aussi",
+    read: "Lire l’article",
+    meaning: "Signification complète",
+    card: "Carte",
+    upright: "À l’endroit",
+    reversed: "Renversée",
+    yes: "Oui",
+    no: "Non",
+    maybe: "Peut-être",
+    coverAlt: "{card}, dans le jeu Rider-Waite-Smith de 1909",
   },
   consent: {
     label: "Préférences de cookies",

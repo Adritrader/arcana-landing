@@ -17,7 +17,9 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | 5 | ✅ [M5](#m5) Precios en Stripe: 5,99 €/mes y 39,99 €/año (✅ [M6](#m6) moneda: euros) | 10 min | La landing ya enseña esos importes y la app aún cobra otros |
 | 6 | ✅ [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
 | 7 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
-| 8 | El resto | — | Por secciones, abajo |
+| 8 | [M9](#m9) Search Console: sitemap de la app e indexar el blog | 15 min | Sin esto, Google tarda mucho más en encontrar el blog y los significados |
+| 9 | [M27](#m27) Decidir dónde viven los significados | Decisión | Moverlos no cuesta nada mientras Google no los haya indexado |
+| 10 | El resto | — | Por secciones, abajo |
 
 ---
 
@@ -101,9 +103,12 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 ### M9
 - [ ] **Configurar Search Console.**
   - **Propiedad:** mejor de tipo *Dominio* (registro TXT en Porkbun), que cubre `mistiquetarot.com`, `www` y `app`. La meta de verificación ya está en todas las páginas por si usas *Prefijo de URL*. En ese caso, el prefijo debe ser el dominio que elijas en M1.
-  - [x] **Sitemaps:** ✅ `https://mistiquetarot.com/sitemap.xml` enviado. Falta el de la app si genera uno para `/xx/tarot/`.
-  - **Indexación:** inspecciona `/es/` y solicita la indexación. Unos días después, revisa *Indexación de páginas*.
-- [ ] (Opcional) Bing Webmaster Tools: importa la propiedad desde Search Console.
+  - **Sitemaps:**
+    - [x] ✅ `https://mistiquetarot.com/sitemap.xml` enviado. Desde el 16-12-2026 incluye el blog: vuelve a enviarlo para que Google lo lea antes.
+    - [ ] **Falta el de la app:** `https://app.mistiquetarot.com/sitemap.xml`, con las 395 páginas de significados (comprobado el 16-12-2026: existe y lo anuncia su `robots.txt`). Con propiedad de tipo *Dominio* va en la misma; con *Prefijo de URL*, crea otra para `https://app.mistiquetarot.com/`.
+  - **Indexación:** en *Inspección de URLs*, solicita la indexación de `/es/`, `/es/blog/` y los 4 artículos (enlaces en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §1). Hay un cupo diario; si se acaba, sigue al día siguiente.
+  - **A las 2–4 semanas:** revisa *Indexación de páginas* y dime si hay páginas excluidas.
+- [ ] **Bing Webmaster Tools** (5 min): *Importar desde Google Search Console*. Bing también alimenta a otros buscadores, como DuckDuckGo y Yahoo.
 
 ---
 
@@ -190,6 +195,7 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
 
 ### M19
 - [ ] **Redes sociales:** si creas Instagram, TikTok o Pinterest, pásame las URL (→ W19: pie y `sameAs`).
+  - Para el SEO, empieza por **Pinterest**: un pin por carta y por artículo, enlazando a su página, trae visitas durante años. Ver [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §8.
 
 ### M20
 - [ ] **Reseñas reales** (con permiso) para una sección de testimonios (→ W20).
@@ -197,6 +203,25 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
 
 ### M21
 - [ ] (Opcional) **Capturas reales de la app** en cada idioma, si quieres sustituir las maquetas del móvil y del diario (→ W21).
+
+### M25
+- [ ] **Validar las palabras clave con datos reales** ([ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §4–5).
+  - **Por qué:** el mapa y el calendario están ordenados por cercanía a la app, no por volumen de búsqueda: no hay cifras inventadas.
+  - **Cómo:** Google Ads → *Herramientas → Planificador de palabras clave → Obtener el volumen de búsqueda y las previsiones*. Es gratis con una cuenta de Ads, sin campaña activa; sin gasto da rangos («100–1.000»), suficientes para ordenar. Ubicación: España (añade México, Argentina o Colombia si quieres Latinoamérica). Idioma: español. Pega las búsquedas de la tabla §4 y descarga el CSV.
+  - Pásame el CSV y reordeno el calendario.
+  - Pasadas unas semanas, los datos de verdad están en Search Console (*Rendimiento → Consultas*).
+
+### M26
+- [ ] **Leer los 4 artículos del blog** (enlaces en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §1).
+  - Salen con la marca. Revisa el tono y dime si algo no encaja con cómo quieres hablar del tarot: lo cambio en todos.
+  - Lo que dicen de la app (qué es gratis, una consulta al día, cómo sale la carta del día) está comprobado en su código el 16-12-2026. Si cambias algo de eso en la app, avísame.
+
+### M27
+- [ ] **Decidir dónde viven las páginas de significados** (→ W25, [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §3).
+  - **A (recomendada):** en `mistiquetarot.com/xx/tarot/`, generadas en el build de la landing con los textos de la app, y con redirección 301 desde `app.mistiquetarot.com/xx/tarot/*`. Suman autoridad con el blog y la portada.
+  - **B:** un *rewrite* de Vercel que sirva las de la app bajo el dominio principal. Menos trabajo, pero las dos webs quedan acopladas.
+  - **C:** dejarlas en el subdominio. Funciona, pero lo que ganen no ayuda a la landing.
+  - **Cuanto antes, mejor:** mientras Google no las ha indexado, moverlas no cuesta nada.
 
 ---
 

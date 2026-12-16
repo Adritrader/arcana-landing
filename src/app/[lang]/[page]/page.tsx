@@ -19,9 +19,8 @@ import type { LangPaths } from "@/components/LangMenu";
  */
 export const dynamicParams = false;
 
-export function generateStaticParams({ params }: { params: { lang: string } }) {
-  const lang = params.lang as Locale;
-  return pageKeys.map((key) => ({ page: slugs[key][lang] }));
+export function generateStaticParams() {
+  return locales.flatMap((lang) => pageKeys.map((key) => ({ lang, page: slugs[key][lang] })));
 }
 
 type Props = { params: Promise<{ lang: string; page: string }> };

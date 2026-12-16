@@ -10,10 +10,8 @@ import { htmlLang, isLocale, locales } from "@/i18n/config";
 import { pageUrl } from "@/i18n/pages";
 
 export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
+// Sin `generateStaticParams` aquí: cada página genera sus idiomas («de abajo arriba»), porque con
+// `output: export` una ruta hija no puede devolver una lista vacía para un idioma (el blog solo existe en algunos).
 
 export const viewport: Viewport = {
   themeColor: "#0D0F1F",

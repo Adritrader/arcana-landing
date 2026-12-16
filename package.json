@@ -8,7 +8,8 @@
     "start": "npx serve out",
     "check:i18n": "tsx scripts/check-i18n.ts",
     "cards:landing": "tsx scripts/landing-cards.ts",
-    "og": "tsx scripts/og-images.tsx"
+    "og": "tsx scripts/og-images.tsx",
+    "sync:cards": "tsx scripts/sync-cards.ts"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.3.1",

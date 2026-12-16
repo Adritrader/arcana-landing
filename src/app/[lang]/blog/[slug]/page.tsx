@@ -1,0 +1,119 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ogImage, site } from "@/config/site";
+import { blogUrl, getPost, hasBlog, postLanguages, posts, postUrl, type Post } from "@/content/blog";
+import { cardById, cardImage } from "@/content/cards";
+import { getDictionary } from "@/i18n";
+import { htmlLang, isLocale, locales } from "@/i18n/config";
+import { Analytics } from "@/components/Analytics";
+import { BlogPost } from "@/components/Blog";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Starfield } from "@/components/Starfield";
+import type { LangPaths } from "@/components/LangMenu";
+
+/** Artículo del blog: `/es/blog/<slug>/`. */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return posts.map((p) => ({ lang: p.lang, slug: p.slug }));
+}
+
+type Props = { params: Promise<{ lang: string; slug: string }> };
+
+async function resolve(params: Props["params"]) {
+  const { lang, slug } = await params;
+  if (!isLocale(lang)) return null;
+  return getPost(lang, slug) ?? null;
+}
+
+/** El nombre de la marca va en el `<title>` solo si cabe en ~60 caracteres. */
+const titleOf = (p: Post) => (p.metaTitle.length + site.name.length + 3 <= 60 ? `${p.metaTitle} — ${site.name}` : p.metaTitle);
+
+/** En el selector de idioma: el mismo artículo si está traducido; si no, el blog o la portada de ese idioma. */
+function langPaths(p: Post): LangPaths {
+  const own = postLanguages(p);
+  return Object.fromEntries(locales.map((l) => [l, own[l] ?? (hasBlog(l) ? blogUrl(l) : `/${l}/`)])) as LangPaths;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = await resolve(params);
+  if (!post) return {};
+  const lang = post.lang;
+  const own = postLanguages(post);
+  const languages: Record<string, string> = Object.fromEntries(Object.entries(own).map(([l, u]) => [htmlLang[l as keyof typeof htmlLang], u]));
+  languages["x-default"] = own.es ?? postUrl(lang, post.slug);
+  const title = titleOf(post);
+  const image = ogImage(lang, getDictionary(lang).meta.ogAlt);
+  return {
+    title,
+    description: post.description,
+    alternates: { canonical: postUrl(lang, post.slug), languages },
+    openGraph: {
+      type: "article",
+      url: postUrl(lang, post.slug),
+      siteName: site.name,
+      title,
+      description: post.description,
+      locale: htmlLang[lang].replace("-", "_"),
+      publishedTime: post.published,
+      modifiedTime: post.updated,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description: post.description, images: [image] },
+  };
+}
+
+function jsonLd(post: Post) {
+  const t = getDictionary(post.lang);
+  const url = `${site.url}${postUrl(post.lang, post.slug)}`;
+  const cover = cardImage(post.cover);
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: htmlLang[post.lang],
+    datePublished: post.published,
+    dateModified: post.updated,
+    keywords: post.keywords.join(", "),
+    ...(cover ? { image: `${site.url}${cover}` } : {}),
+    about: { "@type": "Thing", name: cardById(post.cover).text[post.lang].name },
+    author: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": `${site.url}/#organization` },
+    isPartOf: { "@id": `${site.url}${blogUrl(post.lang)}#blog` },
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t.pages.home, item: `${site.url}/${post.lang}/` },
+      { "@type": "ListItem", position: 2, name: t.blog.title, item: `${site.url}${blogUrl(post.lang)}` },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
+  return JSON.stringify([article, crumbs]).replace(/</g, "\\u003c");
+}
+
+export default async function PostPage({ params }: Props) {
+  const post = await resolve(params);
+  if (!post) notFound();
+  const t = getDictionary(post.lang);
+  const paths = langPaths(post);
+  return (
+    <>
+      <a className="skip" href="#main">{t.a11y.skip}</a>
+      <Starfield />
+      <Header lang={post.lang} t={t} alternates={paths} />
+      <main id="main" className="container page">
+        <BlogPost post={post} t={t} />
+      </main>
+      <Footer lang={post.lang} t={t} alternates={paths} />
+      <Analytics lang={post.lang} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(post) }} />
+    </>
+  );
+}

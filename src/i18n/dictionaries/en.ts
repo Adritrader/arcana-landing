@@ -4,7 +4,7 @@ const en: Dictionary = {
   meta: {
     title: "Mistique Tarot — Card of the day and daily tarot",
     description:
-      "Draw your card of the day and ask the tarot every day. 78 cards with hand-written meanings, historical decks and a daily ritual. Right in your browser, nothing to download.",
+      "Draw your card of the day and ask the tarot daily: 78 cards with hand-written meanings, historical decks and a daily ritual. Nothing to download.",
     ogAlt: "The Star revealed against a night sky — Mistique Tarot",
   },
   a11y: {
@@ -212,6 +212,26 @@ const en: Dictionary = {
     disclaimer: "Mistique is for entertainment and personal reflection; it is not a substitute for professional advice.",
     creditsLabel: "Historical decks",
     credits: "Bibliothèque nationale de France (Gallica), Wikimedia Commons, Tarotarium.",
+  },
+  blog: {
+    nav: "Blog",
+    title: "Tarot blog",
+    metaTitle: "Tarot blog: card meanings, spreads and your daily card",
+    description: "Guides to reading tarot: what each card means, spreads step by step and how to make the most of your card of the day. From the Mistique Tarot team.",
+    intro: "Guides to learning the cards: what each one means, how to lay out spreads and how to turn your daily card into a habit.",
+    readTime: "{n} min read",
+    updated: "Updated {date}",
+    toc: "In this article",
+    related: "Keep reading",
+    read: "Read the article",
+    meaning: "Full meaning",
+    card: "Card",
+    upright: "Upright",
+    reversed: "Reversed",
+    yes: "Yes",
+    no: "No",
+    maybe: "Maybe",
+    coverAlt: "{card}, from the 1909 Rider-Waite-Smith deck",
   },
   consent: {
     label: "Cookie preferences",
