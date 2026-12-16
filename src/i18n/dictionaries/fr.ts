@@ -27,8 +27,7 @@ const fr: Dictionary = {
     subtitle:
       "Interrogez les cartes sur l’amour, le travail ou ce qui vous attend, et recevez une lecture claire. 78 cartes aux significations écrites à la main.",
     cta: "Tirez votre carte gratuitement",
-    ctaNote: "Dans le navigateur de votre téléphone ou ordinateur. Rien à télécharger.",
-    micro: "Gratuit · Sans carte bancaire · En français, espagnol, anglais, portugais et italien",
+    ctaNote: "Gratuit, sans carte bancaire ni téléchargement : dans votre navigateur.",
     phoneToday: "Aujourd’hui",
     phoneHint: "Touchez la carte pour la révéler",
     cardName: "L’Étoile",
@@ -198,6 +197,7 @@ const fr: Dictionary = {
     cta: "Révéler ma carte",
     note: "Gratuit · Sans carte bancaire · Rien à télécharger",
     moon: "Lune du jour : {phase} · {pct} % éclairée",
+    moonShort: "{phase} · {pct} %",
     phases: ["Nouvelle lune", "Premier croissant", "Premier quartier", "Lune gibbeuse croissante", "Pleine lune", "Lune gibbeuse décroissante", "Dernier quartier", "Dernier croissant"],
   },
   footer: {

@@ -27,8 +27,7 @@ const en: Dictionary = {
     subtitle:
       "Ask the cards about love, work or what lies ahead, and get a clear reading. 78 cards with hand-written meanings.",
     cta: "Draw your card for free",
-    ctaNote: "In your phone or computer browser. Nothing to download.",
-    micro: "Free · No card needed · In English, Spanish, Portuguese, French and Italian",
+    ctaNote: "Free, no card, nothing to download: right in your browser.",
     phoneToday: "Today",
     phoneHint: "Tap the card to reveal it",
     cardName: "The Star",
@@ -198,6 +197,7 @@ const en: Dictionary = {
     cta: "Reveal my card",
     note: "Free · No card needed · Nothing to download",
     moon: "Tonight's moon: {phase} · {pct}% illuminated",
+    moonShort: "{phase} · {pct}%",
     phases: ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"],
   },
   footer: {

@@ -18,7 +18,7 @@
   --lilac: #b9a7ff;
   --text: #f2effa;
   --text-soft: #b4b0cc;
-  --text-mute: #7c7898;
+  --text-mute: #9692b2; /* ≥ 4,5:1 sobre --surface-raised (texto pequeño, WCAG AA) */
   /* elementos (solo iconos de palos) */
   --ember: #e98a6b;
   --tide: #6fb4d8;
@@ -1348,10 +1348,6 @@ ol {
   width: max-content;
   animation: marquee 140s linear infinite;
 }
-.majors__row--rev .majors__track {
-  animation-direction: reverse;
-  animation-duration: 160s;
-}
 .majors:hover .majors__track {
   animation-play-state: paused;
 }
@@ -1365,7 +1361,7 @@ ol {
 }
 @media (min-width: 900px) {
   .majors img {
-    width: 132px;
+    width: 148px;
   }
 }
 @keyframes marquee {
@@ -2595,6 +2591,17 @@ ol {
 .moon-chip.is-ready > * {
   opacity: 1;
 }
+.moon-chip__short {
+  display: none;
+}
+@media (max-width: 559px) {
+  .moon-chip__long {
+    display: none;
+  }
+  .moon-chip__short {
+    display: inline;
+  }
+}
 .moon-chip svg {
   flex: none;
   filter: drop-shadow(0 0 6px rgba(232, 207, 154, 0.5));
@@ -2724,47 +2731,6 @@ ol {
   100% {
     opacity: 0;
     transform: translate(-6px, -480px);
-  }
-}
-
-/* --- cinta de tiradas bajo las cifras --- */
-.ticker {
-  overflow: hidden;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--line);
-  background: rgba(13, 12, 30, 0.5);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.ticker__track {
-  display: flex;
-  width: max-content;
-  animation: ticker-scroll 70s linear infinite;
-}
-.ticker:hover .ticker__track {
-  animation-play-state: paused;
-}
-.ticker__group {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  font-family: var(--caps);
-  font-size: 13px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--text-mute);
-}
-.ticker__star {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 0;
-}
-@keyframes ticker-scroll {
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -3912,9 +3878,6 @@ label.consent__row {
   .lantern,
   .portal__rays {
     display: none;
-  }
-  .ticker__track {
-    animation: none !important;
   }
   .topic:hover {
     transform: none;

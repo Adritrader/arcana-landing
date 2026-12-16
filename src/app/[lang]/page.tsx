@@ -12,7 +12,7 @@ import { Habits } from "@/components/Habits";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Journal } from "@/components/Journal";
-import { Divider, Ticker } from "@/components/Ornaments";
+import { Divider } from "@/components/Ornaments";
 import { Pricing } from "@/components/Pricing";
 import { Ritual } from "@/components/Ritual";
 import { Spreads } from "@/components/Spreads";
@@ -79,7 +79,6 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <main id="main">
         <Hero t={t} />
         <Stats t={t} />
-        <Ticker items={Object.values(t.spreads.names)} />
         <Ritual t={t} />
         <Spreads t={t} />
         <Decks t={t} />

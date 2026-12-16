@@ -30,8 +30,7 @@ const es = {
     subtitle:
       "Pregunta a las cartas por el amor, el trabajo o lo que está por venir, y recibe una lectura clara. 78 cartas con significados escritos a mano.",
     cta: "Saca tu carta gratis",
-    ctaNote: "Desde el navegador del móvil o del ordenador. Sin descargas.",
-    micro: "Gratis · Sin tarjeta · En español, inglés, portugués, francés e italiano",
+    ctaNote: "Gratis, sin tarjeta y sin descargas: en tu navegador.",
     phoneToday: "Hoy",
     phoneHint: "Toca la carta para descubrirla",
     cardName: "La Estrella",
@@ -201,6 +200,7 @@ const es = {
     cta: "Revelar mi carta",
     note: "Gratis · Sin tarjeta · Sin descargas",
     moon: "Luna de hoy: {phase} · {pct} % iluminada",
+    moonShort: "{phase} · {pct} %",
     phases: ["Luna nueva", "Luna creciente", "Cuarto creciente", "Gibosa creciente", "Luna llena", "Gibosa menguante", "Cuarto menguante", "Luna menguante"],
   },
   footer: {

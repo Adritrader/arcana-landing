@@ -42,19 +42,3 @@ export function Divider() {
     </div>
   );
 }
-
-/** Cinta infinita de texto (decorativa; el contenido real está en su sección). */
-export function Ticker({ items }: { items: string[] }) {
-  const row = items.flatMap((item, i) => [
-    <span key={`t${i}`}>{item}</span>,
-    <span key={`s${i}`} className="ticker__star">✦</span>,
-  ]);
-  return (
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker__track">
-        <div className="ticker__group">{row}</div>
-        <div className="ticker__group">{row}</div>
-      </div>
-    </div>
-  );
-}

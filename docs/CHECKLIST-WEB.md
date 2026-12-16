@@ -49,6 +49,9 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | W24 | ⚪ | Falta | Core Web Vitals reales (Speed Insights) | — |
 | W25 | ⚪ | Optimizar | Los significados de las cartas viven en el subdominio de la app | — |
 | W26 | ⚪ | Falta | Prueba automática antes de cada deploy | — |
+| W27 | 🟠 | Cambiar | «Saca tu carta gratis» lleva a un registro antes de ver la carta | decisión / app |
+| W28 | 🟡 | Optimizar | Ritual, Hábitos y Diario cuentan casi lo mismo; la carta que gira sale 3 veces | decisión |
+| W29 | ⚪ | Optimizar | El HTML de la portada pesa 284 KB (47 KB comprimido) | — |
 
 ---
 
@@ -208,6 +211,21 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - compruebe que la canonical responde 200
 - Así se evita romper producción sin darse cuenta, porque cada push a `main` despliega.
 
+### W27 · El botón principal promete más de lo que pasa después — Cambiar (decisión)
+- [ ] **Qué pasa:** «Saca tu carta gratis» (hero) y «Revelar mi carta» (CTA final) llevan a la app, que pide crear una cuenta antes de ver la carta (la FAQ lo dice: «Sí, una cuenta gratuita»). Es el punto donde más visitas se pueden perder.
+- **Arreglo, una de dos:**
+  - **En la app (mejor conversión):** enseñar la primera carta del día sin cuenta y pedir el registro para guardarla (racha, diario).
+  - **En la landing (5 minutos):** que el botón lo diga, p. ej. «Crea tu cuenta gratis y saca tu carta».
+- Medirlo antes y después con M8 (`landing_cta_click` → altas en la app).
+
+### W28 · Secciones que se repiten — Optimizar (decisión)
+- [ ] **Qué pasa:** Ritual, Hábitos y Diario hablan de lo mismo (volver cada día), y la carta que se da la vuelta aparece en el hero, en el ritual y en el CTA final. La página es larga para lo que cuenta.
+- **Arreglo propuesto:** fusionar Hábitos y Diario en una sección, y dejar la carta que gira solo en el hero y en el ritual. Mejor decidirlo con datos de scroll (`landing_section_view`, M8).
+
+### W29 · HTML de la portada más ligero — Optimizar
+- [ ] **Qué pasa:** `/es/` pesa 284 KB sin comprimir (47 KB comprimido). Next repite el contenido para React, y las ~380 estrellas del cielo van como estilos en línea (dos veces).
+- **Arreglo:** pasar las estrellas a una regla CSS generada en build (o a una imagen de fondo pequeña), y revisar si se pueden precargar menos fuentes sin que el titular cambie de letra al cargar (W17).
+
 ---
 
 ## Ya hecho (para no repetirlo)
@@ -221,4 +239,6 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - **Fuera las tiradas gratis de la landing** (van en la app) y todo lo de «sin IA» (titular, descripción, FAQ y términos). Las 20 URL que estuvieron publicadas redirigen (308) a la portada de su idioma (`vercel.json`).
   - **Tiradas**: rejilla de 5 × 2 en escritorio, con la frase de cada tirada de la app; la etiqueta Mistique+ solo en las de pago.
   - **Móvil**: menos espacio entre secciones, pasos del ritual y hábitos en formato compacto, pie en dos columnas. Cabecera más opaca.
+  - **Hero y cinta**: una sola nota bajo el botón; la píldora de la luna, corta en móvil (una línea); fuera la cinta de nombres de tiradas bajo las cifras; la cinta de arcanos, en una fila (88 → 44 imágenes).
+  - **Contraste**: el gris secundario (`--text-mute`) pasa de 3,6–4,5:1 a 5,1–6,4:1, AA en todos los fondos.
   - **Fluidez**: las animaciones en bucle solo mueven `transform` y `opacity` (las hace la GPU). Fuera el desenfoque de la aurora, del revelado y del titular; el borde de Mistique+ solo gira al pasar el ratón; el astrolabio gira como dos capas; el grano va dentro del cielo fijo. En reposo, el trabajo del hilo principal baja de ~50 % a ~3 % pasados los primeros segundos (medido en Edge sin pantalla).

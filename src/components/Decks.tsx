@@ -23,17 +23,15 @@ function TierTag({ tier, t }: { tier: "free" | "plus"; t: Dictionary["decks"] })
 }
 
 /**
- * Cinta infinita con los 22 arcanos mayores, alternando barajas históricas.
+ * Cinta infinita con los 22 arcanos mayores, alternando barajas históricas (una fila: 44 imágenes con la copia del bucle).
  * Decorativa: una sola etiqueta para lectores de pantalla. Con reduced-motion queda como fila desplazable.
  */
 function Majors({ label }: { label: string }) {
-  const rows = [0, 2].map((offset) =>
-    Array.from({ length: 22 }, (_, n) => majorCard(historicDecks[(n + offset) % historicDecks.length].folder, offset ? 21 - n : n)),
-  );
+  const rows = [Array.from({ length: 22 }, (_, n) => majorCard(historicDecks[n % historicDecks.length].folder, n))];
   return (
     <div className="majors" role="img" aria-label={label}>
       {rows.map((row, r) => (
-        <div key={r} className={`majors__row${r ? " majors__row--rev" : ""}`}>
+        <div key={r} className="majors__row">
           <div className="majors__track">
             {[...row, ...row].map((src, i) => (
               <img key={i} src={src} alt="" width={300} height={530} loading="lazy" decoding="async" />

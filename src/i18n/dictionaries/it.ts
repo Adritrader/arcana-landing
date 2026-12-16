@@ -27,8 +27,7 @@ const it: Dictionary = {
     subtitle:
       "Chiedi alle carte dell’amore, del lavoro o di ciò che ti aspetta, e ricevi una lettura chiara. 78 carte con significati scritti a mano.",
     cta: "Pesca la tua carta gratis",
-    ctaNote: "Dal browser del telefono o del computer. Niente da scaricare.",
-    micro: "Gratis · Senza carta di credito · In italiano, spagnolo, inglese, portoghese e francese",
+    ctaNote: "Gratis, senza carta di credito e senza scaricare nulla: nel tuo browser.",
     phoneToday: "Oggi",
     phoneHint: "Tocca la carta per scoprirla",
     cardName: "La Stella",
@@ -198,6 +197,7 @@ const it: Dictionary = {
     cta: "Rivela la mia carta",
     note: "Gratis · Senza carta di credito · Niente da scaricare",
     moon: "Luna di oggi: {phase} · illuminata al {pct}%",
+    moonShort: "{phase} · {pct}%",
     phases: ["Luna nuova", "Luna crescente", "Primo quarto", "Gibbosa crescente", "Luna piena", "Gibbosa calante", "Ultimo quarto", "Luna calante"],
   },
   footer: {

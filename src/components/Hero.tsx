@@ -49,7 +49,7 @@ export function Hero({ t }: { t: Dictionary }) {
       </div>
       <div className="container hero__grid">
         <div className="hero__copy">
-          <MoonChip phases={t.final.phases} template={t.final.moon} />
+          <MoonChip phases={t.final.phases} template={t.final.moon} short={t.final.moonShort} />
           <p className="eyebrow hero__eyebrow">{h.eyebrow}</p>
           <Title text={h.title} />
           <p className="hero__subtitle">{h.subtitle}</p>
@@ -62,7 +62,6 @@ export function Hero({ t }: { t: Dictionary }) {
               <Icon name="globe" size={16} /> {h.ctaNote}
             </p>
           </div>
-          <p className="micro">{h.micro}</p>
         </div>
 
         <div className="hero__visual">
