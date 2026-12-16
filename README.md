@@ -27,7 +27,7 @@ src/
     (root)/page.tsx            /  → redirige a /es/ /en/ /pt/ /fr/ /it/ (elección guardada o idioma del navegador)
     [lang]/layout.tsx          <html lang>, metadata, hreflang + x-default
     [lang]/page.tsx            las secciones de la portada + JSON-LD (WebApplication + FAQPage)
-    [lang]/[page]/page.tsx     tiradas gratis, términos, privacidad, cookies, aviso legal, newsletter y contacto
+    [lang]/[page]/page.tsx     términos, privacidad, cookies, aviso legal, newsletter y contacto
     global-not-found.tsx       404 de todo el sitio, en el idioma de la URL
     sitemap.ts · robots.ts
   components/                  una pieza por sección (Hero, Ritual, Spreads, Decks, Pricing, Faq…)
@@ -40,15 +40,12 @@ src/
   i18n/pages.ts                rutas traducidas de las páginas secundarias (/es/terminos/, /en/terms/…)
   lib/                         analytics, consentimiento, newsletter, fase lunar, tipo de dispositivo
   styles/globals.css           tokens "Observatorio" (colors.ts, Radii, Space)
-  styles/tarot.css             tiradas gratis (solo lo cargan sus páginas)
-  tarot/                       tiradas gratis: tipos (index.ts), textos por idioma (data/*.json) y
-                               lógica de la app (shared/), copiados con `npm run sync:tarot`. No editar a mano
   styles/fonts.ts              fuentes con next/font/local (precarga y respaldo ajustado)
 assets/decks/                  escaneos originales de las barajas (no se publican)
-public/cards/                  cartas ligeras para la landing: arcanos mayores de 3 barajas y las 78 de RWS 1909 para las tiradas (`npm run cards:landing`)
+public/cards/                  arcanos mayores ligeros para la landing (`npm run cards:landing`)
 public/og/                     imagen para compartir por idioma (`npm run og`)
-scripts/                       check-i18n, landing-cards, og-images, sync-tarot
-vercel.json                    cabeceras HTTP
+scripts/                       check-i18n, landing-cards, og-images
+vercel.json                    cabeceras HTTP y redirección de las antiguas tiradas gratis (16-12-2026) a la portada
 ```
 
 ## Qué cubre del brief
@@ -56,18 +53,17 @@ vercel.json                    cabeceras HTTP
 | Brief | Implementación |
 |---|---|
 | §2–3 Secciones y textos | 12 secciones en orden, textos literales en es y traducidos a en / pt-BR / fr / it |
-| Hero: CTA | Un único botón a la carta del día gratis (`/es/carta-del-dia/`), sin cuenta, y nota «sin descargas». El mockup muestra la barra del navegador con el dominio de la app |
-| Tiradas gratis | Carta del día, sí o no, tres cartas y tirada del corazón (`/es/carta-del-dia/`, `/es/tarot-si-o-no/`, `/es/tirada-tres-cartas/`, `/es/tarot-del-amor/` y su versión en cada idioma). Se barajan en el navegador con `crypto.getRandomValues`; textos y reglas copiados de la app, sin IA. La pregunta no sale del navegador |
+| Hero: CTA | Un único botón a la app web (igual en móvil y escritorio) y nota «sin descargas». El mockup muestra la barra del navegador con el dominio de la app. Las tiradas se hacen en la app, no en la landing |
 | Hero: carta que gira | `FlipOnView` al entrar en pantalla; con reduced-motion aparece revelada |
 | El ritual | Demo interactiva: un toque (o Intro/Espacio) da la vuelta a la carta, como en la app. Vibra 30 ms si el móvil lo permite. Sin sonido |
-| Tiradas | Carrusel con scroll-snap y diagrama de cada tirada; datos en `config/content.ts` |
+| Tiradas | Las 10 a la vista en una rejilla de 5 × 2 en escritorio (≥ 1200 px); carrusel con scroll-snap en móvil y tablet. Cada una con su diagrama y la frase que usa la app (`spreads.desc`, copiada de `src/i18n/ui/<idioma>.ts` de la app). Datos en `config/content.ts` |
 | Barajas | Inclinación 3D con reflejo (imita `TarotCard.tsx`) |
 | Mistique+ | Interruptor anual/mensual, «Ahorra X %» calculado, precios desde `config/pricing.ts` |
 | FAQ | `<details>/<summary>` + JSON-LD `FAQPage` |
 | CTA final | Luna en su fase real, calculada en el navegador |
 | §4 Visual | Tokens del tema, Instrument Serif/Sans y Cinzel (marca, antetítulos, numerales) **autoalojadas** (`@fontsource`, sin Google Fonts) |
 | §5 SEO | title/description por idioma, canonical, hreflang + x-default, OG/Twitter, `WebApplication`, sitemap con alternates |
-| §6 Medición | `landing_view`, `landing_cta_click` (`cta` + `plan` en Mistique+), `landing_section_view` (50 %), `landing_faq_open`, `landing_lang_change`, `tool_shuffle` y `tool_reading` (`tool`). UTM en todos los enlaces a la app web |
+| §6 Medición | `landing_view`, `landing_cta_click` (`cta` + `plan` en Mistique+), `landing_section_view` (50 %), `landing_faq_open`, `landing_lang_change`. UTM en todos los enlaces a la app web |
 | §7 Accesibilidad | skip link, foco dorado, teclado completo, `aria-*`, contraste AA, reduced-motion |
 
 ## Pendiente antes de publicar (checklist del brief)
@@ -125,7 +121,6 @@ Rutas por idioma en `i18n/pages.ts`; textos de interfaz en los diccionarios (`fo
 ## Integración con el repo de la app
 
 - **Textos**: los diccionarios tienen la misma forma que tendría un bloque `landing` en `src/i18n/ui/<idioma>.ts`. Si se prefiere una sola fuente, importar ese bloque desde aquí.
-- **Tiradas gratis**: `npm run sync:tarot` (con la app en `../arcana`, o `APP_DIR=…`) copia `shared/deck.ts`, `consult.ts` y `reading.ts` y los textos de las 78 cartas y de las tiradas. Ejecutarlo cuando cambien en la app y desplegar. Los enlaces «Ver la carta completa» usan el mismo `slugify` que `scripts/build-seo.ts` de la app.
 - **Despliegue**: `out/` contiene `/es/`, `/en/`… y `/index.html` (redirección). La app web vive en su propio subdominio (`app.…`), así que no comparte rutas con la landing. Si las páginas de cartas se sirven algún día en el dominio principal (W25 del checklist), fusionar sus HTML con `out/` o usar un *rewrite* de Vercel.
 - **Sitemap**: si `scripts/build-seo.ts` ya genera `sitemap.xml`, renombrar el de aquí a `sitemap-landing.xml` y referenciarlo desde un índice.
 - **Redirección por idioma**: `/` redirige con un script inline (elección guardada o idioma del navegador). Se podría hacer en el servidor con un *middleware* de Vercel, pero el export estático no lo necesita.

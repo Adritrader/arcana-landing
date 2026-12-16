@@ -9,11 +9,13 @@ import { Icon } from "./Icon";
  */
 export function Carousel({
   children,
+  className,
   prevLabel,
   nextLabel,
   note,
 }: {
   children: React.ReactNode;
+  className?: string;
   prevLabel: string;
   nextLabel: string;
   /** Nota breve que comparte fila con las flechas. */
@@ -44,7 +46,7 @@ export function Carousel({
   };
 
   return (
-    <div className="carousel">
+    <div className={className ? `carousel ${className}` : "carousel"}>
       <ul className="carousel__track" ref={track} tabIndex={0}>
         {children}
       </ul>

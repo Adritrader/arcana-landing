@@ -21,7 +21,7 @@ const layouts: Record<SpreadId, [number, number, number?][]> = {
   }),
 };
 
-export function Diagram({ id }: { id: SpreadId }) {
+function Diagram({ id }: { id: SpreadId }) {
   const pts = layouts[id];
   const small = pts.length >= 7;
   const w = small ? 11 : 16;
@@ -57,24 +57,22 @@ export function Spreads({ t }: { t: Dictionary }) {
           <p className="lead">{s.lead}</p>
         </div>
       </div>
-      <Carousel prevLabel={s.prev} nextLabel={s.next} note={s.micro}>
+      {/* Carrusel en móvil y tablet; rejilla de 5 × 2 en escritorio (`.carousel--grid`). */}
+      <Carousel className="carousel--grid" prevLabel={s.prev} nextLabel={s.next} note={s.micro}>
         {spreads.map((sp) => (
           <li key={sp.id} className={`spread${sp.tier === "plus" ? " spread--plus" : ""}`}>
             <Diagram id={sp.id} />
             <div className="spread__body">
+              <div className="spread__top">
+                <p className="spread__meta">{sp.cards === 1 ? s.cardOne : fill(s.cardMany, { n: sp.cards })}</p>
+                {sp.tier === "plus" && (
+                  <span className="tag tag--plus spread__badge">
+                    <Icon name="sparkle" size={11} /> {s.plus}
+                  </span>
+                )}
+              </div>
               <h3 className="spread__name">{s.names[sp.id]}</h3>
-              <p className="spread__meta">{sp.cards === 1 ? s.cardOne : fill(s.cardMany, { n: sp.cards })}</p>
-            </div>
-            <div className="spread__tags">
-              <span className={`tag ${sp.tier === "plus" ? "tag--plus" : "tag--free"}`}>
-                {sp.tier === "plus" && <Icon name="sparkle" size={12} />}
-                {sp.tier === "plus" ? s.plus : s.free}
-              </span>
-              {"lunarOnly" in sp && sp.lunarOnly && (
-                <span className="tag tag--moon">
-                  <Icon name="moon" size={12} /> {s.lunarOnly}
-                </span>
-              )}
+              <p className="spread__desc">{s.desc[sp.id]}</p>
             </div>
           </li>
         ))}

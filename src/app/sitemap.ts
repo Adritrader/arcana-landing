@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { htmlLang, locales } from "@/i18n/config";
-import { isTool, pageKeys, pageUrl } from "@/i18n/pages";
+import { pageKeys, pageUrl } from "@/i18n/pages";
 
 export const dynamic = "force-static";
 
 /**
- * Sitemap de la landing (portada, tiradas gratis y páginas secundarias) con alternates hreflang.
+ * Sitemap de la landing (portada y páginas secundarias) con alternates hreflang.
  * Las páginas de significados viven en la app web, que publica su propio sitemap.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,8 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages = Object.fromEntries(locales.map((l) => [htmlLang[l], `${site.url}${pageUrl(key, l)}`]));
     return locales.map((l) => ({
       url: `${site.url}${pageUrl(key, l)}`,
-      changeFrequency: isTool(key) ? ("weekly" as const) : ("monthly" as const),
-      priority: isTool(key) ? 0.8 : key === "newsletter" || key === "contact" ? 0.5 : 0.3,
+      changeFrequency: "monthly" as const,
+      priority: key === "newsletter" || key === "contact" ? 0.5 : 0.3,
       alternates: { languages },
     }));
   });

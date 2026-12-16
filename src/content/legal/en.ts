@@ -12,7 +12,7 @@ const en: LegalContent = {
         h: "What Mistique is",
         blocks: [
           "Mistique is an everyday tarot app: card of the day, questions and spreads, a journal, the meanings of all 78 cards and historical decks. It runs in your browser, nothing to download.",
-          "In the app, cards are shuffled on our server using cryptographic randomness; in the free readings on {site}, in your browser, also using cryptographic randomness. The meanings are hand-written; we don't use artificial intelligence to generate readings.",
+          "Cards are shuffled on our server using cryptographic randomness. The meanings are hand-written.",
         ],
       },
       {
@@ -241,7 +241,6 @@ const en: LegalContent = {
               ["Name", "Who", "Purpose", "Duration", "Type"],
               ["mistique_consent", "Mistique", "Remember what you choose about cookies", "12 months", "Necessary"],
               ["mistique_lang (local storage)", "Mistique", "Remember your language", "Until you delete it", "Necessary"],
-              ["mistique_daily (local storage)", "Mistique", "Remember your card of the day from the free readings", "Until the next day or until you delete it", "Necessary"],
               ["_ga", "Google Analytics", "Tell visitors apart anonymously", "2 years", "Analytics"],
               ["_ga_<ID>", "Google Analytics", "Keep track of the visit", "2 years", "Analytics"],
             ],

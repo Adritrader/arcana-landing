@@ -14,7 +14,7 @@ const SPOT = ".step, .spread, .habit, .plan, .original, .journal-card";
  * - Revelado: solo oculta lo que está por debajo del pliegue, así no hay parpadeo.
  * - Foco: escribe --mx/--my en cada tarjeta (coordenadas locales del puntero).
  * - Parallax: escribe --px/--py (−0,5…0,5) en el hero.
- * - Farol: escribe --cx/--cy (coordenadas del puntero) en <html> para la luz del cielo.
+ * - Farol: mueve `.lantern` (luz del cielo) hasta el puntero con `transform`.
  * - Contadores: `[data-count]` sube de 0 al valor final al verse.
  */
 export function Effects() {
@@ -51,7 +51,6 @@ export function Effects() {
     // --- foco de luz y parallax (solo ratón) ---
     const spots = Array.from(document.querySelectorAll<HTMLElement>(SPOT));
     const hero = document.querySelector<HTMLElement>(".hero");
-    const root = document.documentElement;
     const lantern = document.querySelector<HTMLElement>(".lantern");
     let raf = 0;
     let last: PointerEvent | null = null;
@@ -59,10 +58,11 @@ export function Effects() {
       raf = 0;
       if (!last) return;
       const { clientX: x, clientY: y } = last;
-      // farol: luz tenue en el cielo, detrás del contenido
-      root.style.setProperty("--cx", `${x}px`);
-      root.style.setProperty("--cy", `${y}px`);
-      lantern?.classList.add("is-on");
+      // farol: luz tenue en el cielo, detrás del contenido (se mueve el propio elemento: solo compone)
+      if (lantern) {
+        lantern.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        lantern.classList.add("is-on");
+      }
       for (const el of spots) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > window.innerHeight + 200) continue;

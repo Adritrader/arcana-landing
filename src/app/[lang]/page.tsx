@@ -7,7 +7,6 @@ import { Decks } from "@/components/Decks";
 import { Effects } from "@/components/Effects";
 import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
-import { FreeTools } from "@/components/FreeTools";
 import { Footer } from "@/components/Footer";
 import { Habits } from "@/components/Habits";
 import { Header } from "@/components/Header";
@@ -78,10 +77,9 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <Starfield />
       <Header lang={lang} t={t} />
       <main id="main">
-        <Hero lang={lang} t={t} />
+        <Hero t={t} />
         <Stats t={t} />
         <Ticker items={Object.values(t.spreads.names)} />
-        <FreeTools lang={lang} t={t} />
         <Ritual t={t} />
         <Spreads t={t} />
         <Decks t={t} />

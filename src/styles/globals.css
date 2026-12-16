@@ -40,7 +40,7 @@
   --s-5: 24px;
   --s-6: 32px;
   --s-7: 48px;
-  --section: 64px;
+  --section: 56px;
 
   --max: 1120px;
   --measure: 640px;
@@ -58,14 +58,14 @@
 
 @media (min-width: 900px) {
   :root {
-    --section: 96px;
+    --section: 84px;
     --gutter: 32px;
   }
 }
 @media (min-width: 1280px) {
   :root {
     --max: 1200px;
-    --section: 112px;
+    --section: 96px;
     --gutter: 40px;
   }
 }
@@ -409,9 +409,9 @@ ol {
   max-width: calc(var(--max) + var(--gutter) * 2 - 16px);
   margin: 10px auto 0;
   border-radius: var(--r-pill);
-  background: rgba(17, 15, 38, 0.6);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  background: rgba(17, 15, 38, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(232, 207, 154, 0.14);
   box-shadow: 0 14px 40px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
@@ -1003,9 +1003,32 @@ ol {
     gap: var(--s-5);
   }
   .step {
-    min-height: 300px;
-    padding-top: 56px;
+    min-height: 250px;
+    padding-top: 52px;
     border-radius: 50% 50% var(--r-3) var(--r-3) / 150px 150px var(--r-3) var(--r-3);
+  }
+}
+
+@media (max-width: 899px) {
+  .step {
+    grid-template-columns: 44px 1fr;
+    column-gap: var(--s-4);
+    row-gap: 2px;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+    padding: var(--s-4) var(--s-5) var(--s-4) var(--s-4);
+    border-radius: var(--r-3);
+    background: linear-gradient(90deg, rgba(185, 167, 255, 0.08), transparent 70%), linear-gradient(180deg, rgba(31, 35, 69, 0.9), rgba(23, 26, 53, 0.55));
+  }
+  .step__n {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;
+  }
+  .step p {
+    font-size: 15.5px;
   }
 }
 
@@ -1121,12 +1144,31 @@ ol {
     grid-auto-columns: 250px;
   }
 }
+/* Tiradas en escritorio: las diez a la vista, en una rejilla de 5 × 2 alineada con el contenido. */
+@media (min-width: 1200px) {
+  .carousel--grid .carousel__track {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    gap: var(--s-5) var(--s-4);
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+  .carousel--grid .carousel__nav {
+    display: none;
+  }
+  .carousel--grid .carousel__foot {
+    margin-top: var(--s-6);
+  }
+}
 .spread {
+  position: relative;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
-  padding: var(--s-5);
+  padding: var(--s-3) var(--s-3) var(--s-5);
   border-radius: var(--r-3);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1138,14 +1180,32 @@ ol {
 }
 .spread--plus {
   background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+  border-color: rgba(185, 167, 255, 0.16);
 }
 .spread__diagram {
-  height: 120px;
+  height: 112px;
   width: 100%;
-  padding: 8px;
-  border-radius: var(--r-2);
+  padding: 10px;
+  border-radius: calc(var(--r-3) - 8px);
   background: radial-gradient(closest-side, rgba(185, 167, 255, 0.08), transparent), rgba(13, 15, 31, 0.5);
   overflow: visible;
+}
+.spread__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 24px;
+}
+.spread__badge {
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.spread__body {
+  display: grid;
+  gap: 6px;
+  padding-inline: var(--s-2);
 }
 .spread__diagram rect {
   fill: rgba(232, 207, 154, 0.12);
@@ -1159,19 +1219,26 @@ ol {
 .spread__name {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 24px;
-  line-height: 1.15;
+  font-size: 23px;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 .spread__meta {
-  color: var(--text-mute);
-  font-size: 14px;
-  margin-top: 4px;
+  font-family: var(--caps);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
-.spread__tags {
-  margin-top: auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.spread--plus .spread__meta {
+  color: var(--lilac);
+}
+.spread__desc {
+  color: var(--text-soft);
+  font-size: 14.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 /* ---------- barajas ---------- */
@@ -1398,6 +1465,24 @@ ol {
   background: rgba(185, 167, 255, 0.08);
   border: 1px solid rgba(185, 167, 255, 0.18);
   margin-bottom: var(--s-3);
+}
+
+@media (max-width: 639px) {
+  .habit {
+    grid-template-columns: 40px 1fr;
+    column-gap: var(--s-3);
+    align-items: center;
+    padding: var(--s-4) var(--s-5) var(--s-5) var(--s-4);
+  }
+  .habit__icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0;
+  }
+  .habit > p,
+  .habit__visual {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ---------- diario ---------- */
@@ -1855,7 +1940,16 @@ ol {
 }
 .footer__grid {
   display: grid;
-  gap: var(--s-6);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-6) var(--s-5);
+}
+.footer__brand {
+  grid-column: 1 / -1;
+}
+@media (min-width: 820px) {
+  .footer__brand {
+    grid-column: auto;
+  }
 }
 @media (min-width: 820px) {
   .footer__grid {
@@ -1918,13 +2012,11 @@ ol {
   interpolate-size: allow-keywords;
 }
 
-/* textura de grano sobre todo (da materia al negro plano) */
-body::after {
+/* textura de grano: dentro del cielo fijo, detrás del contenido (se pinta una vez, no en cada fotograma) */
+.starfield::after {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 200;
-  pointer-events: none;
   opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -2023,7 +2115,6 @@ body::after {
 .hero__aurora span {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
   opacity: 0.55;
   animation: aurora 22s ease-in-out infinite alternate;
 }
@@ -2068,15 +2159,13 @@ body::after {
 .hero__title .word {
   display: inline-block;
   opacity: 0;
-  filter: blur(14px);
   transform: translateY(0.3em);
-  animation: word-in 1.2s var(--ease) both;
-  animation-delay: calc(250ms + var(--i) * 95ms);
+  animation: word-in 0.9s var(--ease) both;
+  animation-delay: calc(120ms + var(--i) * 70ms);
 }
 @keyframes word-in {
   to {
     opacity: 1;
-    filter: blur(0);
     transform: none;
   }
 }
@@ -2091,17 +2180,17 @@ body::after {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* el brillo pasa una vez y la animación termina (animar el fondo repinta en cada fotograma) */
   animation:
-    word-in 1.2s var(--ease) both,
-    accent-shine 8s var(--ease) 2.4s infinite;
-  animation-delay: calc(250ms + var(--i) * 95ms), 2.4s;
+    word-in 0.9s var(--ease) both,
+    accent-shine 3.2s var(--ease) 1.6s;
+  animation-delay: calc(120ms + var(--i) * 70ms), 1.6s;
 }
 @keyframes accent-shine {
-  0% {
+  from {
     background-position: 100% 0;
   }
-  40%,
-  100% {
+  to {
     background-position: 0% 0;
   }
 }
@@ -2129,13 +2218,16 @@ body::after {
   transition: transform 1.2s var(--ease);
 }
 .astrolabe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.astrolabe__layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-}
-.astrolabe__outer,
-.astrolabe__inner {
-  transform-origin: 300px 300px;
   animation: spin 160s linear infinite;
 }
 .astrolabe__inner {
@@ -2201,14 +2293,12 @@ body::after {
 /* --- revelado al hacer scroll --- */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  filter: blur(6px);
-  transition: opacity 0.9s var(--ease) var(--d, 0ms), transform 0.9s var(--ease) var(--d, 0ms), filter 0.9s var(--ease) var(--d, 0ms);
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease) var(--d, 0ms), transform 0.8s var(--ease) var(--d, 0ms);
 }
 .reveal.is-in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 /* --- foco de luz que sigue al ratón: borde y relleno --- */
@@ -2218,25 +2308,27 @@ body::after {
   --mx: -999px;
   --my: -999px;
 }
-:is(.step, .spread, .habit, .plan, .original, .journal-card)::before,
-:is(.step, .spread, .habit, .original, .journal-card)::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-}
-:is(.step, .spread, .habit, .plan, .original, .journal-card)::before {
-  padding: 1px;
-  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(232, 207, 154, 0.75), rgba(185, 167, 255, 0.25) 45%, transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  z-index: 1;
-}
-:is(.step, .spread, .habit, .original, .journal-card)::after {
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(185, 167, 255, 0.09), transparent 60%);
-  z-index: -1;
+@media (hover: hover) and (pointer: fine) {
+  :is(.step, .spread, .habit, .plan, .original, .journal-card)::before,
+  :is(.step, .spread, .habit, .original, .journal-card)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  :is(.step, .spread, .habit, .plan, .original, .journal-card)::before {
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx) var(--my), rgba(232, 207, 154, 0.75), rgba(185, 167, 255, 0.25) 45%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    z-index: 1;
+  }
+  :is(.step, .spread, .habit, .original, .journal-card)::after {
+    background: radial-gradient(420px circle at var(--mx) var(--my), rgba(185, 167, 255, 0.09), transparent 60%);
+    z-index: -1;
+  }
 }
 
 /* --- botón dorado con destello --- */
@@ -2400,7 +2492,12 @@ body::after {
     radial-gradient(120% 80% at 100% 0%, rgba(232, 207, 154, 0.1), transparent 60%) padding-box,
     linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box,
     conic-gradient(from var(--angle), rgba(232, 207, 154, 0.2), var(--gold) 8%, rgba(232, 207, 154, 0.2) 18%, rgba(185, 167, 255, 0.2) 50%, var(--lilac) 58%, rgba(185, 167, 255, 0.2) 68%, rgba(232, 207, 154, 0.2)) border-box;
-  animation: angle 8s linear infinite;
+}
+/* girar el borde repinta la tarjeta en cada fotograma: solo mientras se mira */
+@media (hover: hover) {
+  .plan--plus:hover {
+    animation: angle 8s linear infinite;
+  }
 }
 @keyframes angle {
   to {
@@ -2439,13 +2536,7 @@ body::after {
 
 /* --- CTA final: luna con halo y cartas que flotan --- */
 .moon__svg.is-ready {
-  filter: drop-shadow(0 0 40px rgba(232, 207, 154, 0.25));
-  animation: moon-glow 6s ease-in-out infinite;
-}
-@keyframes moon-glow {
-  50% {
-    filter: drop-shadow(0 0 70px rgba(232, 207, 154, 0.4));
-  }
+  filter: drop-shadow(0 0 50px rgba(232, 207, 154, 0.3));
 }
 .final__card {
   animation: float 10s ease-in-out infinite;
@@ -2514,15 +2605,25 @@ body::after {
   height: 7px;
   border-radius: 50%;
   background: var(--lilac);
+  position: relative;
+}
+.moon-chip__pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(185, 167, 255, 0.7);
   animation: chip-pulse 2.4s ease-out infinite;
 }
 @keyframes chip-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(185, 167, 255, 0.7);
+    transform: scale(1);
+    opacity: 1;
   }
   70%,
   100% {
-    box-shadow: 0 0 0 9px rgba(185, 167, 255, 0);
+    transform: scale(3.6);
+    opacity: 0;
   }
 }
 
@@ -2548,13 +2649,41 @@ body::after {
   letter-spacing: 0.08em;
 }
 
-/* --- botón con aura que respira --- */
+/* --- botón con aura que respira (halo en ::before; el destello del hover va en el fondo) --- */
 .btn--aura {
+  overflow: visible;
+  background-image: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.6) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  transition: background-color 0.2s, background-position 0.8s var(--ease), transform 0.2s var(--ease);
+}
+.btn--aura:hover {
+  /* `.btn--gold:hover` usa el atajo `background`: hay que reponer imagen, tamaño y repetición */
+  background-color: var(--gold-bright);
+  background-image: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.6) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: -30% 0;
+}
+.btn--aura::after {
+  content: none;
+}
+.btn--aura::before,
+.habit__streak .is-today::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 6px rgba(232, 207, 154, 0.07), 0 14px 60px -8px rgba(232, 207, 154, 0.7);
+  opacity: 0;
   animation: aura 3.6s ease-in-out infinite;
 }
 @keyframes aura {
   50% {
-    box-shadow: 0 0 0 6px rgba(232, 207, 154, 0.07), 0 14px 60px -8px rgba(232, 207, 154, 0.7);
+    opacity: 1;
   }
 }
 
@@ -2706,7 +2835,10 @@ body::after {
   color: var(--on-gold);
   background: var(--gold);
   border-color: var(--gold-bright);
-  animation: aura 2.8s ease-in-out infinite;
+  position: relative;
+}
+.habit__streak .is-today::before {
+  animation-duration: 2.8s;
 }
 .phases--lg {
   height: 26px;
@@ -2831,7 +2963,6 @@ body::after {
 .constellation circle {
   fill: var(--gold-bright);
   filter: drop-shadow(0 0 3px rgba(247, 233, 198, 0.9));
-  animation: twinkle 4s ease-in-out infinite;
 }
 @keyframes draw-line {
   to {
@@ -2850,7 +2981,7 @@ body::after {
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(closest-side, rgba(185, 167, 255, 0.1), rgba(232, 207, 154, 0.035) 55%, transparent);
-  transform: translate3d(var(--cx, -999px), var(--cy, -999px), 0);
+  transform: translate3d(-999px, -999px, 0);
   opacity: 0;
   transition: opacity 1.2s;
 }
@@ -3787,95 +3918,5 @@ label.consent__row {
   }
   .topic:hover {
     transform: none;
-  }
-}
-
-/* ==========================================================================
-   Tiradas gratis: tarjetas de la portada y del pie de cada tirada
-   (la tirada en sí está en tarot.css, que solo cargan sus páginas)
-   ========================================================================== */
-.toolcards {
-  display: grid;
-  gap: var(--s-4);
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 640px) {
-  .toolcards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (min-width: 1000px) {
-  .toolcards {
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  }
-}
-.toolcard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  height: 100%;
-  padding: var(--s-4) var(--s-4) var(--s-5);
-  border: 1px solid var(--line);
-  border-radius: var(--r-3);
-  background: rgba(23, 26, 53, 0.6);
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color 0.25s, transform 0.25s var(--ease), background 0.25s;
-}
-.toolcard:hover,
-.toolcard:focus-visible {
-  border-color: rgba(232, 207, 154, 0.5);
-  background: rgba(31, 35, 69, 0.75);
-  transform: translateY(-3px);
-}
-.toolcard .spread__diagram {
-  height: 104px;
-  margin-bottom: var(--s-2);
-}
-.toolcard:hover .spread__diagram rect {
-  animation: deal 0.6s var(--ease) both;
-  fill: rgba(232, 207, 154, 0.28);
-}
-.toolcard__count {
-  color: var(--text-mute);
-  font-size: 13.5px;
-}
-.toolcard__name {
-  font-family: var(--serif);
-  font-size: 25px;
-  line-height: 1.12;
-}
-.toolcard__text {
-  color: var(--text-soft);
-  font-size: 15px;
-  line-height: 1.5;
-}
-.toolcard__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: var(--s-2);
-  color: var(--gold);
-  font-weight: 600;
-  font-size: 15px;
-}
-
-/* --- pie con columna de tiradas gratis: cinco columnas en escritorio --- */
-@media (min-width: 820px) {
-  .footer__grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .footer__brand {
-    grid-column: 1 / -1;
-  }
-}
-@media (min-width: 1100px) {
-  .footer__grid {
-    grid-template-columns: 1.4fr repeat(4, 1fr);
-  }
-  .footer__brand {
-    grid-column: auto;
   }
 }

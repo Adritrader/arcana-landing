@@ -86,12 +86,10 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 ### M8
 - [ ] **Configurar los eventos y el consentimiento en GTM.**
   1. **Etiqueta de eventos:** crea una etiqueta *GA4 Event*.
-     - Activador: *Evento personalizado*, nombre `landing_.*|tool_.*|newsletter_signup|contact_mailto`, con regex activado.
+     - Activador: *Evento personalizado*, nombre `landing_.*|newsletter_signup|contact_mailto`, con regex activado.
      - Nombre del evento: `{{Event}}`.
-     - Parámetros: variables de capa de datos `cta`, `plan`, `section`, `lang`, `platform`, `tool`, `has_question`.
-  2. **Eventos clave en GA4:** `landing_cta_click`, `tool_reading` y `newsletter_signup`.
-     - **Tiradas gratis:** `tool_shuffle` (baraja) y `tool_reading` (termina la lectura) llevan `tool` = `daily`, `yesno`, `three` o `love`. Los botones hacia la app desde una tirada llegan como `landing_cta_click` con `cta` = `tool-daily`, `tool-three`…, y a la app con `utm_content` igual. La pregunta nunca se envía.
-     - **Embudo útil en GA4:** `tool_shuffle` → `tool_reading` → `landing_cta_click` (cta empieza por `tool-`).
+     - Parámetros: variables de capa de datos `cta`, `plan`, `section`, `lang`, `platform`.
+  2. **Eventos clave en GA4:** `landing_cta_click` y `newsletter_signup`.
   3. **Consentimiento:** decide el modo.
      - **Básico (más prudente):** en las etiquetas de Google, *Configuración avanzada → Configuración de consentimiento → Requerir `analytics_storage`*. Sin aceptar no se envía nada.
      - **Avanzado:** envía pings sin cookies. Coméntalo con el abogado.
@@ -182,8 +180,8 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
   - **Puedo hacerlo yo** en una sesión sobre el repo de la app si me lo pides.
 
 ### M24
-- [ ] **Si cambias textos de cartas en la app, avísame (o ejecuta `npm run sync:tarot` aquí).**
-  - Las tiradas gratis de la landing usan una copia de los significados y de las reglas de la app (`src/tarot/`). Se actualiza con `npm run sync:tarot` (lee `../arcana`) y un nuevo despliegue.
+- [ ] **Si cambias la frase de una tirada en la app, avísame.**
+  - Las tarjetas de «Tiradas» de la landing usan la frase de cada tirada de la app (`spreads.<id>.description` en `src/i18n/ui/<idioma>.ts`), copiada en `spreads.desc` de los diccionarios. (Las tiradas gratis de la landing se retiraron el 16-12-2026: se hacen en la app.)
 
 ---
 
