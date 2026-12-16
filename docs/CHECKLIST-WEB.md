@@ -49,7 +49,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | W24 | ⚪ | Falta | Core Web Vitals reales (Speed Insights) | — |
 | W25 | ⚪ | Optimizar | Los significados de las cartas viven en el subdominio de la app | — |
 | W26 | ⚪ | Falta | Prueba automática antes de cada deploy | — |
-| W27 | 🟠 | Cambiar | «Saca tu carta gratis» lleva a un registro antes de ver la carta | decisión / app |
+| W27 | 🟠 | Cambiar | «Saca tu carta gratis» lleva a un registro antes de ver la carta (hecho en la app, falta publicarlo) | app: desplegar |
 | ✅ W28 | 🟡 | Optimizar | Ritual, Hábitos y Diario cuentan casi lo mismo; la carta que gira sale 3 veces | decisión |
 | W29 | ⚪ | Optimizar | El HTML de la portada pesa 284 KB (47 KB comprimido) | — |
 
@@ -217,6 +217,13 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - **En la app (mejor conversión):** enseñar la primera carta del día sin cuenta y pedir el registro para guardarla (racha, diario).
   - **En la landing (5 minutos):** que el botón lo diga, p. ej. «Crea tu cuenta gratis y saca tu carta».
 - Medirlo antes y después con M8 (`landing_cta_click` → altas en la app).
+- **Estado (16-12-2026): hecho en la app, sin publicar.** Rama `w27-carta-sin-cuenta` del repo de la app (commit `5e51943`). En la pantalla de entrar, quien no tiene cuenta descubre su carta de hoy: nombre, palabras clave y significado. Al crear la cuenta, esa misma carta queda guardada en Hoy (racha 1). Probado de punta a punta en modo demo, en móvil y en PC.
+- **Para publicarlo, en este orden:**
+  1. Unir la rama a `main` en el repo de la app.
+  2. Desplegar las funciones (`npm run deploy:backend`). Si la web sale antes, la carta guardada al registrarse sería otra.
+  3. Publicar la web de la app.
+  - No hace falta tocar Firebase Console: no usa cuentas anónimas.
+- **Después de publicarlo, en la landing:** cambiar la respuesta de la FAQ `account` en los 5 idiomas: «Para ver tu carta de hoy, no; para guardarla, tu racha y tu diario, sí». Marcar este punto como hecho.
 
 ### W28 · Secciones que se repiten — Optimizar (decisión)
 - [x] **Hecho el 16-12-2026: el Diario es ahora una tarjeta grande dentro de Hábitos (dos columnas y dos filas en escritorio); Planes pasa a ser el capítulo V y Dudas el VI. La carta que gira se queda en hero, ritual y CTA final.** **Qué pasa:** Ritual, Hábitos y Diario hablan de lo mismo (volver cada día), y la carta que se da la vuelta aparece en el hero, en el ritual y en el CTA final. La página es larga para lo que cuenta.
