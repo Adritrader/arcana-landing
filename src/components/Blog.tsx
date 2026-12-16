@@ -135,7 +135,7 @@ function Block({ block, post, lang, t }: { block: PostBlock; post: Post; lang: L
   return <YesNoTable group={block.yesNo} lang={lang} t={t} />;
 }
 
-function PostCard({ post, t }: { post: Post; t: T }) {
+export function PostCard({ post, t }: { post: Post; t: T }) {
   const img = cardImage(post.cover);
   return (
     <li className="post-card">
@@ -152,7 +152,7 @@ function PostCard({ post, t }: { post: Post; t: T }) {
   );
 }
 
-function Crumbs({ lang, home, items }: { lang: Locale; home: string; items: { href?: string; label: string }[] }) {
+export function Crumbs({ lang, home, items }: { lang: Locale; home: string; items: { href?: string; label: string }[] }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
       <a href={`/${lang}/`}>{home}</a>

@@ -1,13 +1,13 @@
 # Estrategia de SEO y contenido — Mistique Tarot
 
-Revisada el 16-12-2026. Cubre la landing (`mistiquetarot.com`) y las páginas de significados de la app (`app.mistiquetarot.com/xx/tarot/`).
+Revisada el 16-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
 
 **En una frase:** Mistique compite por búsquedas de tarot con contenido que explica lo que hace la app (la carta del día, las tiradas, los significados) y termina invitando a hacerlo en ella. Nada de herramientas gratis en la landing ni de artículos en masa.
 
 **Lo primero que hay que hacer (tú):**
 1. Enviar los sitemaps en Search Console y pedir la indexación del blog: [M9](TAREAS-MANUALES.md#m9).
 2. Validar las palabras clave de esta guía con datos reales: [M25](TAREAS-MANUALES.md#m25).
-3. Decidir si los significados pasan al dominio principal: [M27](TAREAS-MANUALES.md#m27) (W25).
+3. ~~Decidir si los significados pasan al dominio principal~~ ✅ Hecho el 16-12-2026: ver §3.
 
 ---
 
@@ -31,11 +31,11 @@ Revisada el 16-12-2026. Cubre la landing (`mistiquetarot.com`) y las páginas de
   - datos estructurados: `BlogPosting`, `Blog` y `BreadcrumbList` en el blog, más `WebSite` en la portada;
   - el sitemap incluye el blog con su fecha de actualización real;
   - enlace «Blog» en el menú y el pie (solo en los idiomas que tienen artículos).
-- **Antes de hoy:** la portada en 5 idiomas con canonical, hreflang, `Organization`, `WebApplication` y `FAQPage`. Además, 78 × 5 páginas de significados en la app, con `Article`, `BreadcrumbList` y su propio sitemap (395 URL).
+- **Los significados de las 78 cartas, en el dominio principal** (`/es/tarot/la-estrella/`, `/it/tarocchi/la-stella/`…): 395 páginas en 5 idiomas, con las mismas URL y los mismos textos que tenían en la app. Llevan `Article`, `BreadcrumbList` y hreflang, enlazan a las guías del blog y están en el sitemap de la web. Las URL antiguas de la app redirigen aquí con un 301.
+- **Antes de hoy:** la portada en 5 idiomas con canonical, hreflang, `Organization`, `WebApplication` y `FAQPage`.
 
 ### Lo que falta
 - **Google aún no conoce el sitio:** `site:mistiquetarot.com` no devolvía nada el 16-12-2026. Sin Search Console al día, todo lo demás tarda más.
-- **Los significados viven en el subdominio de la app.** Son el contenido con más búsquedas (una página por carta e idioma), pero Google trata `app.` casi como otro sitio. Lo que ganen no ayuda a la landing, y al revés (ver §3).
 - **No hay autoridad externa:** ni redes enlazadas (`sameAs` vacío) ni enlaces de otros sitios.
 - **Solo hay blog en español.** Los otros 4 idiomas tienen portada y significados, pero no guías.
 
@@ -68,22 +68,21 @@ Observado con un buscador desde EE. UU.: confírmalo con Google España en Searc
 mistiquetarot.com/es/                    portada: marca, «carta del día», «tarot diario»
 mistiquetarot.com/es/blog/               índice de guías
 mistiquetarot.com/es/blog/<tema>/        una guía por búsqueda
-app.mistiquetarot.com/es/tarot/          índice de las 78 cartas
-app.mistiquetarot.com/es/tarot/<carta>/  significado completo de cada carta
+mistiquetarot.com/es/tarot/              índice de las 78 cartas (en italiano, /it/tarocchi/)
+mistiquetarot.com/es/tarot/<carta>/      significado completo de cada carta
+app.mistiquetarot.com/                   la app (no se indexa su contenido de tarot)
 ```
 
 **Enlaces internos (reglas):**
 - **Blog → significados:** cada carta nombrada enlaza a su página. Hecho, con el prefijo `card:` en los textos.
 - **Blog → blog:** cada artículo enlaza al menos a otros dos, en el texto y en «Sigue leyendo».
-- **Significados → blog (falta, en la app):** las páginas de cada carta deberían enlazar a las guías relacionadas. Por ejemplo, la de La Justicia a «Tarot sí o no». Es W31.
+- **Significados → blog:** cada carta enlaza a dos guías en «Aprende más». Los arcanos mayores, a «Los 22 arcanos mayores» y «Tarot sí o no»; los menores, a «Tarot sí o no» y «Tirada de tres cartas». Solo en los idiomas con blog. Hecho (W31).
 - **Portada → blog:** menú y pie (hecho). Cuando haya más artículos, una franja «Aprende a leer las cartas» antes de las preguntas frecuentes.
 
-### La decisión pendiente: los significados en el dominio principal (W25)
-- **Por qué importa:** las 395 páginas de significados son las que más búsquedas pueden atraer («la estrella tarot», «el colgado invertido»…). En `app.` su autoridad se queda en el subdominio. En `mistiquetarot.com/es/tarot/` sumarían con el blog y la portada.
-- **Cuándo:** cuanto antes, mejor. Mientras Google no las ha indexado, moverlas no cuesta nada. Después hay que hacer redirecciones 301 y esperar a que Google las procese.
-- **Cómo (recomendado):** generar esas páginas en el build de la landing con los textos de la app. Ya hay un script que lee los datos de la app (`sync:cards`); habría que ampliarlo a los textos completos. Además, redirigir con 301 `app.mistiquetarot.com/xx/tarot/*` a `mistiquetarot.com/xx/tarot/*`.
-- **Alternativa:** un *rewrite* de Vercel que sirva las páginas de la app bajo el dominio principal, cambiando su canonical. Es menos trabajo, pero las dos webs quedan acopladas.
-- **Lo decides tú (M27).** Si sigue en el subdominio, el resto de la estrategia funciona igual, solo que más despacio.
+### Los significados, en el dominio principal (W25, hecho el 16-12-2026)
+- **Por qué:** las 395 páginas de significados son las que más búsquedas pueden atraer («la estrella tarot», «el colgado invertido»…). En `app.` su autoridad se quedaba en el subdominio; en `mistiquetarot.com` suman con el blog y la portada. Se movieron antes de que Google las indexara, así que el cambio no cuesta nada.
+- **Cómo:** la landing las genera en su build. `npm run sync:cards` copia de la app los textos, las correspondencias y las imágenes de cada carta. Los textos se siguen escribiendo en la app: si cambian, se vuelve a lanzar el script y se sube el resultado.
+- **Redirección:** la app responde con un 301 de `app.mistiquetarot.com/xx/tarot/*` a la misma ruta en `mistiquetarot.com` (en `vercel.json` del repo de la app). Su `sitemap.xml` redirige al de la web y ya no genera esas páginas.
 
 ---
 
@@ -95,7 +94,7 @@ Las búsquedas son las de intención clara en cada tema, **sin volumen inventado
 |---|---|---|---|
 | Marca | mistique tarot, mistique tarot app | Portada | ✅ |
 | Carta del día | carta del día tarot, tarot del día, tarot diario, carta del tarot de hoy | Portada (hacerlo) + [artículo](https://mistiquetarot.com/es/blog/carta-del-dia-tarot/) (cómo leerla) | ✅ |
-| Significado de cada carta | «<carta> tarot», «<carta> significado», «<carta> invertida», «<carta> amor», «<carta> sí o no» | Páginas de significados (app) | ✅ (W25 pendiente) |
+| Significado de cada carta | «<carta> tarot», «<carta> significado», «<carta> invertida», «<carta> amor», «<carta> sí o no» | Páginas de significados (`/es/tarot/<carta>/`) | ✅ |
 | Arcanos | arcanos mayores, arcanos mayores significado, 22 arcanos | [Artículo](https://mistiquetarot.com/es/blog/arcanos-mayores-significado/) | ✅ |
 | | arcanos menores, significado de los palos del tarot, figuras de la corte | Artículos 1 y 12 del calendario | Falta |
 | Sí o no | tarot sí o no, cartas del tarot que dicen sí, carta invertida sí o no | [Artículo](https://mistiquetarot.com/es/blog/tarot-si-o-no/) | ✅ |
@@ -174,9 +173,7 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 | Qué | Por qué | Quién |
 |---|---|---|
-| W25: significados en el dominio principal | Ver §3 | Decisión tuya (M27), después yo |
 | W30: imagen para compartir de cada artículo | Hoy todos comparten la de la portada; una con la carta y el título se comparte más | Yo |
-| W31: las páginas de significados enlazan al blog | Reparte autoridad y lectores entre las dos webs | Yo, en el repo de la app |
 | W23/W24: rendimiento real (Core Web Vitals) | Es factor de posicionamiento; el blog es estático y ligero, pero hay que medirlo | Yo, cuando haya tráfico |
 | Revisar *Indexación de páginas* en Search Console | Detectar páginas excluidas o duplicadas | Tú (a las 2–4 semanas de M9) |
 

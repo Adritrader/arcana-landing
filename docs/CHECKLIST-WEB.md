@@ -47,13 +47,13 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | W22 | ⚪ | Falta | `manifest.ts` | — |
 | W23 | ⚪ | Optimizar | Medir con PageSpeed Insights tras W1–W8 | — |
 | W24 | ⚪ | Falta | Core Web Vitals reales (Speed Insights) | — |
-| W25 | ⚪ | Optimizar | Los significados de las cartas viven en el subdominio de la app | — |
+| ✅ W25 | ⚪ | Optimizar | Los significados de las cartas viven en el subdominio de la app | M27 |
 | W26 | ⚪ | Falta | Prueba automática antes de cada deploy | — |
 | W27 | 🟠 | Cambiar | «Saca tu carta gratis» lleva a un registro antes de ver la carta (hecho en la app, falta publicarlo) | tú: desplegar funciones y subir la app |
 | ✅ W28 | 🟡 | Optimizar | Ritual, Hábitos y Diario cuentan casi lo mismo; la carta que gira sale 3 veces | decisión |
 | W29 | ⚪ | Optimizar | El HTML de la portada pesa 284 KB (47 KB comprimido) | — |
 | W30 | 🟡 | Falta | Los artículos del blog comparten la imagen para compartir de la portada | — |
-| W31 | 🟡 | Falta | Las páginas de significados (app) no enlazan a las guías del blog | — |
+| ✅ W31 | 🟡 | Falta | Las páginas de significados no enlazan a las guías del blog | — |
 
 ---
 
@@ -202,7 +202,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - [ ] Vercel Speed Insights da datos de usuarios reales. Comprobar antes cómo encaja con el banner de cookies.
 
 ### W25 · Los significados en el dominio principal — Optimizar (decisión estratégica)
-- [ ] **Qué pasa:** las páginas de significados (`app.mistiquetarot.com/xx/tarot/`), el contenido que más búsquedas puede atraer, viven en el subdominio de la app. Google trata los subdominios casi como sitios aparte.
+- [x] **Hecho el 16-12-2026 (M27, opción A):** la landing genera las 395 páginas en `mistiquetarot.com/xx/tarot/` (`tarocchi` en italiano) con las mismas URL y textos que tenían en la app (`npm run sync:cards`), y la app redirige con un 301 sus URL antiguas. **Qué pasaba:** las páginas de significados (`app.mistiquetarot.com/xx/tarot/`), el contenido que más búsquedas puede atraer, viven en el subdominio de la app. Google trata los subdominios casi como sitios aparte.
 - **Arreglo:** servirlas en `mistiquetarot.com/xx/tarot/` (rewrite en Vercel o generarlas en el build de la landing). Se enlazan desde el menú y el pie.
 
 ### W26 · Prueba automática antes de cada deploy — Falta
@@ -239,8 +239,8 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - **Arreglo:** ampliar `npm run og` para generar `public/og/blog/<slug>.png` (1200×630) con la carta de portada y el título, y usarla en `openGraph.images` del artículo y en el `image` del `BlogPosting`.
 
 ### W31 · Los significados enlazan al blog — Falta
-- [ ] **Qué pasa:** el blog enlaza a las 78 páginas de significados, pero ellas no enlazan de vuelta. Se pierde a quien llega por una carta y querría aprender más, y Google ve menos relación entre las dos webs.
-- **Arreglo (repo de la app, `scripts/build-seo.ts`):** al final de cada carta, un bloque «Aprende más» con 2–3 guías. Por ejemplo: arcanos mayores → «Los 22 arcanos mayores»; todas → «Tarot sí o no»; la carta del día → «Carta del día del tarot». Solo en los idiomas con blog.
+- [x] **Hecho el 16-12-2026, ya en la landing** (las páginas se mudaron con W25): cada carta termina con «Aprende más» y dos guías del blog. **Qué pasaba:** el blog enlaza a las 78 páginas de significados, pero ellas no enlazan de vuelta. Se pierde a quien llega por una carta y querría aprender más, y Google ve menos relación entre las dos webs.
+- **Arreglo previsto (antes de W25, en la app):** al final de cada carta, un bloque «Aprende más» con 2–3 guías. Por ejemplo: arcanos mayores → «Los 22 arcanos mayores»; todas → «Tarot sí o no»; la carta del día → «Carta del día del tarot». Solo en los idiomas con blog.
 
 ---
 
@@ -263,3 +263,4 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - **Datos estructurados:** `Blog`, `BlogPosting` y `BreadcrumbList` en el blog; `WebSite` en la portada. **Sitemap** con el blog y fechas reales (`lastmod`) en artículos y textos legales.
   - **Descripciones** de la portada recortadas a ≤ 155 caracteres en los 5 idiomas, para que Google no las corte.
   - Enlace «Blog» en el menú y el pie, solo en los idiomas con artículos.
+  - **Significados en el dominio principal (W25, M27):** las 395 páginas de las cartas (`/es/tarot/la-estrella/`, `/it/tarocchi/la-stella/`…) pasan de la app a la landing, con las mismas URL, los mismos textos y el arte de la app. Integradas en el diseño de la web (menú, pie, idioma), con `Article`, `BreadcrumbList`, hreflang, «Aprende más» hacia el blog (W31) y en el sitemap (435 URL). La app redirige las antiguas con un 301.

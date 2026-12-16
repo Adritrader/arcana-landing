@@ -48,10 +48,10 @@ const appLocation = new URL(site.webAppUrl, site.url);
 export const webAppHost = (appLocation.host + appLocation.pathname).replace(/\/$/, "");
 
 /**
- * Significados de las cartas: páginas SEO que publica la app web (`npm run seo` en el repo de la app).
- * La ruta sale de `scripts/seo-texts.ts` de la app: `tarot` en todos los idiomas menos en italiano.
+ * Índice de los significados de las cartas, en esta web (`src/app/[lang]/tarot/`, `tarocchi` en italiano).
+ * Hasta el 16-12-2026 vivían en la app (`app.mistiquetarot.com/xx/tarot/`), que ahora redirige aquí.
  */
-export const meaningsUrl = (l: Locale) => `${site.webAppUrl}/${l}/${l === "it" ? "tarocchi" : "tarot"}/`;
+export const meaningsUrl = (l: Locale) => `/${l}/${l === "it" ? "tarocchi" : "tarot"}/`;
 
 /**
  * Enlace a la app web. Cada CTA lleva su propio `utm_content` para unir el embudo

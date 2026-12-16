@@ -17,7 +17,7 @@ npm run build                # genera out/
 npm run check:i18n           # mismas claves y marcadores en los 5 idiomas
 npm run og                   # regenera public/og/<idioma>.png (si cambian los textos del hero)
 npm run cards:landing        # regenera public/cards/ desde assets/decks/
-npm run sync:cards           # copia de la app (../arcana) nombres, slugs, palabras clave y sí/no de las 78 cartas
+npm run sync:cards           # copia de la app (../arcana) los textos y las imágenes de las 78 cartas en 5 idiomas
 ```
 
 ## Estructura
@@ -30,6 +30,7 @@ src/
     [lang]/page.tsx            las secciones de la portada + JSON-LD (Organization, WebSite, WebApplication, FAQPage)
     [lang]/[page]/page.tsx     términos, privacidad, cookies, aviso legal, newsletter y contacto
     [lang]/blog/               índice del blog y artículos (solo en los idiomas con artículos) + JSON-LD Blog/BlogPosting
+    [lang]/tarot/ · tarocchi/  significados de las 78 cartas (`tarocchi` en italiano); el contenido está en components/MeaningsRoute.tsx
     global-not-found.tsx       404 de todo el sitio, en el idioma de la URL
     sitemap.ts · robots.ts
   components/                  una pieza por sección (Hero, Ritual, Spreads, Decks, Pricing, Faq…)
@@ -39,7 +40,8 @@ src/
     content.ts                 tiradas y barajas (copia de shared/spreads.ts y del catálogo)
   content/legal/*.ts           textos legales por idioma (`es.ts` es la referencia)
   content/blog/                artículos del blog (`<idioma>/<slug>.ts`) y su registro (`index.ts`)
-  content/cards.generated.ts   datos de las 78 cartas copiados de la app (`npm run sync:cards`; no editar a mano)
+  content/cards.generated.ts   datos ligeros de las 78 cartas copiados de la app (`npm run sync:cards`; no editar a mano)
+  content/meanings/*.json      texto completo de cada carta por idioma, copiado de la app (no editar a mano)
   i18n/dictionaries/*.ts       textos; `es.ts` es la referencia y tipa al resto
   i18n/pages.ts                rutas traducidas de las páginas secundarias (/es/terminos/, /en/terms/…)
   lib/                         analytics, consentimiento, newsletter, fase lunar, tipo de dispositivo
@@ -48,6 +50,7 @@ src/
 assets/decks/                  escaneos originales de las barajas (no se publican)
 public/cards/                  arcanos mayores ligeros para la landing (`npm run cards:landing`)
 public/og/                     imagen para compartir por idioma (`npm run og`)
+public/img/cards/<idioma>/     imagen de cada carta con el arte de la app (`npm run sync:cards`)
 scripts/                       check-i18n, landing-cards, og-images, sync-cards
 vercel.json                    cabeceras HTTP y redirección de las antiguas tiradas gratis (16-12-2026) a la portada
 ```
@@ -135,9 +138,9 @@ Estrategia, mapa de palabras clave, calendario y plantilla de cada artículo: [d
 ## Integración con el repo de la app
 
 - **Textos**: los diccionarios tienen la misma forma que tendría un bloque `landing` en `src/i18n/ui/<idioma>.ts`. Si se prefiere una sola fuente, importar ese bloque desde aquí.
-- **Despliegue**: `out/` contiene `/es/`, `/en/`… y `/index.html` (redirección). La app web vive en su propio subdominio (`app.…`), así que no comparte rutas con la landing. Si las páginas de cartas se sirven algún día en el dominio principal (W25 del checklist), fusionar sus HTML con `out/` o usar un *rewrite* de Vercel.
-- **Sitemap**: la app publica el suyo en `app.mistiquetarot.com/sitemap.xml` (las 395 páginas de significados). No chocan porque son dominios distintos; se envían los dos en Search Console.
-- **Datos de las cartas**: `npm run sync:cards` lee `shared/deck.ts` y `src/i18n/cards/` de la app (por defecto en `../arcana`) y escribe `src/content/cards.generated.ts`. Hay que repetirlo si cambian los nombres, los slugs o las palabras clave en la app.
+- **Despliegue**: `out/` contiene `/es/`, `/en/`… y `/index.html` (redirección). La app web vive en su propio subdominio (`app.…`) y no comparte rutas con la landing. Los significados de las cartas se publican aquí desde el 16-12-2026 (W25); la app redirige con un 301 sus URL antiguas (`/xx/tarot/*`, `/it/tarocchi/*`) en su `vercel.json`.
+- **Sitemap**: solo el de la landing (portada, significados, blog y páginas secundarias). El de la app redirige a este.
+- **Datos de las cartas**: `npm run sync:cards` se relanza dentro de la app (por defecto en `../arcana`, con su `tsx` para que resuelvan sus alias). Desde ahí escribe en la landing `src/content/cards.generated.ts`, `src/content/meanings/<idioma>.json` y `public/img/cards/<idioma>/<id>.webp` (el mismo arte que la app). Falla si dos cartas de un idioma tendrían la misma URL. Hay que repetirlo si cambian en la app los textos, las correspondencias o el arte, y subir el resultado.
 - **Redirección por idioma**: `/` redirige con un script inline (elección guardada o idioma del navegador). Se podría hacer en el servidor con un *middleware* de Vercel, pero el export estático no lo necesita.
 
 ## Panel de administración (`/admin/`)
