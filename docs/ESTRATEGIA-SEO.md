@@ -1,6 +1,6 @@
 # Estrategia de SEO y contenido — Mistique Tarot
 
-Revisada el 16-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
+Revisada el 17-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
 
 **En una frase:** Mistique compite por búsquedas de tarot con contenido que explica lo que hace la app (la carta del día, las tiradas, los significados) y termina invitando a hacerlo en ella. Nada de herramientas gratis en la landing ni de artículos en masa.
 
@@ -8,6 +8,7 @@ Revisada el 16-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
 1. Enviar los sitemaps en Search Console y pedir la indexación del blog: [M9](TAREAS-MANUALES.md#m9).
 2. Validar las palabras clave de esta guía con datos reales: [M25](TAREAS-MANUALES.md#m25).
 3. ~~Decidir si los significados pasan al dominio principal~~ ✅ Hecho el 16-12-2026: ver §3.
+4. Decidir si las guías de la app (tiradas, sí o no y signos) pasan también a la web: ver §3, «Las guías de la app».
 
 ---
 
@@ -70,7 +71,8 @@ mistiquetarot.com/es/blog/               índice de guías
 mistiquetarot.com/es/blog/<tema>/        una guía por búsqueda
 mistiquetarot.com/es/tarot/              índice de las 78 cartas (en italiano, /it/tarocchi/)
 mistiquetarot.com/es/tarot/<carta>/      significado completo de cada carta
-app.mistiquetarot.com/                   la app (no se indexa su contenido de tarot)
+app.mistiquetarot.com/                   la app (sus pantallas no se indexan)
+app.mistiquetarot.com/es/tiradas/…       guías que genera la app: tiradas, sí o no y signos (ver abajo)
 ```
 
 **Enlaces internos (reglas):**
@@ -82,7 +84,14 @@ app.mistiquetarot.com/                   la app (no se indexa su contenido de ta
 ### Los significados, en el dominio principal (W25, hecho el 16-12-2026)
 - **Por qué:** las 395 páginas de significados son las que más búsquedas pueden atraer («la estrella tarot», «el colgado invertido»…). En `app.` su autoridad se quedaba en el subdominio; en `mistiquetarot.com` suman con el blog y la portada. Se movieron antes de que Google las indexara, así que el cambio no cuesta nada.
 - **Cómo:** la landing las genera en su build. `npm run sync:cards` copia de la app los textos, las correspondencias y las imágenes de cada carta. Los textos se siguen escribiendo en la app: si cambian, se vuelve a lanzar el script y se sube el resultado.
-- **Redirección:** la app responde con un 301 de `app.mistiquetarot.com/xx/tarot/*` a la misma ruta en `mistiquetarot.com` (en `vercel.json` del repo de la app). Su `sitemap.xml` redirige al de la web y ya no genera esas páginas.
+- **Redirección:** la app responde con un 301 de `app.mistiquetarot.com/xx/tarot/*` a la misma ruta en `mistiquetarot.com` (en `vercel.json` del repo de la app). Su `sitemap.xml` ya no las lista (desde el 17-12-2026 solo lleva sus 120 guías), y las guías enlazan a las cartas directamente en `mistiquetarot.com`.
+
+### Las guías de la app: decisión pendiente
+Desde el 17-12-2026 la app publica en su subdominio 120 páginas indexables (24 por idioma): las 9 tiradas explicadas (`/es/tiradas/…`), el tarot sí o no (`/es/tarot-si-o-no/`) y el tarot de cada signo (`/es/tarot-y-zodiaco/…`). Chocan con esta estrategia:
+- **Compiten con el blog.** `app.mistiquetarot.com/es/tarot-si-o-no/` tiene el mismo título que [el artículo del blog](https://mistiquetarot.com/es/blog/tarot-si-o-no/). Si dos páginas de la misma marca persiguen la misma búsqueda, Google suele quedarse con una y la otra no aparece. Las tiradas y los signos coinciden además con las semanas 3, 5, 6, 8 y 9 del calendario (§5).
+- **Reparten la autoridad.** Es el mismo motivo por el que los significados pasaron al dominio principal (W25).
+
+**Opciones:** pasarlas a la landing como se hizo con las cartas (recomendado), o dejarlas en la app y quitar del calendario los temas que ya cubren. Mientras no se decida, no escribir en el blog las semanas 3, 5, 6, 8 y 9.
 
 ---
 

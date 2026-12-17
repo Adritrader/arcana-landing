@@ -106,7 +106,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
   - **Sitemaps:**
     - [x] ✅ `https://mistiquetarot.com/sitemap.xml` enviado.
     - [ ] **Vuelve a enviarlo:** desde el 16-12-2026 tiene 435 URL, porque incluye el blog y las 395 páginas de significados (que han pasado de la app al dominio principal).
-    - La app ya no tiene sitemap propio: `app.mistiquetarot.com/sitemap.xml` redirige al de la web. Si lo enviaste, bórralo en Search Console.
+    - [ ] `https://app.mistiquetarot.com/sitemap.xml`: envíalo también (o, si ya estaba, vuelve a enviarlo). Desde el 17-12-2026 ya no lleva las cartas, solo las 120 guías de la app (tiradas, sí o no y signos).
   - **Indexación:** en *Inspección de URLs*, solicita la indexación de `/es/`, `/es/tarot/`, `/es/blog/` y los 4 artículos (enlaces en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §1). Hay un cupo diario; si se acaba, sigue al día siguiente. Las 390 cartas las encuentra Google solo, desde el índice y el sitemap.
   - **A las 2–4 semanas:** revisa *Indexación de páginas* y dime si hay páginas excluidas.
 - [ ] **Bing Webmaster Tools** (5 min): *Importar desde Google Search Console*. Bing también alimenta a otros buscadores, como DuckDuckGo y Yahoo.
@@ -180,7 +180,7 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
 - [ ] **Avisarme si cambias `recomputePremium`** (`functions/src/entitlements.ts`). El panel `/admin/` tiene una copia que debe dar exactamente el mismo resultado.
 
 ### M23
-- [x] **Poner `SITE_URL` en el build de la app.** ✅ Comprobado el 15-12-2026: el canonical ya es `https://app.mistiquetarot.com/…`. (Desde el 16-12-2026 la app ya no genera las páginas de significados, así que `SITE_URL` no se usa: puedes borrarla de Vercel cuando quieras.)
+- [x] **Poner `SITE_URL` en el build de la app.** ✅ Comprobado el 15-12-2026: el canonical ya es `https://app.mistiquetarot.com/…`. (Las cartas ya no se sirven desde la app, pero `SITE_URL` sigue fijando el canonical de sus guías: déjala como está.)
   - **Situación (comprobado el 15-12-2026):** las páginas de significados de `app.mistiquetarot.com` (`/es/tarot/el-loco/`…) llevan el canonical a `https://mistique.example.com/…`. Google puede no indexarlas o atribuirlas a otro dominio.
   - **Causa:** `scripts/build-seo.ts` de la app lee `SITE_URL` del entorno o de `.env`, y si no existe usa `https://mistique.example.com`.
   - **Qué:** añade `SITE_URL=https://app.mistiquetarot.com` a las variables del proyecto de la app en Vercel (y a su `.env` local), vuelve a desplegar y comprueba el canonical de una carta.

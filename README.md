@@ -139,7 +139,7 @@ Estrategia, mapa de palabras clave, calendario y plantilla de cada artículo: [d
 
 - **Textos**: los diccionarios tienen la misma forma que tendría un bloque `landing` en `src/i18n/ui/<idioma>.ts`. Si se prefiere una sola fuente, importar ese bloque desde aquí.
 - **Despliegue**: `out/` contiene `/es/`, `/en/`… y `/index.html` (redirección). La app web vive en su propio subdominio (`app.…`) y no comparte rutas con la landing. Los significados de las cartas se publican aquí desde el 16-12-2026 (W25); la app redirige con un 301 sus URL antiguas (`/xx/tarot/*`, `/it/tarocchi/*`) en su `vercel.json`.
-- **Sitemap**: solo el de la landing (portada, significados, blog y páginas secundarias). El de la app redirige a este.
+- **Sitemap**: el de la landing lleva la portada, los significados, el blog y las páginas secundarias. La app tiene el suyo, solo con sus guías (tiradas, sí o no y signos), que enlazan a las cartas de aquí.
 - **Datos de las cartas**: `npm run sync:cards` se relanza dentro de la app (por defecto en `../arcana`, con su `tsx` para que resuelvan sus alias). Desde ahí escribe en la landing `src/content/cards.generated.ts`, `src/content/meanings/<idioma>.json` y `public/img/cards/<idioma>/<id>.webp` (el mismo arte que la app). Falla si dos cartas de un idioma tendrían la misma URL. Hay que repetirlo si cambian en la app los textos, las correspondencias o el arte, y subir el resultado.
 - **Redirección por idioma**: `/` redirige con un script inline (elección guardada o idioma del navegador). Se podría hacer en el servidor con un *middleware* de Vercel, pero el export estático no lo necesita.
 
