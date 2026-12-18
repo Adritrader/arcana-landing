@@ -18,8 +18,9 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | 6 | ✅ [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
 | 7 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
 | 8 | [M9](#m9) Search Console: reenviar el sitemap e indexar el blog y los significados | 15 min | Sin esto, Google tarda mucho más en encontrar el blog y los significados |
-| 9 | ✅ [M27](#m27) Decidir dónde viven los significados | Decisión | Hecho: ya están en `mistiquetarot.com/xx/tarot/` |
-| 10 | El resto | — | Por secciones, abajo |
+| 9 | [M28](#m28) Bing Webmaster Tools e IndexNow | 10 min | De Bing beben Copilot y la búsqueda de ChatGPT: sin él, esos asistentes no encuentran la web |
+| 10 | ✅ [M27](#m27) Decidir dónde viven los significados | Decisión | Hecho: ya están en `mistiquetarot.com/xx/tarot/` |
+| 11 | El resto | — | Por secciones, abajo |
 
 ---
 
@@ -109,7 +110,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
     - [ ] `https://app.mistiquetarot.com/sitemap.xml`: envíalo también (o, si ya estaba, vuelve a enviarlo). Desde el 17-12-2026 ya no lleva las cartas, solo las 120 guías de la app (tiradas, sí o no y signos).
   - **Indexación:** en *Inspección de URLs*, solicita la indexación de `/es/`, `/es/tarot/`, `/es/blog/` y los 4 artículos (enlaces en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §1). Hay un cupo diario; si se acaba, sigue al día siguiente. Las 390 cartas las encuentra Google solo, desde el índice y el sitemap.
   - **A las 2–4 semanas:** revisa *Indexación de páginas* y dime si hay páginas excluidas.
-- [ ] **Bing Webmaster Tools** (5 min): *Importar desde Google Search Console*. Bing también alimenta a otros buscadores, como DuckDuckGo y Yahoo.
+- [ ] **Bing Webmaster Tools:** ahora es [M28](#m28), junto con IndexNow.
 
 ---
 
@@ -213,9 +214,9 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
   - Pasadas unas semanas, los datos de verdad están en Search Console (*Rendimiento → Consultas*).
 
 ### M26
-- [ ] **Leer los 4 artículos del blog** (enlaces en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §1).
+- [ ] **Leer los 8 artículos del blog** (enlaces en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §1). Si ya leíste los 4 primeros, empieza por los del 18-12-2026: arcanos menores, cartas invertidas, tarot para principiantes y qué preguntar al tarot.
   - Salen con la marca. Revisa el tono y dime si algo no encaja con cómo quieres hablar del tarot: lo cambio en todos.
-  - Lo que dicen de la app (qué es gratis, una consulta al día, cómo sale la carta del día) está comprobado en su código el 16-12-2026. Si cambias algo de eso en la app, avísame.
+  - Lo que dicen de la app está comprobado en su código: qué es gratis, una consulta al día y cómo sale la carta del día (16-12-2026); el 28 % de cartas invertidas, el sí o no al revés, los temas y plazos de la consulta y la tirada de cada tema (18-12-2026). Si cambias algo de eso en la app, avísame.
 
 ### M27
 - [x] **Decidir dónde viven las páginas de significados** (→ W25, [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §3). ✅ Elegida la A el 16-12-2026 y hecha: las 395 páginas están en `mistiquetarot.com/xx/tarot/` y la app redirige las antiguas con un 301.
@@ -223,6 +224,36 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
   - **B:** un *rewrite* de Vercel que sirva las de la app bajo el dominio principal. Menos trabajo, pero las dos webs quedan acopladas.
   - **C:** dejarlas en el subdominio. Funciona, pero lo que ganen no ayuda a la landing.
   - **Cuanto antes, mejor:** mientras Google no las ha indexado, moverlas no cuesta nada.
+
+---
+
+## Buscadores y asistentes con IA
+
+Contexto y por qué de cada tarea: [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §10 y W32 de [CHECKLIST-WEB.md](CHECKLIST-WEB.md).
+
+### M28
+- [ ] **Dar de alta la web en Bing y avisar por IndexNow** (→ W32).
+  - **Por qué:** Bing alimenta a Copilot, a DuckDuckGo y a la búsqueda de ChatGPT. Si Bing no conoce la web, esos asistentes tampoco.
+  - **Alta (5 min):** [Bing Webmaster Tools](https://www.bing.com/webmasters) → *Importar desde Google Search Console*: verifica el dominio y trae los sitemaps. Comprueba en *Sitemaps* que está `https://mistiquetarot.com/sitemap.xml`.
+  - **IndexNow, la primera vez:** cuando Vercel haya publicado W32, abre `https://mistiquetarot.com/63546dd7b73f44ae9e19943678284a34.txt` (debe enseñar esa misma clave) y, en la carpeta de la landing, ejecuta `npm run indexnow -- --all`. Debe responder `200` o `202`.
+  - **Después:** con cada artículo o cambio importante, `npm run indexnow -- <rutas>` (paso «Al publicar» de la plantilla, ESTRATEGIA-SEO §6). No reenvíes lo que no ha cambiado.
+  - **Hecho cuando:** Bing marca el sitemap como procesado y, pasados unos días, `site:mistiquetarot.com` en bing.com devuelve páginas.
+
+### M29
+- [ ] **Medir las visitas que llegan desde asistentes con IA.**
+  - **GA4:** *Administrar → Visualización de datos → Grupos de canales*. Copia el grupo predeterminado y añade un canal «Asistentes IA» **por encima de Referral**, con la condición *Fuente* que coincide con la expresión regular `chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai`.
+  - **Una vez al mes (10 min):** las 5 preguntas de ESTRATEGIA-SEO §10 en ChatGPT, Perplexity, Gemini y Copilot. Anota si citan a Mistique y qué página. Pásame lo que veas y ajusto las páginas que no salen.
+
+### M30
+- [ ] (Opcional) **Decidir si los modelos de IA pueden entrenar con los textos de la web.**
+  - **Hoy sí**, como antes de W32: `robots.txt` deja entrar a `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended` y `CCBot`.
+  - **Si prefieres que no**, dímelo y les cierro la puerta. No afecta a las búsquedas: Google Search, AI Overviews y la búsqueda de ChatGPT usan otros rastreadores. A favor y en contra: ESTRATEGIA-SEO §10.
+
+### M31
+- [ ] **Datos para la página «Sobre Mistique»** (→ W33).
+  - Unas notas bastan: quién hay detrás y por qué existe Mistique, quién escribe los significados y cómo, y de dónde salen las barajas históricas.
+  - Si quieres que los artículos lleven firma, dime el nombre (o seudónimo) y una línea de presentación.
+  - Con eso la escribo en los 5 idiomas, la enlazo en el pie y la añado a los datos estructurados.
 
 ---
 

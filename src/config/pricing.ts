@@ -12,13 +12,14 @@ import { htmlLang } from "@/i18n/config";
  * Son los de Stripe (M5 de docs/TAREAS-MANUALES.md): si cambian allí, cambiarlos aquí también.
  */
 const CURRENCY = "EUR";
-const prices = { monthly: 5.99, annual: 39.99 };
+/** Importes en número, para el JSON-LD de la portada y `llms.txt`. En la página se usan los de `getPrices`. */
+export const PLAN_PRICES = { monthly: 5.99, annual: 39.99 };
 
 export const TRIAL_DAYS = 7;
 
 export function getPrices(locale: Locale) {
   const currency = CURRENCY;
-  const { monthly, annual } = prices;
+  const { monthly, annual } = PLAN_PRICES;
   const fmt = new Intl.NumberFormat(htmlLang[locale], { style: "currency", currency });
   const savePct = Math.round((1 - annual / (monthly * 12)) * 100);
   return {

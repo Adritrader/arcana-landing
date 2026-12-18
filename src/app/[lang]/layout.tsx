@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "@/styles/globals.css";
 import { fontVariables } from "@/styles/fonts";
-import { ogImage, site } from "@/config/site";
+import { ogImage, publicRobots, site } from "@/config/site";
 import { CookieBanner } from "@/components/CookieBanner";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { getDictionary } from "@/i18n";
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: t.meta.title,
     description: t.meta.description,
     applicationName: site.name,
+    robots: publicRobots,
     alternates: { canonical: `/${lang}/`, languages },
     openGraph: {
       type: "website",

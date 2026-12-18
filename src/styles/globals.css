@@ -3632,6 +3632,11 @@ ol {
   font-size: 22px;
 }
 
+/* Cartas sin imagen en el blog (los arcanos menores): el texto ocupa todo el ancho, también en móvil. */
+.post__card.post__card--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* En móvil, la imagen acompaña al título y el texto usa todo el ancho. */
 @media (max-width: 639px) {
   .post__card {
@@ -3920,6 +3925,15 @@ ol {
   scroll-margin-top: 100px;
   padding-block: clamp(28px, 4vw, 40px);
   border-top: 1px solid var(--line);
+}
+.meanings__group-intro {
+  margin-top: calc(var(--s-3) * -1);
+  max-width: var(--measure);
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+.meanings__group-intro a {
+  color: var(--gold);
 }
 .meanings__grid {
   display: grid;
@@ -4501,4 +4515,109 @@ label.consent__row {
   .topic:hover {
     transform: none;
   }
+}
+
+/* ─── Capítulo VI de la portada: aprende a leer las cartas (`Learn.tsx`) ─── */
+.learn-groups {
+  display: grid;
+  gap: var(--s-4);
+}
+@media (min-width: 640px) {
+  .learn-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .learn-groups > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 980px) {
+  .learn-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .learn-groups > li:first-child {
+    grid-column: span 2;
+  }
+}
+.learn-group {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  height: 100%;
+  padding: var(--s-5);
+  border-radius: var(--r-3);
+  background: linear-gradient(180deg, rgba(23, 26, 53, 0.9), rgba(23, 26, 53, 0.6));
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.learn-group:hover {
+  border-color: rgba(232, 207, 154, 0.4);
+}
+.learn-group__n {
+  font-family: var(--caps);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.learn-group__name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 32px);
+  line-height: 1.1;
+  color: var(--text);
+}
+.learn-group p {
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.learn-sub {
+  margin-bottom: var(--s-4);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 30px);
+  line-height: 1.15;
+  color: var(--text);
+}
+.learn-majors,
+.learn-guides {
+  margin-top: var(--s-7);
+}
+.learn-majors ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.learn-majors a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: rgba(185, 167, 255, 0.08);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.learn-majors a:hover {
+  border-color: rgba(232, 207, 154, 0.5);
+  background: rgba(232, 207, 154, 0.08);
+}
+.learn-majors a span {
+  font-family: var(--caps);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.learn-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
 }

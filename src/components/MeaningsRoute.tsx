@@ -4,11 +4,12 @@ import { ogImage, site } from "@/config/site";
 import { getMeaning, meaningImage, meaningLanguages, meaningPath, meaningsOf, meaningsPath, meaningsSegment } from "@/content/meanings";
 import { fill, getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
+import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
 import { Analytics } from "./Analytics";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import type { LangPaths } from "./LangMenu";
-import { MeaningPage, MeaningsHub } from "./Meanings";
+import { MeaningPage, MeaningsHub, meaningSummary } from "./Meanings";
 import { Starfield } from "./Starfield";
 
 /**
@@ -26,7 +27,6 @@ export const cardParams = (segment: Segment) => langsOf(segment).flatMap((lang) 
 
 /** La marca va en el `<title>` solo si cabe en ~60 caracteres. */
 const withBrand = (title: string) => (title.length + site.name.length + 3 <= 60 ? `${title} — ${site.name}` : title);
-const ld = (data: object[]) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 function languagesFor(paths: Record<Locale, string>): Record<string, string> {
   const out: Record<string, string> = Object.fromEntries(locales.map((l) => [htmlLang[l], paths[l]]));
@@ -76,7 +76,8 @@ export async function HubRoute({ params }: HubProps) {
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
   const url = `${site.url}${meaningsPath(lang)}`;
-  const json = ld([
+  const json = toJsonLd([
+    orgNode(),
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -86,6 +87,7 @@ export async function HubRoute({ params }: HubProps) {
       url,
       inLanguage: htmlLang[lang],
       isPartOf: { "@id": `${site.url}/#website` },
+      publisher: { "@id": ORG_ID },
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: 78,
@@ -150,21 +152,24 @@ export async function CardRoute({ params }: CardProps) {
   const t = getDictionary(lang);
   const url = `${site.url}${meaningPath(lang, c.slug)}`;
   const hub = `${site.url}${meaningsPath(lang)}`;
-  const json = ld([
+  const json = toJsonLd([
+    orgNode(),
     {
       "@context": "https://schema.org",
       "@type": "Article",
       "@id": `${url}#article`,
       headline: `${c.name}${t.meanings.titleSuffix}`,
       description: fill(t.meanings.description, { name: c.name, keys: c.up.join(", ") }),
+      abstract: meaningSummary(c, lang, t),
+      about: { "@type": "Thing", name: c.name },
       url,
       mainEntityOfPage: url,
       inLanguage: htmlLang[lang],
       image: `${site.url}${meaningImage(lang, c.id)}`,
       dateModified: meaningsOf(lang).updated,
       keywords: [...c.up, ...c.rev].join(", "),
-      author: { "@id": `${site.url}/#organization` },
-      publisher: { "@id": `${site.url}/#organization` },
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
       isPartOf: { "@id": `${hub}#page` },
     },
     {

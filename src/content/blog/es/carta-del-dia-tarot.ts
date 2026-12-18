@@ -12,7 +12,7 @@ const post: Post = {
   keywords: ["carta del día tarot", "tarot del día", "tarot diario", "carta del tarot de hoy"],
   cover: "m17",
   published: "2026-12-16",
-  updated: "2026-12-16",
+  updated: "2026-12-18",
   intro: [
     "Sacar una carta cada mañana es la práctica de tarot más sencilla y, para mucha gente, la más útil. No hace falta una pregunta ni una tirada: solo un minuto, una carta y la intención de fijarte en lo que te dice durante el día.",
     "Aquí tienes cómo hacerlo, cómo interpretarla en cinco minutos aunque no sepas tarot y cómo convertirla en un hábito que, con el tiempo, te enseña las 78 cartas casi sin darte cuenta.",
@@ -52,7 +52,7 @@ const post: Post = {
             "**¿Qué gesto pequeño puedes hacer?** Una llamada, un rato para ti, decir que no a algo. La carta cobra sentido cuando la llevas a la práctica.",
           ],
         },
-        "Si quieres profundizar, cada carta tiene su significado completo en el amor, en el trabajo y como respuesta de sí o no. Empieza por [los 22 arcanos mayores](blog:arcanos-mayores-significado), que son los que más pesan.",
+        "Si quieres profundizar, cada carta tiene su significado completo en el amor, en el trabajo y como respuesta de sí o no. Empieza por [los 22 arcanos mayores](blog:arcanos-mayores-significado), que son los que más pesan, y sigue con [los 56 arcanos menores](blog:arcanos-menores). Si empiezas de cero, tienes un plan de cuatro semanas en [tarot para principiantes](blog:tarot-para-principiantes).",
       ],
     },
     {
@@ -107,7 +107,7 @@ const post: Post = {
       ],
     },
   ],
-  related: ["arcanos-mayores-significado", "tirada-tres-cartas", "tarot-si-o-no"],
+  related: ["tarot-para-principiantes", "arcanos-mayores-significado", "tirada-tres-cartas"],
 };
 
 export default post;

@@ -18,6 +18,11 @@ export const site = {
   googleVerification: "NT-5HSfZlo3KEzjMHBc2Xigghl-i0o_0HugdoZp6Ah4",
   /** Perfiles en redes (URL completas). Salen en el JSON-LD `Organization` (`sameAs`). */
   social: [] as string[],
+  /**
+   * Clave de IndexNow (Bing, Yandex, Seznam…): `npm run indexnow` avisa de las URL nuevas o cambiadas.
+   * Es pública a propósito: el archivo `public/<clave>.txt` demuestra que el dominio es nuestro.
+   */
+  indexNowKey: "63546dd7b73f44ae9e19943678284a34",
 };
 
 /**
@@ -39,6 +44,13 @@ export const owner = {
  * estático: con extensión, el hosting la sirve como `image/png` y sin redirecciones.
  */
 export const ogImage = (l: Locale, alt: string) => ({ url: `/og/${l}.png`, width: 1200, height: 630, type: "image/png", alt });
+
+/**
+ * `<meta name="robots">` de las páginas públicas: indexar, y que Google y Bing puedan citar el texto sin límite
+ * de longitud y enseñar la imagen grande (resultados, AI Overviews, Copilot). Lo heredan las páginas hijas;
+ * `/admin/` y la 404 ponen el suyo.
+ */
+export const publicRobots = { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } as const;
 
 /** Fecha de la última revisión de los textos legales (AAAA-MM-DD). */
 export const legalUpdated = "2026-12-16";

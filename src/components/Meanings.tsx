@@ -1,13 +1,13 @@
 import { appUrl } from "@/config/site";
-import { postsFor, type Post } from "@/content/blog";
+import { postsFor, postUrl, type Post } from "@/content/blog";
 import { reversedYesNo, type YesNo } from "@/content/cards";
 import { meaningImage, meaningPath, meaningsOf, meaningsPath, SUIT_ORDER, type Meaning, type MeaningLabels } from "@/content/meanings";
-import type { Dictionary } from "@/i18n";
-import type { Locale } from "@/i18n/config";
-import { Crumbs, PostCard } from "./Blog";
+import { fill, type Dictionary } from "@/i18n";
+import { htmlLang, type Locale } from "@/i18n/config";
+import { Crumbs, formatDate, PostCard } from "./Blog";
 
 const answerClass = (y: YesNo) => (y === "sí" ? "yes" : y === "no" ? "no" : "maybe");
-const answerLabel = (y: YesNo, l: MeaningLabels) => (y === "sí" ? l.yes : y === "no" ? l.no : l.maybe);
+export const answerLabel = (y: YesNo, l: MeaningLabels) => (y === "sí" ? l.yes : y === "no" ? l.no : l.maybe);
 
 function Answer({ y, labels }: { y: YesNo; labels: MeaningLabels }) {
   return <span className={`answer answer--${answerClass(y)}`}>{answerLabel(y, labels)}</span>;
@@ -17,9 +17,26 @@ function Answer({ y, labels }: { y: YesNo; labels: MeaningLabels }) {
 export const meaningSub = (c: Meaning, lang: Locale, t: Dictionary) =>
   c.major ? [t.meanings.majors, c.numeral, c.astro].filter(Boolean).join(" · ") : `${meaningsOf(lang).suits[c.suit!]} · ${c.element}`;
 
+/**
+ * «La Estrella, en pocas palabras: …». Una frase que se entiende sola, con el nombre de la carta, sus palabras
+ * clave y su respuesta de sí o no: responde de entrada a lo que se busca, y es el fragmento que suelen citar
+ * Google y los asistentes con IA. Sale de los datos de la app, así que no puede contradecir al resto de la página.
+ */
+export function meaningSummary(c: Meaning, lang: Locale, t: Dictionary): string {
+  const L = meaningsOf(lang).labels;
+  const list = new Intl.ListFormat(htmlLang[lang], { type: "conjunction" });
+  return fill(t.meanings.summary, {
+    name: c.name,
+    up: list.format(c.up),
+    rev: list.format(c.rev),
+    yn: answerLabel(c.yesNo, L),
+    ynRev: answerLabel(reversedYesNo(c.yesNo), L),
+  });
+}
+
 /** Guías del blog que amplían cada carta (solo en los idiomas con blog). */
 function relatedPosts(c: Meaning, lang: Locale): Post[] {
-  const wanted = c.major ? ["arcanos-mayores-significado", "tarot-si-o-no"] : ["tarot-si-o-no", "tirada-tres-cartas"];
+  const wanted = c.major ? ["arcanos-mayores-significado", "tarot-si-o-no"] : ["arcanos-menores", "cartas-invertidas-tarot"];
   const posts = postsFor(lang);
   return wanted.map((s) => posts.find((p) => p.slug === s)).filter((p): p is Post => !!p);
 }
@@ -38,10 +55,14 @@ function Cta({ t, cta }: { t: Dictionary; cta: string }) {
 
 const groupId = (key: string) => (key === "majors" ? "mayores" : key);
 
+/** Guía del blog que explica cada grupo de cartas (solo en los idiomas que la tienen). */
+const groupGuide = (key: string, lang: Locale) =>
+  postsFor(lang).find((p) => p.slug === (key === "majors" ? "arcanos-mayores-significado" : "arcanos-menores"));
+
 export function MeaningsHub({ lang, t }: { lang: Locale; t: Dictionary }) {
   const data = meaningsOf(lang);
   const groups = [
-    { key: "majors", name: t.meanings.majors, cards: data.cards.filter((c) => c.major) },
+    { key: "majors" as const, name: t.meanings.majors, cards: data.cards.filter((c) => c.major) },
     ...SUIT_ORDER.map((s) => ({ key: s, name: data.suits[s], cards: data.cards.filter((c) => c.suit === s) })),
   ];
   return (
@@ -63,6 +84,15 @@ export function MeaningsHub({ lang, t }: { lang: Locale; t: Dictionary }) {
           <h2 id={`h-${groupId(g.key)}`} className="legal__h">
             {g.name}
           </h2>
+          <p className="meanings__group-intro">
+            {t.learn.groups[g.key]}
+            {groupGuide(g.key, lang) && (
+              <>
+                {" "}
+                <a href={postUrl(lang, groupGuide(g.key, lang)!.slug)}>{groupGuide(g.key, lang)!.title} →</a>
+              </>
+            )}
+          </p>
           <ul className="meanings__grid">
             {g.cards.map((c) => (
               <li key={c.id}>
@@ -99,6 +129,10 @@ export function MeaningPage({ card: c, lang, t }: { card: Meaning; lang: Locale;
             <Crumbs lang={lang} home={t.pages.home} items={[{ href: meaningsPath(lang), label: t.nav.meanings }, { label: c.name }]} />
             <h1 className="display display--sm page-hero__title">{c.name}</h1>
             <p className="meaning__sub">{meaningSub(c, lang, t)}</p>
+            <p className="lead">{meaningSummary(c, lang, t)}</p>
+            <p className="page-hero__meta">
+              <time dateTime={data.updated}>{fill(t.blog.updated, { date: formatDate(data.updated, lang) })}</time>
+            </p>
           </header>
 
           <section className="meaning__sec">
@@ -166,7 +200,7 @@ export function MeaningPage({ card: c, lang, t }: { card: Meaning; lang: Locale;
             <nav className="post__related" aria-label={t.meanings.learn}>
               <p className="eyebrow">{t.meanings.learn}</p>
               <ul className="post-grid post-grid--compact">
-                {related.map((p) => <PostCard key={p.slug} post={p} t={t.blog} />)}
+                {related.map((p) => <PostCard key={p.slug} post={p} t={t.blog} heading="h3" />)}
               </ul>
             </nav>
           )}

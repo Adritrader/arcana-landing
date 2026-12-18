@@ -5,6 +5,7 @@ import { blogUrl, getPost, hasBlog, postLanguages, posts, postUrl, type Post } f
 import { cardById, cardImage } from "@/content/cards";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales } from "@/i18n/config";
+import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
 import { Analytics } from "@/components/Analytics";
 import { BlogPost } from "@/components/Blog";
 import { Footer } from "@/components/Footer";
@@ -82,8 +83,8 @@ function jsonLd(post: Post) {
     keywords: post.keywords.join(", "),
     ...(cover ? { image: `${site.url}${cover}` } : {}),
     about: { "@type": "Thing", name: cardById(post.cover).text[post.lang].name },
-    author: { "@id": `${site.url}/#organization` },
-    publisher: { "@id": `${site.url}/#organization` },
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
     isPartOf: { "@id": `${site.url}${blogUrl(post.lang)}#blog` },
   };
   const crumbs = {
@@ -95,7 +96,7 @@ function jsonLd(post: Post) {
       { "@type": "ListItem", position: 3, name: post.title, item: url },
     ],
   };
-  return JSON.stringify([article, crumbs]).replace(/</g, "\\u003c");
+  return toJsonLd([orgNode(), article, crumbs]);
 }
 
 export default async function PostPage({ params }: Props) {

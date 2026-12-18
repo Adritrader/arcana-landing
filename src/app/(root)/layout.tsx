@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ogImage, site } from "@/config/site";
+import { ogImage, publicRobots, site } from "@/config/site";
 import { dictionaries } from "@/i18n";
 import { htmlLang, locales } from "@/i18n/config";
 
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: t.title,
   description: t.description,
   applicationName: site.name,
+  robots: publicRobots,
   openGraph: { type: "website", url: "/", siteName: site.name, title: t.title, description: t.description, locale: htmlLang.es, images: [image] },
   twitter: { card: "summary_large_image", title: t.title, description: t.description, images: [image] },
   alternates: {

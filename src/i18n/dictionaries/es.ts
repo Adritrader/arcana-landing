@@ -179,6 +179,23 @@ const es = {
     micro: "{days} días gratis en el plan anual si es tu primera suscripción; luego {price} / año. Cancela antes y no pagas nada.",
     trust: ["Cancela cuando quieras", "Pago seguro con Stripe", "En el móvil, la tablet y el ordenador"],
   },
+  /** Portada, capítulo VI: los significados y las guías del blog (enlaces internos y contenido para aprender). */
+  learn: {
+    eyebrow: "Aprende",
+    title: "Aprende a leer las cartas",
+    lead: "Las 78 cartas explicadas una a una: al derecho e invertidas, en el amor, en el trabajo y como respuesta de sí o no. Gratis y sin cuenta.",
+    groups: {
+      majors: "Los grandes temas de la vida, del 0 al XXI: comienzos, crisis, amor y cierres.",
+      bastos: "Fuego: acción, pasión, proyectos e iniciativa.",
+      copas: "Agua: emociones, vínculos e intuición.",
+      espadas: "Aire: mente, decisiones, verdad y conflicto.",
+      oros: "Tierra: dinero, trabajo, cuerpo y lo material.",
+    },
+    majorsTitle: "Los 22 arcanos mayores",
+    all: "Ver las 78 cartas",
+    guides: "Guías del blog",
+    allGuides: "Todas las guías",
+  },
   faq: {
     eyebrow: "Dudas",
     title: "Preguntas frecuentes",
@@ -221,6 +238,8 @@ const es = {
     hubIntro: "Arcanos mayores y menores: qué significa cada carta derecha e invertida, en el amor y en el trabajo.",
     titleSuffix: ": significado en el tarot",
     description: "{name} en el tarot: {keys}. Significado derecho e invertido, en el amor, en el trabajo y como respuesta de sí o no.",
+    /** Frase resumen bajo el título de cada carta: responde de entrada a lo que más se busca (y lo que citan los buscadores con IA). */
+    summary: "{name}, en pocas palabras: al derecho, la carta habla de {up}; invertida, de {rev}. Como respuesta de sí o no, dice «{yn}» (invertida, «{ynRev}»).",
     majors: "Arcanos mayores",
     upright: "Significado derecho",
     reversed: "Significado invertido",

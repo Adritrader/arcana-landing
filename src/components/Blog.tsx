@@ -7,11 +7,11 @@ import { Rich } from "./Rich";
 
 type T = Dictionary["blog"];
 
-const formatDate = (iso: string, lang: Locale) =>
+export const formatDate = (iso: string, lang: Locale) =>
   new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
 /** `{si}`, `{no}` y `{quizas}`: cuántas cartas se inclinan por cada respuesta (datos de la app). */
-const fillStats = (s: string) =>
+export const fillStats = (s: string) =>
   s.replace(/\{si\}/g, String(yesNoCount["sí"])).replace(/\{no\}/g, String(yesNoCount.no)).replace(/\{quizas\}/g, String(yesNoCount["quizás"]));
 
 function Text({ text, lang }: { text: string; lang: Locale }) {
@@ -60,7 +60,7 @@ function CardList({ items, lang, t }: { items: [string, string][]; lang: Locale;
         const name = c.text[lang].name;
         const img = cardImage(id);
         return (
-          <li key={id} className="post__card">
+          <li key={id} className={img ? "post__card" : "post__card post__card--text"}>
             {img && <img src={img} alt={fill(t.coverAlt, { card: name })} width={300} height={530} loading="lazy" decoding="async" />}
             <div>
               <h3 className="post__card-name">
@@ -135,16 +135,17 @@ function Block({ block, post, lang, t }: { block: PostBlock; post: Post; lang: L
   return <YesNoTable group={block.yesNo} lang={lang} t={t} />;
 }
 
-export function PostCard({ post, t }: { post: Post; t: T }) {
+/** `heading`: nivel del título según dónde va la tarjeta (en el índice del blog, `h2`; dentro de una sección, menos). */
+export function PostCard({ post, t, heading: H = "h2" }: { post: Post; t: T; heading?: "h2" | "h3" | "h4" }) {
   const img = cardImage(post.cover);
   return (
     <li className="post-card">
       {img && <img src={img} alt="" width={300} height={530} loading="lazy" decoding="async" />}
       <div className="post-card__body">
         <p className="post-card__meta">{fill(t.readTime, { n: readingMinutes(post) })}</p>
-        <h2 className="post-card__title">
+        <H className="post-card__title">
           <a href={postUrl(post.lang, post.slug)}>{post.title}</a>
-        </h2>
+        </H>
         <p>{post.excerpt}</p>
         <span className="post-card__more" aria-hidden="true">{t.read} →</span>
       </div>
@@ -228,7 +229,7 @@ export function BlogPost({ post, t }: { post: Post; t: Dictionary }) {
             <nav className="post__related" aria-label={t.blog.related}>
               <p className="eyebrow">{t.blog.related}</p>
               <ul className="post-grid post-grid--compact">
-                {related.map((p) => <PostCard key={p.slug} post={p} t={t.blog} />)}
+                {related.map((p) => <PostCard key={p.slug} post={p} t={t.blog} heading="h3" />)}
               </ul>
             </nav>
           )}

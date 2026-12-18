@@ -18,6 +18,7 @@ npm run check:i18n           # mismas claves y marcadores en los 5 idiomas
 npm run og                   # regenera public/og/<idioma>.png (si cambian los textos del hero)
 npm run cards:landing        # regenera public/cards/ desde assets/decks/
 npm run sync:cards           # copia de la app (../arcana) los textos y las imágenes de las 78 cartas en 5 idiomas
+npm run indexnow -- <rutas>  # avisa a Bing (IndexNow) de URL nuevas o cambiadas, después de publicar (docs/ESTRATEGIA-SEO.md §10)
 ```
 
 ## Estructura

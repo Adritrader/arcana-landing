@@ -12,7 +12,7 @@ const post: Post = {
   keywords: ["arcanos mayores", "arcanos mayores significado", "22 arcanos mayores del tarot", "significado cartas del tarot"],
   cover: "m00",
   published: "2026-12-16",
-  updated: "2026-12-16",
+  updated: "2026-12-18",
   intro: [
     "Una baraja de tarot tiene 78 cartas, y 22 de ellas son especiales: los arcanos mayores. Van numerados del 0 al XXI y cada uno representa un gran tema de la vida, de los comienzos a los cierres, del amor a las crisis.",
     "Cuando un arcano mayor aparece en una tirada, la lectura gana peso: ya no hablamos del día a día, sino de algo que te está moviendo por dentro. Aquí tienes qué significa cada uno, con sus palabras clave al derecho y del revés, y el enlace a su significado completo en el amor, en el trabajo y como respuesta de sí o no.",
@@ -82,7 +82,7 @@ const post: Post = {
       h: "Los arcanos mayores invertidos",
       blocks: [
         "Cuando un arcano mayor sale del revés, su energía sigue ahí, pero bloqueada, en exceso o vivida hacia dentro. [El Sol](card:m19) invertido no es tristeza: es un optimismo que se pasa de la raya o una alegría que tarda en llegar. Y hay cartas difíciles que se suavizan del revés: [El Diablo](card:m15) invertido habla de liberarse y [La Luna](card:m18), de miedos que se disuelven.",
-        "En Mistique, algo más de una de cada cuatro cartas sale invertida. En cada carta enlazada arriba tienes su significado invertido completo.",
+        "En Mistique, algo más de una de cada cuatro cartas sale invertida. En cada carta enlazada arriba tienes su significado invertido completo, y en [la guía de las cartas invertidas](blog:cartas-invertidas-tarot), cinco formas de leerlas.",
       ],
     },
     {
@@ -97,7 +97,7 @@ const post: Post = {
             "**Oros** (tierra): dinero, cuerpo y lo material.",
           ],
         },
-        "Si un palo domina una tirada, te dice en qué terreno se juega la pregunta. Puedes ver las 78 cartas en [el índice de significados](card:index), y saber qué responde cada una en [el tarot de sí o no](blog:tarot-si-o-no).",
+        "Si un palo domina una tirada, te dice en qué terreno se juega la pregunta. Los 56, con lo que significa cada número y cada figura, están en [la guía de los arcanos menores](blog:arcanos-menores). Y puedes ver las 78 cartas en [el índice de significados](card:index) y saber qué responde cada una en [el tarot de sí o no](blog:tarot-si-o-no).",
         {
           cta: {
             title: "Descubre qué arcano te toca hoy",
@@ -108,7 +108,7 @@ const post: Post = {
       ],
     },
   ],
-  related: ["carta-del-dia-tarot", "tarot-si-o-no", "tirada-tres-cartas"],
+  related: ["arcanos-menores", "cartas-invertidas-tarot", "tarot-si-o-no"],
 };
 
 export default post;

@@ -1,6 +1,6 @@
 # Estrategia de SEO y contenido — Mistique Tarot
 
-Revisada el 17-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
+Revisada el 18-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
 
 **En una frase:** Mistique compite por búsquedas de tarot con contenido que explica lo que hace la app (la carta del día, las tiradas, los significados) y termina invitando a hacerlo en ella. Nada de herramientas gratis en la landing ni de artículos en masa.
 
@@ -9,13 +9,14 @@ Revisada el 17-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
 2. Validar las palabras clave de esta guía con datos reales: [M25](TAREAS-MANUALES.md#m25).
 3. ~~Decidir si los significados pasan al dominio principal~~ ✅ Hecho el 16-12-2026: ver §3.
 4. Decidir si las guías de la app (tiradas, sí o no y signos) pasan también a la web: ver §3, «Las guías de la app».
+5. Dar de alta la web en Bing y avisar por IndexNow: de Bing beben Copilot y la búsqueda de ChatGPT. [M28](TAREAS-MANUALES.md#m28) y §10.
 
 ---
 
 ## 1. Dónde estamos
 
-### Lo que ya hay (hecho el 16-12-2026)
-- **Blog en español** en `/es/blog/` con 4 guías largas (de unas 1.000 a 1.500 palabras):
+### Lo que ya hay
+- **Blog en español** en `/es/blog/` con 8 guías largas (de unas 1.000 a 2.000 palabras): 4 del 16-12-2026 y 4 del 18-12-2026.
 
   | Artículo | Búsqueda principal | Lleva a la app |
   |---|---|---|
@@ -23,6 +24,10 @@ Revisada el 17-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
   | [Los 22 arcanos mayores del tarot](https://mistiquetarot.com/es/blog/arcanos-mayores-significado/) | arcanos mayores significado | Significados y consultas |
   | [Tirada de tres cartas: pasado, presente y futuro](https://mistiquetarot.com/es/blog/tirada-tres-cartas/) | tirada de tres cartas | Tiradas gratis (tres, mente, corazón) |
   | [Tarot sí o no: qué responde cada una de las 78 cartas](https://mistiquetarot.com/es/blog/tarot-si-o-no/) | tarot sí o no | Tirada de sí o no |
+| [Los 56 arcanos menores del tarot](https://mistiquetarot.com/es/blog/arcanos-menores/) | arcanos menores | Significados y carta del día |
+| [Cartas invertidas en el tarot](https://mistiquetarot.com/es/blog/cartas-invertidas-tarot/) | cartas invertidas tarot | Carta del día |
+| [Tarot para principiantes: cómo empezar a leer las cartas](https://mistiquetarot.com/es/blog/tarot-para-principiantes/) | tarot para principiantes | Carta del día y diario |
+| [Qué preguntar al tarot](https://mistiquetarot.com/es/blog/preguntas-al-tarot/) | qué preguntar al tarot | Consultas por tema |
 
 - Cada artículo enlaza a la página de significado de cada carta que nombra y a otros artículos. Termina con una invitación a la app, medida con `utm_content=blog_<slug>`.
 - **Datos que salen de la app, no copiados a mano:** los nombres de las 78 cartas, sus palabras clave y su respuesta de sí/no. `npm run sync:cards` los trae del repo de la app. Así el blog no puede contradecir a la app.
@@ -33,7 +38,9 @@ Revisada el 17-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
   - el sitemap incluye el blog con su fecha de actualización real;
   - enlace «Blog» en el menú y el pie (solo en los idiomas que tienen artículos).
 - **Los significados de las 78 cartas, en el dominio principal** (`/es/tarot/la-estrella/`, `/it/tarocchi/la-stella/`…): 395 páginas en 5 idiomas, con las mismas URL y los mismos textos que tenían en la app. Llevan `Article`, `BreadcrumbList` y hreflang, enlazan a las guías del blog y están en el sitemap de la web. Las URL antiguas de la app redirigen aquí con un 301.
-- **Antes de hoy:** la portada en 5 idiomas con canonical, hreflang, `Organization`, `WebApplication` y `FAQPage`.
+- **La portada enseña el contenido** (18-12-2026): la sección «Aprende a leer las cartas», antes de las preguntas frecuentes, lleva a los cinco grupos de cartas, a los 22 arcanos mayores uno por uno y a las 4 guías más recientes del blog (estas, solo en español por ahora). Está en los 5 idiomas.
+- **Antes del 16-12-2026:** la portada en 5 idiomas con canonical, hreflang, `Organization`, `WebApplication` y `FAQPage`.
+- **Preparada para buscadores y asistentes con IA** (17-12-2026): `robots.txt`, frase resumen en cada carta, `llms.txt` e IndexNow. Ver §10.
 
 ### Lo que falta
 - **Google aún no conoce el sitio:** `site:mistiquetarot.com` no devolvía nada el 16-12-2026. Sin Search Console al día, todo lo demás tarda más.
@@ -78,8 +85,9 @@ app.mistiquetarot.com/es/tiradas/…       guías que genera la app: tiradas, s�
 **Enlaces internos (reglas):**
 - **Blog → significados:** cada carta nombrada enlaza a su página. Hecho, con el prefijo `card:` en los textos.
 - **Blog → blog:** cada artículo enlaza al menos a otros dos, en el texto y en «Sigue leyendo».
-- **Significados → blog:** cada carta enlaza a dos guías en «Aprende más». Los arcanos mayores, a «Los 22 arcanos mayores» y «Tarot sí o no»; los menores, a «Tarot sí o no» y «Tirada de tres cartas». Solo en los idiomas con blog. Hecho (W31).
-- **Portada → blog:** menú y pie (hecho). Cuando haya más artículos, una franja «Aprende a leer las cartas» antes de las preguntas frecuentes.
+- **Significados → blog:** cada carta enlaza a dos guías en «Aprende más». Los arcanos mayores, a «Los 22 arcanos mayores» y «Tarot sí o no»; los menores, a «Los 56 arcanos menores» y «Cartas invertidas». Solo en los idiomas con blog. Hecho (W31).
+- **Índice de significados → blog:** bajo cada grupo, una frase que lo explica y el enlace a su guía (mayores y menores). Hecho.
+- **Portada → blog y significados:** menú, pie y la sección «Aprende a leer las cartas» antes de las preguntas frecuentes (hecho el 18-12-2026). La sección muestra las 4 guías más recientes, así que se actualiza sola al publicar.
 
 ### Los significados, en el dominio principal (W25, hecho el 16-12-2026)
 - **Por qué:** las 395 páginas de significados son las que más búsquedas pueden atraer («la estrella tarot», «el colgado invertido»…). En `app.` su autoridad se quedaba en el subdominio; en `mistiquetarot.com` suman con el blog y la portada. Se movieron antes de que Google las indexara, así que el cambio no cuesta nada.
@@ -105,11 +113,11 @@ Las búsquedas son las de intención clara en cada tema, **sin volumen inventado
 | Carta del día | carta del día tarot, tarot del día, tarot diario, carta del tarot de hoy | Portada (hacerlo) + [artículo](https://mistiquetarot.com/es/blog/carta-del-dia-tarot/) (cómo leerla) | ✅ |
 | Significado de cada carta | «<carta> tarot», «<carta> significado», «<carta> invertida», «<carta> amor», «<carta> sí o no» | Páginas de significados (`/es/tarot/<carta>/`) | ✅ |
 | Arcanos | arcanos mayores, arcanos mayores significado, 22 arcanos | [Artículo](https://mistiquetarot.com/es/blog/arcanos-mayores-significado/) | ✅ |
-| | arcanos menores, significado de los palos del tarot, figuras de la corte | Artículos 1 y 12 del calendario | Falta |
+| | arcanos menores, significado de los palos del tarot, figuras de la corte | [Artículo](https://mistiquetarot.com/es/blog/arcanos-menores/) (las figuras, en una sección; la semana 12 las amplía) | ✅ |
 | Sí o no | tarot sí o no, cartas del tarot que dicen sí, carta invertida sí o no | [Artículo](https://mistiquetarot.com/es/blog/tarot-si-o-no/) | ✅ |
 | Tiradas | tirada de tres cartas, tarot pasado presente futuro | [Artículo](https://mistiquetarot.com/es/blog/tirada-tres-cartas/) | ✅ |
 | | tirada del amor, tirada cruz celta, tirada de la herradura, tirada para tomar una decisión, tirada mente cuerpo espíritu, tirada del año | Una guía por tirada (calendario) | Falta |
-| Aprender | cómo leer el tarot, tarot para principiantes, cómo leer cartas invertidas, qué preguntar al tarot | Calendario | Falta |
+| Aprender | cómo leer el tarot, tarot para principiantes, cómo leer cartas invertidas, qué preguntar al tarot | [Principiantes](https://mistiquetarot.com/es/blog/tarot-para-principiantes/), [invertidas](https://mistiquetarot.com/es/blog/cartas-invertidas-tarot/) y [preguntas](https://mistiquetarot.com/es/blog/preguntas-al-tarot/) | ✅ |
 | Luna | tirada de luna llena, tirada de luna nueva, tarot y fases de la luna | Calendario (la tirada Ciclo lunar de la app solo se abre en luna llena y nueva) | Falta |
 | Astrología y tarot | arcano de mi signo, tarot y zodiaco, carta de nacimiento tarot, carta del año tarot | Calendario (la pestaña «Tu cielo» de la app hace esos cálculos) | Falta |
 | Barajas e historia | tarot Rider-Waite, tarot de Marsella, diferencias entre Marsella y Rider-Waite, historia del tarot | Calendario (la app tiene barajas históricas) | Falta |
@@ -130,15 +138,17 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 **Ritmo:** un artículo nuevo a la semana en español y, desde la semana 5, la traducción al inglés de los 4 primeros (uno por semana). Cada artículo se escribe sobre lo que hace la app y se comprueba contra su código antes de publicarse.
 
+**Estado (18-12-2026):** las semanas 1, 2, 4 y 7 se adelantaron y están hechas. Las 3, 5, 6, 8 y 9 esperan a la decisión sobre las guías de la app (§3). Lo siguiente que se puede escribir sin esa decisión: las semanas 10, 11 y 12 y las traducciones al inglés.
+
 | Sem. | Artículo (búsqueda principal) | Lleva a | Por qué en este orden |
 |---|---|---|---|
-| 1 | Arcanos menores: los 56 y lo que cuenta cada palo (*arcanos menores*) | Significados | Cierra el grupo de los arcanos con el que ya hay |
-| 2 | Cartas invertidas: cómo leerlas sin agobiarte (*cartas invertidas tarot*) | Consultas | Duda muy común; la app las usa (algo más de 1 de cada 4) |
+| 1 ✅ | Arcanos menores: los 56 y lo que cuenta cada palo (*arcanos menores*) | Significados | Cierra el grupo de los arcanos con el que ya hay |
+| 2 ✅ | Cartas invertidas: cómo leerlas sin agobiarte (*cartas invertidas tarot*) | Consultas | Duda muy común; la app las usa (algo más de 1 de cada 4) |
 | 3 | Tirada del amor paso a paso (*tirada del amor*) | Tirada del corazón (gratis) | Tema con mucha demanda y tirada gratis en la app |
-| 4 | Cómo hacer preguntas al tarot (*qué preguntar al tarot*) | Consultas | Mejora todas las lecturas; enlaza con todo |
+| 4 ✅ | Cómo hacer preguntas al tarot (*qué preguntar al tarot*) | Consultas | Mejora todas las lecturas; enlaza con todo |
 | 5 | La Cruz Celta explicada (*tirada cruz celta*) | Mistique+ | La tirada más buscada; lleva al plan de pago |
 | 6 | Tirada de luna llena y luna nueva (*tirada luna llena*) | Ciclo lunar (Mistique+) | Contenido de temporada: publicar unos días antes de una luna llena |
-| 7 | Tarot para principiantes: por dónde empezar (*tarot para principiantes*) | Carta del día | Puerta de entrada al blog |
+| 7 ✅ | Tarot para principiantes: por dónde empezar (*tarot para principiantes*) | Carta del día | Puerta de entrada al blog |
 | 8 | Tu arcano según tu signo (*tarot y zodiaco*) | «Tu cielo» | Cruza dos públicos: tarot y astrología |
 | 9 | Tirada de la herradura (*tirada de la herradura*) | Mistique+ | Otra tirada clásica de pago |
 | 10 | Marsella o Rider-Waite: diferencias (*tarot de marsella*) | Barajas | Diferencia a Mistique: barajas históricas |
@@ -162,7 +172,7 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 - [ ] **metaTitle:** ≤ 60 caracteres, con la búsqueda al principio. Si cabe, el código añade « — Mistique Tarot».
 - [ ] **title (H1):** puede ser más largo y más humano que el `metaTitle`.
 - [ ] **description:** 120–155 caracteres; responde a lo que se busca, sin rodeos.
-- [ ] **Introducción:** responde a la pregunta en las dos primeras frases y luego promete lo que viene.
+- [ ] **Introducción:** responde a la pregunta en las dos primeras frases y luego promete lo que viene. La primera frase tiene que entenderse sola y nombrar el tema («La tirada de sí o no es…», no «Esta tirada es…»): es la que citan Google y los asistentes con IA (§10).
 - [ ] **Secciones (H2):** las dudas que la gente tiene sobre el tema (las de «Más preguntas» de Google).
 - [ ] **Enlaces:** cada carta nombrada con `card:<id>`; al menos 2 artículos con `blog:<slug>`; un bloque `cta` al final.
 - [ ] **Algo propio:** un ejemplo resuelto, una tabla o una plantilla que no tengan los demás.
@@ -172,6 +182,7 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 - [ ] El archivo va en `src/content/blog/<idioma>/<slug>.ts` y se suma a la lista de `src/content/blog/index.ts`.
 - [ ] `npm run build` sin errores. Revisa la página en el móvil.
 - [ ] En Search Console, *Inspección de URLs* → *Solicitar indexación*.
+- [ ] Cuando Vercel lo haya publicado: `npm run indexnow -- /es/blog/<slug>/ /es/blog/` (avisa a Bing; ver §10).
 - [ ] Si cambias algo importante más adelante, actualiza `updated`: es la fecha que lee el sitemap.
 
 **Traducciones:** el artículo traducido es un archivo nuevo en su idioma, con su propio slug. En los dos archivos, `translations` apunta al otro. El hreflang y el selector de idioma se ajustan solos. El enlace «Blog» del menú aparece en un idioma en cuanto tiene un artículo.
@@ -219,3 +230,61 @@ Ya está bien y no hay que tocarlo: export estático (rápido), URL limpias con 
 3. Actualiza `updated` en lo que cambies.
 
 **Expectativas:** en un dominio nuevo, lo normal es que el tráfico de búsqueda tarde meses, no semanas. Al principio, la señal buena es que las impresiones crezcan, aunque los clics sean pocos. Por eso conviene empezar ya y mantener el ritmo.
+
+---
+
+## 10. Buscadores y asistentes con IA
+
+ChatGPT, Perplexity, Gemini, Copilot y Claude responden buscando en la web y citan las páginas que usan. Para que citen a Mistique, primero tienen que encontrarla y después tienen que poder sacar de ella una respuesta clara.
+
+### De dónde sacan las páginas
+- **Google** (AI Overviews, modo IA, Gemini) usa su índice de siempre: lo que no está en Google no sale. → Search Console ([M9](TAREAS-MANUALES.md#m9)).
+- **Bing** alimenta a Copilot, a DuckDuckGo y a la búsqueda de ChatGPT. → Bing Webmaster Tools e IndexNow ([M28](TAREAS-MANUALES.md#m28)).
+- **OpenAI, Anthropic y Perplexity** tienen además sus propios rastreadores (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`…). **No ejecutan JavaScript**: solo leen el HTML. El export estático se lo da todo, salvo lo que cambia al pulsar, como el precio mensual (por eso los precios van también en el JSON-LD).
+
+### Lo que ya está hecho (17-12-2026)
+
+| Qué | Dónde | Para qué |
+|---|---|---|
+| `robots.txt` nombra a los rastreadores de IA y les da permiso | `src/app/robots.ts` | Ya entraban con `*`; así queda claro y no depende de esa regla |
+| `max-snippet:-1` y `max-image-preview:large` en todas las páginas públicas | `publicRobots` en `src/config/site.ts` | Google y Bing pueden citar el texto sin límite y enseñar la imagen grande |
+| Frase «en pocas palabras» bajo el título de cada carta, en 5 idiomas | `meaningSummary` en `src/components/Meanings.tsx` | Responde arriba del todo qué significa, invertida y si es sí o no, con el nombre de la carta: se entiende sola si se cita |
+| Fecha de revisión visible en cada carta | Mismo componente | La misma fecha que el JSON-LD y el sitemap |
+| La marca, con nombre y logo, en el JSON-LD de cada carta y artículo; en la portada, también su titular | `src/lib/jsonld.ts` | Los asistentes leen las páginas de una en una: con solo el `@id`, el autor no tenía nombre |
+| Los tres planes con precio en el JSON-LD de la portada | `src/app/[lang]/page.tsx` | El precio mensual no estaba en el HTML |
+| La raíz `/` describe la web en los 5 idiomas | `src/app/(root)/page.tsx` | Sin JavaScript solo se veía «Mistique Tarot» y 5 enlaces |
+| [`/llms.txt`](https://mistiquetarot.com/llms.txt): qué es Mistique, planes, tiradas, barajas y enlaces a lo importante | `src/lib/llms.ts` | Para los agentes que lo buscan. Sale de los diccionarios y de los datos de la app |
+| `/<idioma>/llms-full.txt`: los 78 significados (y el blog, en español) en Markdown | `src/lib/llms.ts` | Todo el contenido en un archivo, sin menús ni scripts |
+| Clave de IndexNow y `npm run indexnow` | `public/<clave>.txt`, `scripts/indexnow.ts` | Avisar a Bing de cada URL nueva o cambiada en minutos |
+
+Los `llms*.txt` llevan `X-Robots-Tag: noindex` (`vercel.json`): son para agentes, y así los buscadores citan las páginas y no el texto duplicado. Se regeneran solos en cada build.
+
+### Lo que más pesa (y no es código)
+1. **Estar indexada en Google y en Bing** (M9, M28). Sin índice no hay cita, por bueno que sea el contenido.
+2. **Que otros sitios hablen de Mistique** (§8). Los asistentes se fían de lo que repiten varias fuentes: menciones, reseñas, foros y prensa. Es lo que más cuesta y lo que más pesa.
+3. **Contenido que se pueda citar:** una respuesta clara al principio, datos propios (tablas, cifras, ejemplos) y fechas reales. Es lo mismo que pide Google: no hay que escribir nada aparte «para la IA».
+
+### Al escribir (además de la plantilla §6)
+- La primera frase responde y nombra el tema; cada sección (H2) responde a una duda y se entiende fuera de la página.
+- Datos concretos y propios: la tabla de sí o no, el número de cartas, un ejemplo resuelto. Lo vago no se cita.
+- `updated` al día cuando cambie algo de verdad.
+
+### Lo que no hace falta
+- **Páginas o textos solo para bots.** Enseñar a los rastreadores algo distinto de lo que ve la gente se penaliza. Los asistentes citan las mismas páginas que Google.
+- **Contar con `llms.txt` para posicionar.** Google ha dicho que no lo usa. Es una ayuda para los agentes que lo buscan; cuesta poco porque se genera solo.
+
+### Entrenamiento de modelos: abierto por defecto
+`robots.txt` deja entrar también a los rastreadores que **entrenan** modelos (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`). Ya era así con `*`.
+- **A favor:** los modelos conocen la marca y sus textos aunque no busquen en la web.
+- **En contra:** los significados escritos a mano pueden acabar en respuestas sin cita ni enlace.
+- Cerrarlo no te saca de las búsquedas: `Google-Extended` no afecta a Google Search ni a AI Overviews, y `GPTBot` es distinto de `OAI-SearchBot`. Si prefieres cerrarlo, dímelo: [M30](TAREAS-MANUALES.md#m30).
+
+### Cómo medirlo ([M29](TAREAS-MANUALES.md#m29))
+- **GA4:** visitas que llegan de `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com` o `claude.ai`. ChatGPT añade `utm_source=chatgpt.com` a los enlaces que cita.
+- **Prueba a mano, una vez al mes:** las mismas 5 preguntas en ChatGPT, Perplexity, Gemini y Copilot, y anotar si citan a Mistique y qué página:
+  1. ¿Qué es Mistique Tarot?
+  2. ¿Qué significa La Estrella en el tarot?
+  3. ¿El Colgado es sí o no?
+  4. Una app para sacar la carta del día del tarot
+  5. Cómo se hace una tirada de tres cartas
+- **Expectativas:** como en Google (§9), meses y no semanas. Las preguntas de marca (1) llegan antes; las genéricas (4), las últimas.

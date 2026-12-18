@@ -19,14 +19,16 @@ export default function RootPage() {
     <>
       <script dangerouslySetInnerHTML={{ __html: redirect }} />
       <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", textAlign: "center", padding: 24 }}>
-        <div>
-          <p style={{ fontSize: 28, margin: "0 0 16px" }}>Mistique Tarot</p>
-          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
+        <div style={{ maxWidth: 640 }}>
+          <h1 style={{ fontSize: 28, fontWeight: 400, margin: "0 0 16px" }}>Mistique Tarot</h1>
+          {/* Los buscadores y asistentes con IA no ejecutan el script: con la descripción de cada idioma saben qué es la web. */}
+          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 16 }}>
             {locales.map((l) => (
-              <li key={l}>
-                <a href={`/${l}/`} hrefLang={htmlLang[l]} lang={htmlLang[l]} title={dictionaries[l].root.choose} style={{ color: "#E8CF9A" }}>
+              <li key={l} lang={htmlLang[l]}>
+                <a href={`/${l}/`} hrefLang={htmlLang[l]} title={dictionaries[l].root.choose} style={{ color: "#E8CF9A" }}>
                   {localeNames[l]}
                 </a>
+                <p style={{ margin: "4px 0 0", fontSize: 14, opacity: 0.75 }}>{dictionaries[l].meta.description}</p>
               </li>
             ))}
           </ul>

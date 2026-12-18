@@ -15,7 +15,7 @@ const tokens: Record<string, string> = {
 /** Sustituye `{brand}`, `{email}`… por los datos de `config/site.ts`. */
 export const fillTokens = (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => tokens[k] ?? m);
 
-function resolveHref(href: string, lang: Locale): string {
+export function resolveHref(href: string, lang: Locale): string {
   if (href.startsWith("@")) {
     const key = href.slice(1) as PageKey;
     if (pageKeys.includes(key)) return pageUrl(key, lang);

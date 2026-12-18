@@ -12,7 +12,7 @@ const post: Post = {
   keywords: ["tarot sí o no", "cartas del tarot que dicen sí", "tarot sí o no significado", "carta invertida sí o no"],
   cover: "m11",
   published: "2026-12-16",
-  updated: "2026-12-16",
+  updated: "2026-12-18",
   intro: [
     "La tirada de sí o no es la más sencilla del tarot: una pregunta, una carta y una respuesta. Por eso es la favorita cuando dudas entre dos caminos y necesitas algo más claro que una corazonada.",
     "Pero ninguna carta es un «sí» o un «no» a secas. Cada una trae un matiz que importa tanto como la respuesta. Aquí tienes qué responde cada uno de los 78 arcanos, cómo cambia la respuesta cuando la carta sale invertida y cómo formular la pregunta para que te sirva de verdad.",
@@ -31,7 +31,7 @@ const post: Post = {
         "Piensas en una pregunta que se pueda responder con sí o con no, barajas y sacas una sola carta. La carta se lee en dos capas: primero hacia dónde se inclina (sí, no o quizás) y después qué te cuenta sobre la situación.",
         "Las cartas de avance, unión o logro, como [El Sol](card:m19) o [La Estrella](card:m17), se inclinan por el sí. Las de pérdida, conflicto o bloqueo, como [La Torre](card:m16) o el [Diez de Espadas](card:espadas-10), por el no. Y las que hablan de espera, misterio o equilibrio, como [La Luna](card:m18) o [El Colgado](card:m12), dejan la respuesta en el aire: es un quizás.",
         { h3: "Si la carta sale invertida" },
-        "Una carta invertida no da la vuelta a la respuesta: la debilita. Es el criterio que usamos en Mistique: el **sí** pasa a **quizás**, el **quizás** pasa a **no** y el **no** se queda en **no**. Tiene sentido: la invertida suele hablar de la misma energía, pero bloqueada, retrasada o vivida hacia dentro.",
+        "Una carta invertida no da la vuelta a la respuesta: la debilita. Es el criterio que usamos en Mistique: el **sí** pasa a **quizás**, el **quizás** pasa a **no** y el **no** se queda en **no**. Tiene sentido: la invertida suele hablar de la misma energía, pero bloqueada, retrasada o vivida hacia dentro. Lo explicamos con ejemplos en [la guía de las cartas invertidas](blog:cartas-invertidas-tarot).",
       ],
     },
     {
@@ -114,7 +114,7 @@ const post: Post = {
       ],
     },
   ],
-  related: ["tirada-tres-cartas", "arcanos-mayores-significado", "carta-del-dia-tarot"],
+  related: ["preguntas-al-tarot", "cartas-invertidas-tarot", "tirada-tres-cartas"],
 };
 
 export default post;

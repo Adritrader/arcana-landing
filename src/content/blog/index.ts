@@ -2,7 +2,11 @@ import { locales, type Locale } from "@/i18n/config";
 import { CARDS, cardById, reversedYesNo } from "../cards";
 import type { Post, PostBlock } from "./types";
 import esArcanos from "./es/arcanos-mayores-significado";
+import esArcanosMenores from "./es/arcanos-menores";
 import esCartaDelDia from "./es/carta-del-dia-tarot";
+import esInvertidas from "./es/cartas-invertidas-tarot";
+import esPreguntas from "./es/preguntas-al-tarot";
+import esPrincipiantes from "./es/tarot-para-principiantes";
 import esSiONo from "./es/tarot-si-o-no";
 import esTresCartas from "./es/tirada-tres-cartas";
 
@@ -12,7 +16,7 @@ export type { Post, PostBlock, PostSection } from "./types";
  * Artículos del blog. Para añadir uno: crea `content/blog/<idioma>/<slug>.ts` y súmalo aquí.
  * El orden de la lista es el del índice (a igual fecha). Ver `docs/ESTRATEGIA-SEO.md`.
  */
-export const posts: Post[] = [esCartaDelDia, esArcanos, esTresCartas, esSiONo];
+export const posts: Post[] = [esPrincipiantes, esArcanosMenores, esInvertidas, esPreguntas, esCartaDelDia, esArcanos, esTresCartas, esSiONo];
 
 export const postsFor = (lang: Locale) =>
   posts.filter((p) => p.lang === lang).sort((a, b) => b.published.localeCompare(a.published));

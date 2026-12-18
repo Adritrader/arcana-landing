@@ -4,6 +4,7 @@ import { ogImage, site } from "@/config/site";
 import { blogLocales, blogUrl, hasBlog, postsFor, postUrl } from "@/content/blog";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
+import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
 import { Analytics } from "@/components/Analytics";
 import { BlogIndex } from "@/components/Blog";
 import { Footer } from "@/components/Footer";
@@ -57,7 +58,7 @@ function jsonLd(lang: Locale) {
     description: t.blog.description,
     url,
     inLanguage: htmlLang[lang],
-    publisher: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": ORG_ID },
     blogPost: postsFor(lang).map((p) => ({
       "@type": "BlogPosting",
       headline: p.title,
@@ -74,7 +75,7 @@ function jsonLd(lang: Locale) {
       { "@type": "ListItem", position: 2, name: t.blog.title, item: url },
     ],
   };
-  return JSON.stringify([blog, crumbs]).replace(/</g, "\\u003c");
+  return toJsonLd([orgNode(), blog, crumbs]);
 }
 
 export default async function BlogPage({ params }: Props) {

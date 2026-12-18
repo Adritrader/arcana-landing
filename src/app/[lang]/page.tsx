@@ -1,5 +1,6 @@
 import { site } from "@/config/site";
-import { getPrices } from "@/config/pricing";
+import { PLAN_PRICES, getPrices } from "@/config/pricing";
+import { orgNode, toJsonLd } from "@/lib/jsonld";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
 import { Analytics } from "@/components/Analytics";
@@ -9,6 +10,7 @@ import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { Habits } from "@/components/Habits";
+import { Learn } from "@/components/Learn";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Divider } from "@/components/Ornaments";
@@ -22,17 +24,37 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
+/**
+ * Los tres planes como ofertas. En la página, el precio mensual solo aparece al pulsar «Mensual» (estado del
+ * navegador): los rastreadores de IA no ejecutan JavaScript y sin esto solo verían el anual.
+ */
+function offers(lang: Locale) {
+  const t = getDictionary(lang);
+  const { currency } = getPrices(lang);
+  const plan = (name: string, price: number, billingDuration?: string) => ({
+    "@type": "Offer",
+    name,
+    price: price.toFixed(2),
+    priceCurrency: currency,
+    ...(billingDuration
+      ? { priceSpecification: { "@type": "UnitPriceSpecification", price: price.toFixed(2), priceCurrency: currency, billingDuration } }
+      : {}),
+  });
+  return [
+    plan(t.plus.freeName, 0),
+    plan(`${t.plus.plusName} · ${t.plus.monthly}`, PLAN_PRICES.monthly, "P1M"),
+    plan(`${t.plus.plusName} · ${t.plus.annual}`, PLAN_PRICES.annual, "P1Y"),
+  ];
+}
+
 function jsonLd(lang: Locale) {
   const t = getDictionary(lang);
-  const prices = getPrices(lang);
   const org = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${site.url}/#organization`,
-    name: site.name,
-    url: site.url,
-    logo: `${site.url}/apple-touch-icon.png`,
+    ...orgNode(),
+    description: t.meta.description,
     email: site.contactEmail,
+    // El titular que figura en el aviso legal.
+    parentOrganization: { "@type": "Organization", name: site.company },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -61,7 +83,7 @@ function jsonLd(lang: Locale) {
     applicationCategory: "LifestyleApplication",
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript. Requires HTML5.",
-    offers: { "@type": "Offer", price: "0", priceCurrency: prices.currency },
+    offers: offers(lang),
     publisher: { "@id": org["@id"] },
     // aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "1200" }, // ← cuando haya reseñas
   };
@@ -75,7 +97,7 @@ function jsonLd(lang: Locale) {
       acceptedAnswer: { "@type": "Answer", text: i.a },
     })),
   };
-  return JSON.stringify([org, website, app, faq]).replace(/</g, "\\u003c");
+  return toJsonLd([org, website, app, faq]);
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
@@ -99,6 +121,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <Habits t={t} />
         <Divider />
         <Pricing t={t} prices={prices} />
+        <Learn lang={lang} t={t} />
         <Faq t={t} />
         <FinalCta t={t} />
       </main>

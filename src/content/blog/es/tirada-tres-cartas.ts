@@ -12,7 +12,7 @@ const post: Post = {
   keywords: ["tirada de tres cartas", "tarot pasado presente futuro", "tirada de tarot de 3 cartas", "cómo leer el tarot"],
   cover: "m10",
   published: "2026-12-16",
-  updated: "2026-12-16",
+  updated: "2026-12-18",
   intro: [
     "Si una carta te da una respuesta, tres te cuentan una historia. La tirada de pasado, presente y futuro es la más usada del tarot porque cabe en un minuto y, aun así, te enseña de dónde viene una situación, en qué punto está y hacia dónde se mueve.",
     "Es también la mejor manera de aprender a leer: obliga a mirar cada carta en su posición y a unirlas entre sí, que es justo lo que hace una lectura de verdad.",
@@ -88,7 +88,7 @@ const post: Post = {
             "**Tú, la otra persona, la relación**: para preguntas de pareja o de amistad. Si quieres ir más allá, la tirada del corazón de cinco cartas añade el obstáculo y el potencial del vínculo.",
           ],
         },
-        "Y si tu pregunta se responde con un sí o un no, quizá te baste una sola carta: lo explicamos en [tarot sí o no](blog:tarot-si-o-no).",
+        "Y si tu pregunta se responde con un sí o un no, quizá te baste una sola carta: lo explicamos en [tarot sí o no](blog:tarot-si-o-no). Para formular bien la pregunta, con ejemplos por temas, mira [qué preguntar al tarot](blog:preguntas-al-tarot).",
       ],
     },
     {
@@ -112,7 +112,7 @@ const post: Post = {
       ],
     },
   ],
-  related: ["tarot-si-o-no", "arcanos-mayores-significado", "carta-del-dia-tarot"],
+  related: ["preguntas-al-tarot", "tarot-para-principiantes", "tarot-si-o-no"],
 };
 
 export default post;

@@ -54,6 +54,9 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | W29 | ⚪ | Optimizar | El HTML de la portada pesa 284 KB (47 KB comprimido) | — |
 | W30 | 🟡 | Falta | Los artículos del blog comparten la imagen para compartir de la portada | — |
 | ✅ W31 | 🟡 | Falta | Las páginas de significados no enlazan a las guías del blog | — |
+| ✅ W32 | 🟠 | Falta | La web no está preparada para buscadores y asistentes con IA | M28 |
+| W33 | 🟡 | Falta | Página «Sobre Mistique» y quién escribe los textos | M31 |
+| ✅ W34 | 🟠 | Falta | La portada no enseña el blog ni los significados, y el blog tiene pocas guías | — |
 
 ---
 
@@ -239,8 +242,36 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - **Arreglo:** ampliar `npm run og` para generar `public/og/blog/<slug>.png` (1200×630) con la carta de portada y el título, y usarla en `openGraph.images` del artículo y en el `image` del `BlogPosting`.
 
 ### W31 · Los significados enlazan al blog — Falta
-- [x] **Hecho el 16-12-2026, ya en la landing** (las páginas se mudaron con W25): cada carta termina con «Aprende más» y dos guías del blog. **Qué pasaba:** el blog enlaza a las 78 páginas de significados, pero ellas no enlazan de vuelta. Se pierde a quien llega por una carta y querría aprender más, y Google ve menos relación entre las dos webs.
+- [x] **Hecho el 16-12-2026, ya en la landing** (las páginas se mudaron con W25): cada carta termina con «Aprende más» y dos guías del blog. Desde el 18-12-2026, los arcanos menores enlazan a «Los 56 arcanos menores» y «Cartas invertidas» (antes, a «Tarot sí o no» y «Tirada de tres cartas»). **Qué pasaba:** el blog enlaza a las 78 páginas de significados, pero ellas no enlazan de vuelta. Se pierde a quien llega por una carta y querría aprender más, y Google ve menos relación entre las dos webs.
 - **Arreglo previsto (antes de W25, en la app):** al final de cada carta, un bloque «Aprende más» con 2–3 guías. Por ejemplo: arcanos mayores → «Los 22 arcanos mayores»; todas → «Tarot sí o no»; la carta del día → «Carta del día del tarot». Solo en los idiomas con blog.
+
+### W32 · Buscadores y asistentes con IA — Falta
+- [x] **Hecho el 17-12-2026; falta el alta en Bing y el primer aviso por IndexNow (M28).** Detalle y por qué de cada cosa en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §10. **Qué pasaba:**
+  - la página de cada carta no decía en una frase qué significa y si es sí o no: había que juntarlo de varias secciones;
+  - el precio mensual solo existía tras pulsar «Mensual», y los rastreadores de IA no ejecutan JavaScript;
+  - fuera de la portada, el JSON-LD nombraba al autor solo con un `@id`, sin nombre;
+  - la raíz `/`, sin JavaScript, solo decía «Mistique Tarot»;
+  - no había `llms.txt` ni forma de avisar a Bing de las URL nuevas.
+- **Arreglo:**
+  - `robots.txt` con permiso explícito para los rastreadores de IA (también los de entrenamiento: decisión en M30).
+  - `max-snippet:-1` y `max-image-preview:large` en las páginas públicas.
+  - En cada carta, una frase «en pocas palabras» y la fecha de revisión (5 idiomas).
+  - La marca en el JSON-LD de cada página; los tres planes con precio en la portada.
+  - `/llms.txt` y `/<idioma>/llms-full.txt`, generados en el build y con `noindex`.
+  - IndexNow: `public/<clave>.txt` y `npm run indexnow`.
+- **Comprobar tras publicar:** `https://mistiquetarot.com/llms.txt` y `/es/llms-full.txt` responden 200 con `X-Robots-Tag: noindex`, y el validador de datos estructurados (validator.schema.org) no da errores en `/es/` ni en una carta.
+
+### W33 · Página «Sobre Mistique» — Falta (espera a M31)
+- [ ] **Qué pasa:** ni Google ni los asistentes pueden saber quién hay detrás de Mistique ni quién escribe los significados: solo consta el titular en el aviso legal. Para temas como el tarot, saber quién firma pesa a la hora de elegir qué fuente citar.
+- **Arreglo:** con los datos de M31, una página «Sobre Mistique» en los 5 idiomas (enlazada en el pie y como `AboutPage` en el JSON-LD) y, si hay nombre, autor en los artículos (`author` de `BlogPosting`).
+
+### W34 · Más contenido y a la vista en la portada — Falta
+- [x] **Hecho el 18-12-2026.** **Qué pasaba:** el blog y los 78 significados ya estaban publicados, pero desde la portada solo se llegaba a ellos por el menú y el pie. Quien bajaba por la página no los veía, y la portada, que es la página con más autoridad, apenas les pasaba enlaces.
+- **Arreglo:**
+  - **Portada:** nueva sección «Aprende a leer las cartas» (capítulo VI, antes de las preguntas frecuentes) en los 5 idiomas: los cinco grupos de cartas con lo que cuenta cada uno, los 22 arcanos mayores uno a uno y las 4 guías más recientes del blog (solo en los idiomas con blog). `src/components/Learn.tsx`.
+  - **4 guías nuevas en español:** arcanos menores, cartas invertidas, tarot para principiantes y qué preguntar al tarot (semanas 1, 2, 7 y 4 del calendario). Lo que dicen de la app está comprobado en su código: el 28 % de cartas invertidas, la regla del sí o no al revés, los temas y plazos de la consulta y la tirada de cada tema.
+  - **Enlaces:** las 4 guías anteriores enlazan a las nuevas (texto y «Sigue leyendo»); el índice de significados explica cada grupo y enlaza a su guía.
+- **Comprobar tras publicar:** `/es/blog/` lista 8 guías, la sección se ve en `/es/#aprende` y el sitemap tiene 439 URL.
 
 ---
 
@@ -263,4 +294,6 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - **Datos estructurados:** `Blog`, `BlogPosting` y `BreadcrumbList` en el blog; `WebSite` en la portada. **Sitemap** con el blog y fechas reales (`lastmod`) en artículos y textos legales.
   - **Descripciones** de la portada recortadas a ≤ 155 caracteres en los 5 idiomas, para que Google no las corte.
   - Enlace «Blog» en el menú y el pie, solo en los idiomas con artículos.
+  - **Buscadores y asistentes con IA (W32, 17-12-2026):** ver arriba y [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §10.
+  - **Más contenido (W34, 18-12-2026):** sección «Aprende a leer las cartas» en la portada, 4 guías nuevas (el blog pasa a 8) y enlaces cruzados. Sitemap: 439 URL.
   - **Significados en el dominio principal (W25, M27):** las 395 páginas de las cartas (`/es/tarot/la-estrella/`, `/it/tarocchi/la-stella/`…) pasan de la app a la landing, con las mismas URL, los mismos textos y el arte de la app. Integradas en el diseño de la web (menú, pie, idioma), con `Article`, `BreadcrumbList`, hreflang, «Aprende más» hacia el blog (W31) y en el sitemap (435 URL). La app redirige las antiguas con un 301.
