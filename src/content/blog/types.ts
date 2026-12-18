@@ -31,8 +31,6 @@ export type PostSection = { h: string; blocks: PostBlock[] };
 export type Post = {
   slug: string;
   lang: Locale;
-  /** El mismo artículo en otros idiomas (slug), para `hreflang`. */
-  translations?: Partial<Record<Locale, string>>;
   /** Titular (H1). */
   title: string;
   /** `<title>`: hasta ~60 caracteres; el nombre de la marca se añade solo si cabe. */

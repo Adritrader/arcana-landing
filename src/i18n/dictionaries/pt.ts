@@ -179,7 +179,7 @@ const pt: Dictionary = {
   learn: {
     eyebrow: "Aprenda",
     title: "Aprenda a ler as cartas",
-    lead: "As 78 cartas explicadas uma a uma: normal e invertida, no amor, no trabalho e como resposta de sim ou não. Grátis e sem conta.",
+    lead: "Guias para aprender a ler o tarô no seu ritmo: os arcanos, as cartas invertidas, as tiragens e como fazer suas perguntas. Grátis e sem conta.",
     groups: {
       majors: "Os grandes temas da vida, do 0 ao XXI: começos, crises, amor e encerramentos.",
       bastos: "Fogo: ação, paixão, projetos e iniciativa.",
@@ -187,9 +187,7 @@ const pt: Dictionary = {
       espadas: "Ar: mente, decisões, verdade e conflito.",
       oros: "Terra: dinheiro, trabalho, corpo e o mundo material.",
     },
-    majorsTitle: "Os 22 arcanos maiores",
     all: "Ver as 78 cartas",
-    guides: "Guias do blog",
     allGuides: "Todos os guias",
   },
   faq: {

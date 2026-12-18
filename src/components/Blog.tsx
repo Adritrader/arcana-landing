@@ -153,6 +153,37 @@ export function PostCard({ post, t, heading: H = "h2" }: { post: Post; t: T; hea
   );
 }
 
+/**
+ * Titular corto de un artículo para las miniaturas: lo que va antes de los dos puntos («Tarot sí o no»), y el resto
+ * como subtítulo («Qué responde cada una de las 78 cartas»).
+ */
+export function splitTitle(title: string): [string, string] {
+  const i = title.search(/\s*:\s/);
+  if (i < 0) return [title, ""];
+  const rest = title.slice(i).replace(/^\s*:\s*/, "");
+  return [title.slice(0, i), rest.charAt(0).toLocaleUpperCase() + rest.slice(1)];
+}
+
+/** Entrada del blog en miniatura (portada): la carta del artículo, el tiempo de lectura y el titular corto. */
+export function PostMini({ post, t }: { post: Post; t: T }) {
+  const img = cardImage(post.cover);
+  const [title, sub] = splitTitle(post.title);
+  return (
+    <li className="post-mini">
+      <div className="post-mini__art" aria-hidden="true">
+        {img && <img src={img} alt="" width={300} height={530} loading="lazy" decoding="async" />}
+      </div>
+      <div className="post-mini__body">
+        <p className="post-mini__meta">{fill(t.readTime, { n: readingMinutes(post) })}</p>
+        <h3 className="post-mini__title">
+          <a href={postUrl(post.lang, post.slug)}>{title}</a>
+        </h3>
+        {sub && <p className="post-mini__sub">{sub}</p>}
+      </div>
+    </li>
+  );
+}
+
 export function Crumbs({ lang, home, items }: { lang: Locale; home: string; items: { href?: string; label: string }[] }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumb">

@@ -6,7 +6,7 @@ const post: Post = {
   title: "Tirada de tres cartas: pasado, presente y futuro (y cómo leerla)",
   metaTitle: "Tirada de tres cartas: pasado, presente y futuro",
   description:
-    "Cómo hacer y leer la tirada de tres cartas del tarot: qué significa cada posición, cómo unir las cartas en una historia, un ejemplo y variantes para el amor.",
+    "Cómo hacer y leer la tirada de tres cartas del tarot: qué significa cada posición, cómo unir las cartas en una historia, un ejemplo y sus variantes.",
   excerpt:
     "La tirada clásica para entender el arco de una situación. Qué cuenta cada posición, cómo unir tres cartas en una sola historia y los errores que conviene evitar.",
   keywords: ["tirada de tres cartas", "tarot pasado presente futuro", "tirada de tarot de 3 cartas", "cómo leer el tarot"],

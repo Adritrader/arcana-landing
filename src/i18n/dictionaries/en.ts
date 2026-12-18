@@ -179,7 +179,7 @@ const en: Dictionary = {
   learn: {
     eyebrow: "Learn",
     title: "Learn to read the cards",
-    lead: "All 78 cards explained one by one: upright and reversed, in love, at work and as a yes or no answer. Free, no account needed.",
+    lead: "Guides to learn tarot at your own pace: the arcana, reversed cards, spreads and how to ask your questions. Free, no account needed.",
     groups: {
       majors: "Life's big themes, from 0 to XXI: beginnings, crises, love and endings.",
       bastos: "Fire: action, passion, projects and drive.",
@@ -187,9 +187,7 @@ const en: Dictionary = {
       espadas: "Air: the mind, decisions, truth and conflict.",
       oros: "Earth: money, work, the body and the material world.",
     },
-    majorsTitle: "The 22 Major Arcana",
     all: "See all 78 cards",
-    guides: "From the blog",
     allGuides: "All guides",
   },
   faq: {

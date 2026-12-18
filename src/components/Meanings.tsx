@@ -1,5 +1,5 @@
 import { appUrl } from "@/config/site";
-import { postsFor, postUrl, type Post } from "@/content/blog";
+import { guide, postUrl, type GuideKey, type Post } from "@/content/blog";
 import { reversedYesNo, type YesNo } from "@/content/cards";
 import { meaningImage, meaningPath, meaningsOf, meaningsPath, SUIT_ORDER, type Meaning, type MeaningLabels } from "@/content/meanings";
 import { fill, type Dictionary } from "@/i18n";
@@ -36,9 +36,8 @@ export function meaningSummary(c: Meaning, lang: Locale, t: Dictionary): string 
 
 /** Guías del blog que amplían cada carta (solo en los idiomas con blog). */
 function relatedPosts(c: Meaning, lang: Locale): Post[] {
-  const wanted = c.major ? ["arcanos-mayores-significado", "tarot-si-o-no"] : ["arcanos-menores", "cartas-invertidas-tarot"];
-  const posts = postsFor(lang);
-  return wanted.map((s) => posts.find((p) => p.slug === s)).filter((p): p is Post => !!p);
+  const wanted: GuideKey[] = c.major ? ["majors", "yesNo"] : ["minors", "reversed"];
+  return wanted.map((k) => guide(k, lang)).filter((p): p is Post => !!p);
 }
 
 function Cta({ t, cta }: { t: Dictionary; cta: string }) {
@@ -56,8 +55,7 @@ function Cta({ t, cta }: { t: Dictionary; cta: string }) {
 const groupId = (key: string) => (key === "majors" ? "mayores" : key);
 
 /** Guía del blog que explica cada grupo de cartas (solo en los idiomas que la tienen). */
-const groupGuide = (key: string, lang: Locale) =>
-  postsFor(lang).find((p) => p.slug === (key === "majors" ? "arcanos-mayores-significado" : "arcanos-menores"));
+const groupGuide = (key: string, lang: Locale) => guide(key === "majors" ? "majors" : "minors", lang);
 
 export function MeaningsHub({ lang, t }: { lang: Locale; t: Dictionary }) {
   const data = meaningsOf(lang);

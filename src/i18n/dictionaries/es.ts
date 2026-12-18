@@ -183,7 +183,7 @@ const es = {
   learn: {
     eyebrow: "Aprende",
     title: "Aprende a leer las cartas",
-    lead: "Las 78 cartas explicadas una a una: al derecho e invertidas, en el amor, en el trabajo y como respuesta de sí o no. Gratis y sin cuenta.",
+    lead: "Guías para aprender a leer el tarot a tu ritmo: los arcanos, las cartas invertidas, las tiradas y cómo hacer tus preguntas. Gratis y sin cuenta.",
     groups: {
       majors: "Los grandes temas de la vida, del 0 al XXI: comienzos, crisis, amor y cierres.",
       bastos: "Fuego: acción, pasión, proyectos e iniciativa.",
@@ -191,9 +191,7 @@ const es = {
       espadas: "Aire: mente, decisiones, verdad y conflicto.",
       oros: "Tierra: dinero, trabajo, cuerpo y lo material.",
     },
-    majorsTitle: "Los 22 arcanos mayores",
     all: "Ver las 78 cartas",
-    guides: "Guías del blog",
     allGuides: "Todas las guías",
   },
   faq: {

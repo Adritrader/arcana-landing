@@ -1,6 +1,6 @@
 # Estrategia de SEO y contenido — Mistique Tarot
 
-Revisada el 18-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
+Revisada el 19-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
 
 **En una frase:** Mistique compite por búsquedas de tarot con contenido que explica lo que hace la app (la carta del día, las tiradas, los significados) y termina invitando a hacerlo en ella. Nada de herramientas gratis en la landing ni de artículos en masa.
 
@@ -9,14 +9,14 @@ Revisada el 18-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
 2. Validar las palabras clave de esta guía con datos reales: [M25](TAREAS-MANUALES.md#m25).
 3. ~~Decidir si los significados pasan al dominio principal~~ ✅ Hecho el 16-12-2026: ver §3.
 4. Decidir si las guías de la app (tiradas, sí o no y signos) pasan también a la web: ver §3, «Las guías de la app».
-5. Dar de alta la web en Bing y avisar por IndexNow: de Bing beben Copilot y la búsqueda de ChatGPT. [M28](TAREAS-MANUALES.md#m28) y §10.
+5. Dar de alta la web en Bing (el aviso por IndexNow ya se envió el 19-12-2026): de Bing beben Copilot y la búsqueda de ChatGPT. [M28](TAREAS-MANUALES.md#m28) y §10.
 
 ---
 
 ## 1. Dónde estamos
 
 ### Lo que ya hay
-- **Blog en español** en `/es/blog/` con 8 guías largas (de unas 1.000 a 2.000 palabras): 4 del 16-12-2026 y 4 del 18-12-2026.
+- **Blog en los 5 idiomas** (`/es/blog/`, `/en/blog/`, `/pt/blog/`, `/fr/blog/`, `/it/blog/`) con las mismas 8 guías largas (de unas 1.000 a 2.000 palabras) en cada uno: 40 artículos. En español, 4 del 16-12-2026 y 4 del 18-12-2026; las traducciones, del 19-12-2026. Cada traducción tiene su slug en su idioma (`/en/blog/yes-or-no-tarot/`, `/fr/blog/tarot-oui-non/`…), usa los nombres de las cartas y de las tiradas de la app en ese idioma (en francés e italiano, los tradicionales: Le Bateleur, La Papesse, Il Papa…) y las cinco versiones se enlazan con hreflang. Debajo, las españolas:
 
   | Artículo | Búsqueda principal | Lleva a la app |
   |---|---|---|
@@ -38,14 +38,15 @@ Revisada el 18-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
   - el sitemap incluye el blog con su fecha de actualización real;
   - enlace «Blog» en el menú y el pie (solo en los idiomas que tienen artículos).
 - **Los significados de las 78 cartas, en el dominio principal** (`/es/tarot/la-estrella/`, `/it/tarocchi/la-stella/`…): 395 páginas en 5 idiomas, con las mismas URL y los mismos textos que tenían en la app. Llevan `Article`, `BreadcrumbList` y hreflang, enlazan a las guías del blog y están en el sitemap de la web. Las URL antiguas de la app redirigen aquí con un 301.
-- **La portada enseña el contenido** (18-12-2026): la sección «Aprende a leer las cartas», antes de las preguntas frecuentes, lleva a los cinco grupos de cartas, a los 22 arcanos mayores uno por uno y a las 4 guías más recientes del blog (estas, solo en español por ahora). Está en los 5 idiomas.
+- **La portada enseña el blog** (18 y 19-12-2026): la sección «Aprende a leer las cartas», antes de las preguntas frecuentes, muestra las 8 guías en miniatura (la carta de portada, el tiempo de lectura y el titular corto) y lleva al blog y a las 78 cartas. Está en los 5 idiomas.
 - **Antes del 16-12-2026:** la portada en 5 idiomas con canonical, hreflang, `Organization`, `WebApplication` y `FAQPage`.
 - **Preparada para buscadores y asistentes con IA** (17-12-2026): `robots.txt`, frase resumen en cada carta, `llms.txt` e IndexNow. Ver §10.
 
 ### Lo que falta
 - **Google aún no conoce el sitio:** `site:mistiquetarot.com` no devolvía nada el 16-12-2026. Sin Search Console al día, todo lo demás tarda más.
 - **No hay autoridad externa:** ni redes enlazadas (`sameAs` vacío) ni enlaces de otros sitios.
-- **Solo hay blog en español.** Los otros 4 idiomas tienen portada y significados, pero no guías.
+- **Las traducciones no las ha revisado nadie nativo.** Están escritas para cada mercado (no palabra por palabra) y comprobadas contra la app, pero conviene que alguien de cada idioma las lea ([M26](TAREAS-MANUALES.md#m26)).
+- **Las búsquedas de los otros idiomas están sin validar** (§4, «En los otros idiomas»): [M25](TAREAS-MANUALES.md#m25).
 
 ### Con quién competimos (búsqueda de muestra, 16-12-2026)
 Observado con un buscador desde EE. UU.: confírmalo con Google España en Search Console cuando haya datos.
@@ -85,9 +86,9 @@ app.mistiquetarot.com/es/tiradas/…       guías que genera la app: tiradas, s�
 **Enlaces internos (reglas):**
 - **Blog → significados:** cada carta nombrada enlaza a su página. Hecho, con el prefijo `card:` en los textos.
 - **Blog → blog:** cada artículo enlaza al menos a otros dos, en el texto y en «Sigue leyendo».
-- **Significados → blog:** cada carta enlaza a dos guías en «Aprende más». Los arcanos mayores, a «Los 22 arcanos mayores» y «Tarot sí o no»; los menores, a «Los 56 arcanos menores» y «Cartas invertidas». Solo en los idiomas con blog. Hecho (W31).
+- **Significados → blog:** cada carta enlaza a dos guías en «Aprende más». Los arcanos mayores, a «Los 22 arcanos mayores» y «Tarot sí o no»; los menores, a «Los 56 arcanos menores» y «Cartas invertidas». En los 5 idiomas, cada uno con su versión de la guía. Hecho (W31).
 - **Índice de significados → blog:** bajo cada grupo, una frase que lo explica y el enlace a su guía (mayores y menores). Hecho.
-- **Portada → blog y significados:** menú, pie y la sección «Aprende a leer las cartas» antes de las preguntas frecuentes (hecho el 18-12-2026). La sección muestra las 4 guías más recientes, así que se actualiza sola al publicar.
+- **Portada → blog y significados:** menú, pie y la sección «Aprende a leer las cartas» antes de las preguntas frecuentes (hecho el 18-12-2026; en miniaturas desde el 19-12-2026). La sección muestra las 8 guías más recientes de su idioma, así que se actualiza sola al publicar.
 
 ### Los significados, en el dominio principal (W25, hecho el 16-12-2026)
 - **Por qué:** las 395 páginas de significados son las que más búsquedas pueden atraer («la estrella tarot», «el colgado invertido»…). En `app.` su autoridad se quedaba en el subdominio; en `mistiquetarot.com` suman con el blog y la portada. Se movieron antes de que Google las indexara, así que el cambio no cuesta nada.
@@ -136,9 +137,9 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 ## 5. Calendario de contenidos
 
-**Ritmo:** un artículo nuevo a la semana en español y, desde la semana 5, la traducción al inglés de los 4 primeros (uno por semana). Cada artículo se escribe sobre lo que hace la app y se comprueba contra su código antes de publicarse.
+**Ritmo:** un artículo nuevo a la semana, en los 5 idiomas a la vez (el blog ya está entero en los 5). Cada artículo se escribe sobre lo que hace la app y se comprueba contra su código antes de publicarse.
 
-**Estado (18-12-2026):** las semanas 1, 2, 4 y 7 se adelantaron y están hechas. Las 3, 5, 6, 8 y 9 esperan a la decisión sobre las guías de la app (§3). Lo siguiente que se puede escribir sin esa decisión: las semanas 10, 11 y 12 y las traducciones al inglés.
+**Estado (18-12-2026):** las semanas 1, 2, 4 y 7 se adelantaron y están hechas. Las 3, 5, 6, 8 y 9 esperan a la decisión sobre las guías de la app (§3). Lo siguiente que se puede escribir sin esa decisión: las semanas 10, 11 y 12. Las 8 guías ya están traducidas al inglés, portugués, francés e italiano (19-12-2026).
 
 | Sem. | Artículo (búsqueda principal) | Lleva a | Por qué en este orden |
 |---|---|---|---|
@@ -179,13 +180,13 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 - [ ] **Tono:** el de la app, cercano y sin dramatismo; nada de promesas.
 
 **Al publicar:**
-- [ ] El archivo va en `src/content/blog/<idioma>/<slug>.ts` y se suma a la lista de `src/content/blog/index.ts`.
+- [ ] El archivo va en `src/content/blog/<idioma>/<slug>.ts` y se suma al `index.ts` de esa carpeta (el orden de la lista es el del índice, a igual fecha).
 - [ ] `npm run build` sin errores. Revisa la página en el móvil.
 - [ ] En Search Console, *Inspección de URLs* → *Solicitar indexación*.
 - [ ] Cuando Vercel lo haya publicado: `npm run indexnow -- /es/blog/<slug>/ /es/blog/` (avisa a Bing; ver §10).
 - [ ] Si cambias algo importante más adelante, actualiza `updated`: es la fecha que lee el sitemap.
 
-**Traducciones:** el artículo traducido es un archivo nuevo en su idioma, con su propio slug. En los dos archivos, `translations` apunta al otro. El hreflang y el selector de idioma se ajustan solos. El enlace «Blog» del menú aparece en un idioma en cuanto tiene un artículo.
+**Traducciones:** cada versión es un archivo en su idioma, con su propio slug, y se apunta en `GUIDES` (`src/content/blog/index.ts`), la tabla que une las cinco versiones de cada guía. El hreflang, el selector de idioma y los enlaces desde las cartas salen de ahí. Los nombres de cartas y tiradas, los de la app en ese idioma; en francés, espacio fino antes de «: ; ? !».
 
 ---
 

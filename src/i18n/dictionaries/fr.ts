@@ -179,7 +179,7 @@ const fr: Dictionary = {
   learn: {
     eyebrow: "Apprendre",
     title: "Apprenez à lire les cartes",
-    lead: "Les 78 cartes expliquées une à une : à l’endroit et renversées, en amour, au travail et en oui ou non. Gratuit et sans compte.",
+    lead: "Des guides pour apprendre le tarot à votre rythme : les arcanes, les cartes renversées, les tirages et comment poser vos questions. Gratuit et sans compte.",
     groups: {
       majors: "Les grands thèmes de la vie, de 0 à XXI : débuts, crises, amour et fins de cycle.",
       bastos: "Feu : action, passion, projets et élan.",
@@ -187,9 +187,7 @@ const fr: Dictionary = {
       espadas: "Air : pensée, décisions, vérité et conflit.",
       oros: "Terre : argent, travail, corps et monde matériel.",
     },
-    majorsTitle: "Les 22 arcanes majeurs",
     all: "Voir les 78 cartes",
-    guides: "Guides du blog",
     allGuides: "Tous les guides",
   },
   faq: {

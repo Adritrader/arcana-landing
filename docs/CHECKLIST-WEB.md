@@ -57,6 +57,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | ✅ W32 | 🟠 | Falta | La web no está preparada para buscadores y asistentes con IA | M28 |
 | W33 | 🟡 | Falta | Página «Sobre Mistique» y quién escribe los textos | M31 |
 | ✅ W34 | 🟠 | Falta | La portada no enseña el blog ni los significados, y el blog tiene pocas guías | — |
+| ✅ W35 | 🟠 | Falta | El blog solo existe en español | — |
 
 ---
 
@@ -246,7 +247,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - **Arreglo previsto (antes de W25, en la app):** al final de cada carta, un bloque «Aprende más» con 2–3 guías. Por ejemplo: arcanos mayores → «Los 22 arcanos mayores»; todas → «Tarot sí o no»; la carta del día → «Carta del día del tarot». Solo en los idiomas con blog.
 
 ### W32 · Buscadores y asistentes con IA — Falta
-- [x] **Hecho el 17-12-2026; falta el alta en Bing y el primer aviso por IndexNow (M28).** Detalle y por qué de cada cosa en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §10. **Qué pasaba:**
+- [x] **Hecho el 17-12-2026 y publicado el 19-12-2026,** con el primer aviso por IndexNow (439 URL). Falta el alta en Bing (M28). Detalle y por qué de cada cosa en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §10. **Qué pasaba:**
   - la página de cada carta no decía en una frase qué significa y si es sí o no: había que juntarlo de varias secciones;
   - el precio mensual solo existía tras pulsar «Mensual», y los rastreadores de IA no ejecutan JavaScript;
   - fuera de la portada, el JSON-LD nombraba al autor solo con un `@id`, sin nombre;
@@ -268,10 +269,18 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 ### W34 · Más contenido y a la vista en la portada — Falta
 - [x] **Hecho el 18-12-2026.** **Qué pasaba:** el blog y los 78 significados ya estaban publicados, pero desde la portada solo se llegaba a ellos por el menú y el pie. Quien bajaba por la página no los veía, y la portada, que es la página con más autoridad, apenas les pasaba enlaces.
 - **Arreglo:**
-  - **Portada:** nueva sección «Aprende a leer las cartas» (capítulo VI, antes de las preguntas frecuentes) en los 5 idiomas: los cinco grupos de cartas con lo que cuenta cada uno, los 22 arcanos mayores uno a uno y las 4 guías más recientes del blog (solo en los idiomas con blog). `src/components/Learn.tsx`.
+  - **Portada:** nueva sección «Aprende a leer las cartas» (capítulo VI, antes de las preguntas frecuentes) en los 5 idiomas. Desde el 19-12-2026, a petición tuya, muestra las 8 guías del blog en miniatura (carta de portada, tiempo de lectura y titular corto) en lugar de los grupos de cartas y los 22 arcanos. `src/components/Learn.tsx` y `PostMini` en `Blog.tsx`.
   - **4 guías nuevas en español:** arcanos menores, cartas invertidas, tarot para principiantes y qué preguntar al tarot (semanas 1, 2, 7 y 4 del calendario). Lo que dicen de la app está comprobado en su código: el 28 % de cartas invertidas, la regla del sí o no al revés, los temas y plazos de la consulta y la tirada de cada tema.
   - **Enlaces:** las 4 guías anteriores enlazan a las nuevas (texto y «Sigue leyendo»); el índice de significados explica cada grupo y enlaza a su guía.
-- **Comprobar tras publicar:** `/es/blog/` lista 8 guías, la sección se ve en `/es/#aprende` y el sitemap tiene 439 URL.
+- **Comprobar tras publicar:** `/es/blog/` lista 8 guías y la sección se ve en `/es/#aprende`.
+
+### W35 · El blog en los 5 idiomas — Falta
+- [x] **Hecho el 19-12-2026.** **Qué pasaba:** el blog solo existía en español; en inglés, portugués, francés e italiano no había guías, ni enlace «Blog» en el menú, ni «Aprende más» en las cartas.
+- **Arreglo:**
+  - Las 8 guías traducidas a los otros 4 idiomas (32 artículos), cada una con su slug en su idioma y su búsqueda principal del mercado (§4 de [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md)). Usan los nombres de cartas, tiradas, temas y plazos de la app en cada idioma.
+  - `GUIDES` (`src/content/blog/index.ts`) une las cinco versiones de cada guía: hreflang, selector de idioma y enlaces desde las cartas (que ya no dependen de los slugs en español).
+  - Comprobado con un script: los 40 artículos tienen hreflang a las 5 versiones, ningún enlace roto y los nombres de las cartas coinciden con los de la app. Descripciones ≤ 155 caracteres.
+- **Comprobar tras publicar:** `/en/blog/`, `/pt/blog/`, `/fr/blog/` e `/it/blog/` listan 8 guías cada uno, y el sitemap tiene 475 URL.
 
 ---
 
@@ -296,4 +305,5 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - Enlace «Blog» en el menú y el pie, solo en los idiomas con artículos.
   - **Buscadores y asistentes con IA (W32, 17-12-2026):** ver arriba y [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §10.
   - **Más contenido (W34, 18-12-2026):** sección «Aprende a leer las cartas» en la portada, 4 guías nuevas (el blog pasa a 8) y enlaces cruzados. Sitemap: 439 URL.
+  - **Blog en los 5 idiomas (W35, 19-12-2026):** las 8 guías en inglés, portugués, francés e italiano (40 artículos) y la portada con las guías en miniatura. Sitemap: 475 URL.
   - **Significados en el dominio principal (W25, M27):** las 395 páginas de las cartas (`/es/tarot/la-estrella/`, `/it/tarocchi/la-stella/`…) pasan de la app a la landing, con las mismas URL, los mismos textos y el arte de la app. Integradas en el diseño de la web (menú, pie, idioma), con `Article`, `BreadcrumbList`, hreflang, «Aprende más» hacia el blog (W31) y en el sitemap (435 URL). La app redirige las antiguas con un 301.

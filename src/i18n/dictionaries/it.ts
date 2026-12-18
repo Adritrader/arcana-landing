@@ -179,7 +179,7 @@ const it: Dictionary = {
   learn: {
     eyebrow: "Impara",
     title: "Impara a leggere le carte",
-    lead: "Le 78 carte spiegate una per una: dritte e rovesciate, in amore, nel lavoro e come risposta sì o no. Gratis e senza account.",
+    lead: "Guide per imparare i tarocchi con i tuoi tempi: gli arcani, le carte rovesciate, le stese e come fare le tue domande. Gratis e senza account.",
     groups: {
       majors: "I grandi temi della vita, da 0 a XXI: inizi, crisi, amore e chiusure.",
       bastos: "Fuoco: azione, passione, progetti e iniziativa.",
@@ -187,9 +187,7 @@ const it: Dictionary = {
       espadas: "Aria: mente, decisioni, verità e conflitto.",
       oros: "Terra: denaro, lavoro, corpo e mondo materiale.",
     },
-    majorsTitle: "I 22 arcani maggiori",
     all: "Vedi le 78 carte",
-    guides: "Guide dal blog",
     allGuides: "Tutte le guide",
   },
   faq: {

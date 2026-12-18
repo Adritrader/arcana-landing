@@ -1,22 +1,41 @@
 import { locales, type Locale } from "@/i18n/config";
 import { CARDS, cardById, reversedYesNo } from "../cards";
 import type { Post, PostBlock } from "./types";
-import esArcanos from "./es/arcanos-mayores-significado";
-import esArcanosMenores from "./es/arcanos-menores";
-import esCartaDelDia from "./es/carta-del-dia-tarot";
-import esInvertidas from "./es/cartas-invertidas-tarot";
-import esPreguntas from "./es/preguntas-al-tarot";
-import esPrincipiantes from "./es/tarot-para-principiantes";
-import esSiONo from "./es/tarot-si-o-no";
-import esTresCartas from "./es/tirada-tres-cartas";
+import { posts as en } from "./en";
+import { posts as es } from "./es";
+import { posts as fr } from "./fr";
+import { posts as it } from "./it";
+import { posts as pt } from "./pt";
 
 export type { Post, PostBlock, PostSection } from "./types";
 
 /**
- * Artículos del blog. Para añadir uno: crea `content/blog/<idioma>/<slug>.ts` y súmalo aquí.
- * El orden de la lista es el del índice (a igual fecha). Ver `docs/ESTRATEGIA-SEO.md`.
+ * Artículos del blog. Para añadir uno: crea `content/blog/<idioma>/<slug>.ts`, súmalo al `index.ts` de su
+ * carpeta y, si es la traducción de otro, a `GUIDES`. Ver `docs/ESTRATEGIA-SEO.md`.
  */
-export const posts: Post[] = [esPrincipiantes, esArcanosMenores, esInvertidas, esPreguntas, esCartaDelDia, esArcanos, esTresCartas, esSiONo];
+export const posts: Post[] = [...es, ...en, ...pt, ...fr, ...it];
+
+/**
+ * Cada guía en los idiomas en que existe: une las traducciones (`hreflang`) y deja que el resto de la web enlace
+ * a una guía por su clave, sin depender del slug de cada idioma.
+ */
+export const GUIDES = {
+  daily: { es: "carta-del-dia-tarot", en: "tarot-card-of-the-day", pt: "carta-do-dia-taro", fr: "carte-du-jour-tarot", it: "carta-del-giorno-tarocchi" },
+  majors: { es: "arcanos-mayores-significado", en: "major-arcana-meanings", pt: "arcanos-maiores-significado", fr: "arcanes-majeurs-signification", it: "arcani-maggiori-significato" },
+  minors: { es: "arcanos-menores", en: "minor-arcana-meanings", pt: "arcanos-menores", fr: "arcanes-mineurs", it: "arcani-minori" },
+  threeCards: { es: "tirada-tres-cartas", en: "three-card-tarot-spread", pt: "tiragem-tres-cartas", fr: "tirage-3-cartes", it: "stesa-tre-carte" },
+  yesNo: { es: "tarot-si-o-no", en: "yes-or-no-tarot", pt: "taro-sim-ou-nao", fr: "tarot-oui-non", it: "tarocchi-si-o-no" },
+  reversed: { es: "cartas-invertidas-tarot", en: "reversed-tarot-cards", pt: "cartas-invertidas-taro", fr: "cartes-inversees-tarot", it: "carte-rovesciate-tarocchi" },
+  beginners: { es: "tarot-para-principiantes", en: "tarot-for-beginners", pt: "taro-para-iniciantes", fr: "tarot-debutant", it: "tarocchi-per-principianti" },
+  questions: { es: "preguntas-al-tarot", en: "questions-to-ask-tarot", pt: "perguntas-para-o-taro", fr: "questions-a-poser-au-tarot", it: "domande-ai-tarocchi" },
+} satisfies Record<string, Partial<Record<Locale, string>>>;
+export type GuideKey = keyof typeof GUIDES;
+
+/** La guía `key` en ese idioma, si está escrita. */
+export const guide = (key: GuideKey, lang: Locale): Post | undefined => {
+  const slug = (GUIDES[key] as Partial<Record<Locale, string>>)[lang];
+  return slug ? getPost(lang, slug) : undefined;
+};
 
 export const postsFor = (lang: Locale) =>
   posts.filter((p) => p.lang === lang).sort((a, b) => b.published.localeCompare(a.published));
@@ -30,10 +49,13 @@ export const blogLocales = locales.filter(hasBlog);
 export const blogUrl = (lang: Locale) => `/${lang}/blog/`;
 export const postUrl = (lang: Locale, slug: string) => `/${lang}/blog/${slug}/`;
 
-/** URL del mismo artículo en cada idioma en que existe (él incluido). */
+/** URL del mismo artículo en cada idioma en que existe (él incluido), según `GUIDES`. */
 export function postLanguages(p: Post): Partial<Record<Locale, string>> {
   const out: Partial<Record<Locale, string>> = { [p.lang]: postUrl(p.lang, p.slug) };
-  for (const [l, slug] of Object.entries(p.translations ?? {}) as [Locale, string][]) {
+  const group = Object.values(GUIDES).find((g) => (g as Partial<Record<Locale, string>>)[p.lang] === p.slug) as
+    | Partial<Record<Locale, string>>
+    | undefined;
+  for (const [l, slug] of Object.entries(group ?? {}) as [Locale, string][]) {
     if (getPost(l, slug)) out[l] = postUrl(l, slug);
   }
   return out;
