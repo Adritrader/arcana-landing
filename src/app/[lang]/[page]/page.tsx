@@ -79,7 +79,7 @@ export default async function SubPage({ params }: Props) {
     <>
       <a className="skip" href="#main">{t.a11y.skip}</a>
       <Starfield />
-      <Header lang={lang} t={t} alternates={alternates} />
+      <Header lang={lang} t={t} alternates={alternates} from={{ lang, page: "legal" }} />
       <main id="main" className="container page">
         {isLegal(key) ? (
           <LegalDoc doc={legalContent[lang][key]} page={key} lang={lang} t={t} />

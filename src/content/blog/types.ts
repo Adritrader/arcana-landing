@@ -6,7 +6,7 @@ import type { Suit } from "../cards.generated";
  * - `[texto](destino)` es un enlace. Además de URL y `@terms`…, admite:
  *   `card:m17` → página de significado de esa carta (en la app web, en el idioma actual);
  *   `blog:slug` → otro artículo del blog en el mismo idioma;
- *   `app:cta` → la app web, con `utm_content=cta` para medir el clic.
+ *   `app:<location>` → la app web (`utm_medium=<location>`, p. ej. `app:blog`) y evento `cta_click`.
  * - `**texto**` va en negrita.
  */
 export type PostBlock =
@@ -19,7 +19,7 @@ export type PostBlock =
   | { table: string[][] }
   /** Recuadro destacado (resumen). */
   | { note: string[] }
-  /** Llamada a la app: título y texto propios; el botón lleva `data-cta="blog_<slug>"`. */
+  /** Llamada a la app: título y texto propios; el botón lleva `utm_medium=blog` y `utm_term=<slug>`. */
   | { cta: { title: string; text: string; button: string } }
   /** Cartas con su número, palabras clave (de la app), un texto propio y enlace a su significado. */
   | { cards: [id: string, text: string][] }

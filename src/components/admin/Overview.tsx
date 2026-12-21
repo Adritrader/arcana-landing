@@ -58,7 +58,7 @@ export function Overview() {
       </div>
       <p className="adm-mute adm-small">
         «Mistique+ activos» cuenta los perfiles con <code>premium.active</code>; una suscripción caducada sigue contando hasta que
-        llegue el siguiente webhook. La actividad diaria y los embudos están en PostHog / GA4.
+        llegue el siguiente webhook. La actividad diaria, la retención y los embudos están en <a href="#metricas">Métricas</a>.
       </p>
     </section>
   );

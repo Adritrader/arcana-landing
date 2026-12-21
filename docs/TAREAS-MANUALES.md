@@ -13,14 +13,16 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | 1 | ✅ [M1](#m1) Dominio principal en Vercel | 5 min | Arregla canonical, hreflang y sitemap sin tocar código |
 | 2 | ✅ [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
 | 3 | [M3](#m3) Regla de Firestore de la newsletter | 10 min | Sin ella las altas fallan |
-| 4 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
-| 5 | ✅ [M5](#m5) Precios en Stripe: 5,99 €/mes y 39,99 €/año (✅ [M6](#m6) moneda: euros) | 10 min | La landing ya enseña esos importes y la app aún cobra otros |
-| 6 | ✅ [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
-| 7 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
-| 8 | [M9](#m9) Search Console: reenviar el sitemap e indexar el blog y los significados | 15 min | Sin esto, Google tarda mucho más en encontrar el blog y los significados |
-| 9 | [M28](#m28) Bing Webmaster Tools (IndexNow ya enviado) | 5 min | De Bing beben Copilot y la búsqueda de ChatGPT: sin él, esos asistentes no encuentran la web |
-| 10 | ✅ [M27](#m27) Decidir dónde viven los significados | Decisión | Hecho: ya están en `mistiquetarot.com/xx/tarot/` |
-| 11 | El resto | — | Por secciones, abajo |
+| 4 | [M32](#m32) Configurar GTM para la landing y la app | 30 min | Desde el 21-12-2026 la landing usa el contenedor de la app: hasta configurarlo, GA4 no recibe nada de la landing |
+| 5 | [M33](#m33) Desplegar las métricas de la app y rellenar 30 días | 15 min | Sin ellas, la pestaña «Métricas» de `/admin/` está vacía |
+| 6 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
+| 7 | ✅ [M5](#m5) Precios en Stripe: 5,99 €/mes y 39,99 €/año (✅ [M6](#m6) moneda: euros) | 10 min | La landing ya enseña esos importes y la app aún cobra otros |
+| 8 | ✅ [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
+| 9 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
+| 10 | [M9](#m9) Search Console: reenviar el sitemap e indexar el blog y los significados | 15 min | Sin esto, Google tarda mucho más en encontrar el blog y los significados |
+| 11 | [M28](#m28) Bing Webmaster Tools (IndexNow ya enviado) | 5 min | De Bing beben Copilot y la búsqueda de ChatGPT: sin él, esos asistentes no encuentran la web |
+| 12 | ✅ [M27](#m27) Decidir dónde viven los significados | Decisión | Hecho: ya están en `mistiquetarot.com/xx/tarot/` |
+| 13 | El resto | — | Por secciones, abajo |
 
 ---
 
@@ -83,23 +85,44 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 
 ### M7
 - [ ] **Desactivar la recogida automática de datos del usuario.**
-  - **Situación:** el contenedor publicado (`GTM-WBM7DNJF`, versión 1) ya lleva la etiqueta de Google `G-VMMVTSE5LY` con medición mejorada, y además la **recogida automática de datos proporcionados por el usuario**. Esa función busca emails y teléfonos en los formularios, y la landing tiene dos (newsletter y contacto). La política de privacidad no la menciona.
-  - **Dónde:** GA4 → *Administrar → Recogida y modificación de datos → Recogida de datos*. Desactiva *Recogida de datos proporcionados por el usuario* y la detección automática en la configuración de la etiqueta de Google.
+  - **Situación:** el contenedor antiguo de la landing (`GTM-WBM7DNJF`) llevaba la etiqueta de Google `G-VMMVTSE5LY` con la **recogida automática de datos proporcionados por el usuario**. Esa función busca emails y teléfonos en los formularios, y la landing tiene dos (newsletter y contacto). La política de privacidad no la menciona. Desde el 21-12-2026 la landing mide en la propiedad de la app (`G-R5MT3ZVNES`, [M32](#m32)): comprueba allí el mismo ajuste.
+  - **Dónde:** GA4 (propiedad de `G-R5MT3ZVNES`) → *Administrar → Recogida y modificación de datos → Recogida de datos*. Desactiva *Recogida de datos proporcionados por el usuario* y la detección automática en la configuración de la etiqueta de Google.
 
 ### M8
-- [ ] **Configurar los eventos y el consentimiento en GTM.**
-  - **Situación (comprobado en producción el 16-12-2026):** GA4 ya recibe las visitas (`page_view`) y el scroll (medición mejorada). Pero los eventos propios de la landing (`landing_cta_click` con qué botón, `landing_section_view` con qué sección, `landing_faq_open`, `newsletter_signup`…) se quedan en el `dataLayer`. El contenedor publicado (versión 1) solo tiene la etiqueta de Google, sin ninguna etiqueta de evento que los reenvíe. Con el paso 1 empiezan a llegar.
-  1. **Etiqueta de eventos:** crea una etiqueta *GA4 Event*.
-     - Activador: *Evento personalizado*, nombre `landing_.*|newsletter_signup|contact_mailto`, con regex activado.
-     - Nombre del evento: `{{Event}}`.
-     - Parámetros: variables de capa de datos `cta`, `plan`, `section`, `lang`, `platform`.
-  2. **Eventos clave en GA4:** `landing_cta_click` y `newsletter_signup`.
-  3. **Consentimiento:** decide el modo.
-     - **Básico (más prudente):** en las etiquetas de Google, *Configuración avanzada → Configuración de consentimiento → Requerir `analytics_storage`*. Sin aceptar no se envía nada.
-     - **Avanzado:** envía pings sin cookies. Coméntalo con el abogado.
-  4. **Prueba:** con *Vista previa* (Tag Assistant), al rechazar no debe salir ningún hit de GA4 con cookies y al aceptar sí.
-  5. **Publica** el contenedor.
-  6. **Ajustes de GA4:** retención de datos a 14 meses y vincular Search Console.
+- [x] ~~Configurar los eventos y el consentimiento en GTM.~~ Sustituida el 21-12-2026 por [M32](#m32): la landing ya no usa su contenedor (`GTM-WBM7DNJF`) ni su propiedad de GA4 (`G-VMMVTSE5LY`), sino los de la app. Lo que queda de aquí (retención de datos a 14 meses y vincular Search Console) está en el paso 5 de M32.
+
+### M32
+- [ ] **Configurar el contenedor de GTM para la landing y la app** (`GTM-TLF8XKCL`, en [tagmanager.google.com](https://tagmanager.google.com)). Lo pide el repo de la app (`docs/landing-analitica.md` §5); detalles de la landing en el README («Analítica»).
+  - **Situación (21-12-2026):** la landing carga ya el contenedor de la app, solo con permiso de analítica, y deja en el `dataLayer` `site: 'landing'` y sus eventos. La app pone `site: 'app'` y envía a GA4 por su cuenta (Firebase Analytics), no por GTM. **Hasta que hagas esto, GA4 no recibe nada de la landing**: mejor antes de publicar el cambio o justo después.
+  - **Antes:** Vercel → *Settings → Environment Variables*. Si existe `NEXT_PUBLIC_GTM_ID` con el contenedor antiguo, bórrala (el código ya trae `GTM-TLF8XKCL`) y vuelve a desplegar.
+  1. **Variables:** *Variables → Variables definidas por el usuario → Nueva → Variable de capa de datos* (versión 2), una por nombre: `site`, `user_id`, `lang`, `premium`, `display`, `location`, `label`, `plan`, `faq_id`, `card`, `card_id`, `spread`, `reason`, `product`, `value`, `currency`, `trial`, `method`, `step`, `intents`, `experience`, `heard_from`, `screen_name`, `page_path`. En *Variables integradas*, activa *Event*, *Page Hostname* y *Page Path*.
+  2. **Activadores:**
+
+     | Nombre | Tipo | Condición |
+     | --- | --- | --- |
+     | Landing · Inicio | Inicialización | `site` es igual a `landing` |
+     | Landing · Eventos | Evento personalizado, nombre `^(cta_click\|plan_select\|lang_switch\|faq_open\|card_page_view\|newsletter_signup\|contact_mailto)$` (usar regex) | `site` es igual a `landing` |
+     | App · Conversiones | Evento personalizado, nombre `^(sign_up\|onboarding_complete\|purchase_start\|purchase_success)$` (usar regex) | `site` es igual a `app` |
+     | App · Pantalla | Evento personalizado, nombre `screen_view` | `site` es igual a `app` |
+
+  3. **Etiquetas de GA4 (solo la landing):**
+     - *Etiqueta de Google*, ID `G-R5MT3ZVNES`, activador **Landing · Inicio**. **Nunca** *All Pages* a secas: en la app también se dispararía y cada página contaría dos veces.
+     - *Google Analytics: evento GA4*, nombre `{{Event}}`, parámetros `location`, `label`, `plan`, `faq_id`, `card` y `lang` (cada uno con su variable), activador **Landing · Eventos**.
+     - En las dos: *Configuración avanzada → Configuración de consentimiento → Requerir consentimiento adicional* → `analytics_storage`. Así, si alguien retira el permiso sin recargar la página, no sale nada más.
+     - **Ninguna etiqueta de GA4 con activadores de la app.** Sus eventos ya llegan a GA4.
+  4. **Anuncios, solo si haces campañas.** Con el activador **App · Conversiones** y una tabla de consulta sobre `{{Event}}`: `sign_up` → `CompleteRegistration` (Meta y TikTok) o la conversión «Registro» (Google Ads); `purchase_start` → `InitiateCheckout`; `purchase_success` → `Subscribe` (o `StartTrial` si `trial` es `true`) en Meta, `CompletePayment` en TikTok y la conversión «Compra» en Google Ads, con `{{value}}` y `{{currency}}`. Cada etiqueta de anuncios exige consentimiento: *Requerir consentimiento adicional* → `ad_storage` (y `ad_user_data` en las de Google). Activa también *Administrador → Configuración del contenedor → Habilitar la vista general del consentimiento*.
+     - **Avísame antes de activar cualquier plataforma de anuncios:** las políticas de privacidad y de cookies dicen hoy que no usamos ninguna, y hay que nombrarla con sus cookies (`_fbp`, `_ttp`, `_gcl_au`…) en los 5 idiomas.
+     - `purchase_success` lleva el precio del plan, no lo cobrado: vale para optimizar campañas; los ingresos reales están en Stripe.
+  5. **GA4** ([analytics.google.com](https://analytics.google.com), propiedad de `G-R5MT3ZVNES`):
+     - *Administrar → Flujos de datos → (la web) → Configurar los ajustes de la etiqueta → Mostrar más → Lista de referencias no deseadas*: añade `mistiquetarot.com`, `checkout.stripe.com` y `billing.stripe.com`. Si no, pasar de la landing a la app o volver de Stripe abre una visita nueva atribuida a la landing o a Stripe. No hace falta medición entre dominios: las dos webs comparten dominio raíz.
+     - *Eventos clave*: `plan_select`, `cta_click` y `newsletter_signup`.
+     - Retención de datos a 14 meses y vincular Search Console. Y aquí también [M7](#m7) y [M29](#m29).
+  6. **Probar** con *Vista previa*: la landing (`https://mistiquetarot.com`) y, en otra pestaña, la app (`https://app.mistiquetarot.com`). Acepta las cookies en las dos.
+     - Landing: la etiqueta de Google se dispara en *Inicialización*; al pulsar el botón del hero sale `cta_click` con `location: hero`.
+     - App: al entrar sale `user_identified`; al descubrir la carta, `daily_reveal`. La etiqueta de GA4 **no** se dispara.
+     - Rechaza las cookies en la landing (o en una ventana privada): GTM no se carga.
+  7. *Enviar → Publicar*, con un nombre de versión que diga qué cambió.
+  - **Después:** el contenedor `GTM-WBM7DNJF` y la propiedad `G-VMMVTSE5LY` dejan de recibir datos. La propiedad guarda el histórico de la landing hasta el 21-12-2026 (consérvala si lo quieres); el contenedor se puede archivar.
 
 ### M9
 - [ ] **Configurar Search Console.**
@@ -140,7 +163,8 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
     - desistimiento y prueba gratis (M12)
     - edad mínima
     - transferencias internacionales (Google, Stripe, Vercel, PostHog)
-    - modo de consentimiento de GA4 (M8)
+    - modo de consentimiento de GA4 (M32)
+    - lo añadido el 21-12-2026 a privacidad y cookies (W36): registro de actividad de la app, preguntas de la bienvenida (con su base legal), fecha de nacimiento en la cuenta, Google Tag Manager, publicidad y almacenamiento de sesión
     - newsletter (M16)
   - **Después:** actualiza `legalUpdated` en `src/config/site.ts`.
 
@@ -173,9 +197,15 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese repo si me lo pides.
 
 ### M17
-- [ ] **Respetar la cookie `mistique_consent`.**
-  - **Qué:** la app debe leer la cookie (compartida en `.mistiquetarot.com`, formato `{"v":1,"a":analítica,"m":publicidad}`) y no arrancar GA4 ni PostHog hasta que haya `a: true`.
-  - **Por qué:** la política de cookies de la landing ya lo promete.
+- [x] **Respetar la cookie `mistique_consent`.** ✅ Hecho en la app (`src/services/consent.ts`, comprobado el 21-12-2026): la lee y la escribe con el mismo formato y versión, y no mide nada sin `a: true`.
+  - Si cambias `CONSENT_VERSION` en la landing (`src/lib/consent.ts`), cambia también `VERSION` en la app, o volverá a preguntar.
+
+### M33
+- [ ] **Desplegar las métricas de la app y rellenar los 30 días anteriores** (→ W36).
+  - **Situación (21-12-2026):** en el repo de la app, el cálculo de métricas (`functions/src/metrics.ts`, `shared/metrics.ts`), el registro de actividad y sus reglas e índices estaban sin commit. La pestaña «Métricas» de `/admin/` lee lo que escriben.
+  1. En la app: súbelo y `npm run deploy:backend` (reglas, índices y las funciones `computeMetrics` y `refreshMetrics`). Pon tu email en `ADMIN_EMAILS` de las functions.
+  2. En `/admin/#metricas` → «Rellenar días…», del día 30 antes a ayer → *Calcular*. Con lo que el servidor ya guardaba salen usuarios activos, cuentas nuevas, activación y retención; sesiones, pantallas y embudo empiezan el día del despliegue.
+  - **Hecho cuando:** la pestaña enseña las cifras de ayer y, a la mañana siguiente, un día más sin tocar nada.
 
 ### M18
 - [ ] **Avisarme si cambias `recomputePremium`** (`functions/src/entitlements.ts`). El panel `/admin/` tiene una copia que debe dar exactamente el mismo resultado.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ogImage, site } from "@/config/site";
+import { ogImage, site, type AppFrom } from "@/config/site";
 import { getMeaning, meaningImage, meaningLanguages, meaningPath, meaningsOf, meaningsPath, meaningsSegment } from "@/content/meanings";
 import { fill, getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
@@ -34,18 +34,20 @@ function languagesFor(paths: Record<Locale, string>): Record<string, string> {
   return out;
 }
 
-function Shell({ lang, paths, children, jsonLd }: { lang: Locale; paths: LangPaths; children: React.ReactNode; jsonLd: string }) {
+/** `card`: slug de la carta, en su ficha (evento `card_page_view` y `utm_term` de los enlaces a la app). */
+function Shell({ lang, paths, card, children, jsonLd }: { lang: Locale; paths: LangPaths; card?: string; children: React.ReactNode; jsonLd: string }) {
+  const from: AppFrom = card ? { lang, page: "card_page", term: card } : { lang, page: "card_index" };
   const t = getDictionary(lang);
   return (
     <>
       <a className="skip" href="#main">{t.a11y.skip}</a>
       <Starfield />
-      <Header lang={lang} t={t} alternates={paths} />
+      <Header lang={lang} t={t} alternates={paths} from={from} />
       <main id="main" className="container page">
         {children}
       </main>
       <Footer lang={lang} t={t} alternates={paths} />
-      <Analytics lang={lang} />
+      <Analytics lang={lang} card={card} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
     </>
   );
@@ -183,7 +185,7 @@ export async function CardRoute({ params }: CardProps) {
     },
   ]);
   return (
-    <Shell lang={lang} paths={meaningLanguages(c.id)} jsonLd={json}>
+    <Shell lang={lang} paths={meaningLanguages(c.id)} card={c.slug} jsonLd={json}>
       <MeaningPage card={c} lang={lang} t={t} />
     </Shell>
   );

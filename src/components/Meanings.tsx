@@ -1,4 +1,4 @@
-import { appUrl } from "@/config/site";
+import { appUrl, type AppFrom } from "@/config/site";
 import { guide, postUrl, type GuideKey, type Post } from "@/content/blog";
 import { reversedYesNo, type YesNo } from "@/content/cards";
 import { meaningImage, meaningPath, meaningsOf, meaningsPath, SUIT_ORDER, type Meaning, type MeaningLabels } from "@/content/meanings";
@@ -40,12 +40,12 @@ function relatedPosts(c: Meaning, lang: Locale): Post[] {
   return wanted.map((k) => guide(k, lang)).filter((p): p is Post => !!p);
 }
 
-function Cta({ t, cta }: { t: Dictionary; cta: string }) {
+function Cta({ t, from }: { t: Dictionary; from: AppFrom & { page: "card_page" | "card_index" } }) {
   return (
     <aside className="post__cta">
       <p className="post__cta-title">{t.meanings.ctaTitle}</p>
       <p>{t.meanings.ctaBody}</p>
-      <a className="btn btn--gold btn--aura" href={appUrl(cta)} data-cta={cta}>
+      <a className="btn btn--gold btn--aura" href={appUrl(from.page, from)} data-cta={from.page}>
         {t.meanings.ctaButton}
       </a>
     </aside>
@@ -103,7 +103,7 @@ export function MeaningsHub({ lang, t }: { lang: Locale; t: Dictionary }) {
           </ul>
         </section>
       ))}
-      <Cta t={t} cta="meanings" />
+      <Cta t={t} from={{ lang, page: "card_index" }} />
     </div>
   );
 }
@@ -203,7 +203,7 @@ export function MeaningPage({ card: c, lang, t }: { card: Meaning; lang: Locale;
             </nav>
           )}
 
-          <Cta t={t} cta={`meaning_${c.id}`} />
+          <Cta t={t} from={{ lang, page: "card_page", term: c.slug }} />
 
           <nav className="meaning__pager" aria-label={`${t.meanings.prev} / ${t.meanings.next}`}>
             <a href={meaningPath(lang, prev.slug)} rel="prev">

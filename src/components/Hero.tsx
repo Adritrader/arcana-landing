@@ -2,6 +2,7 @@
 import { majorCard } from "@/config/content";
 import { appUrl, webAppHost } from "@/config/site";
 import { fill, type Dictionary } from "@/i18n";
+import type { Locale } from "@/i18n/config";
 import { Astrolabe } from "./Astrolabe";
 import { CardArt, CardBack } from "./CardArt";
 import { FlipOnView } from "./FlipOnView";
@@ -38,7 +39,7 @@ function Title({ text }: { text: string }) {
   );
 }
 
-export function Hero({ t }: { t: Dictionary }) {
+export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
   const h = t.hero;
   return (
     <section className="hero" data-section="hero" aria-labelledby="hero-title">
@@ -55,7 +56,7 @@ export function Hero({ t }: { t: Dictionary }) {
           <p className="hero__subtitle">{h.subtitle}</p>
 
           <div className="hero__ctas">
-            <a className="btn btn--gold btn--lg btn--aura" href={appUrl("hero")} data-cta="hero">
+            <a className="btn btn--gold btn--lg btn--aura" href={appUrl("hero", { lang, page: "home" })} data-cta="hero">
               {h.cta} <Icon name="arrow" size={18} />
             </a>
             <p className="hero__cta-note">

@@ -29,7 +29,7 @@ Revisada el 19-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
 | [Tarot para principiantes: cómo empezar a leer las cartas](https://mistiquetarot.com/es/blog/tarot-para-principiantes/) | tarot para principiantes | Carta del día y diario |
 | [Qué preguntar al tarot](https://mistiquetarot.com/es/blog/preguntas-al-tarot/) | qué preguntar al tarot | Consultas por tema |
 
-- Cada artículo enlaza a la página de significado de cada carta que nombra y a otros artículos. Termina con una invitación a la app, medida con `utm_content=blog_<slug>`.
+- Cada artículo enlaza a la página de significado de cada carta que nombra y a otros artículos. Termina con una invitación a la app, medida con `utm_campaign=blog` y `utm_term=<slug>` (y el evento `cta_click` con `location = blog`).
 - **Datos que salen de la app, no copiados a mano:** los nombres de las 78 cartas, sus palabras clave y su respuesta de sí/no. `npm run sync:cards` los trae del repo de la app. Así el blog no puede contradecir a la app.
 - **Técnico:**
   - títulos ≤ 60 caracteres y descripciones ≤ 155 (las de la portada se recortaron para que Google no las corte);
@@ -220,10 +220,10 @@ Ya está bien y no hay que tocarlo: export estático (rápido), URL limpias con 
 - Páginas indexadas frente a enviadas, por sitemap.
 - CTR por página: un CTR bajo con buena posición indica que el título o la descripción no convencen, y se reescriben.
 
-**GA4 (desde M8):**
+**GA4 (desde M32):**
 - Visitas que entran por `/es/blog/*`.
-- `landing_cta_click` con `cta = blog_<slug>`: qué artículo manda más gente a la app.
-- En la app: altas que llegan con `utm_content=blog_*`.
+- `cta_click` con `location = blog`, por página: qué artículo manda más gente a la app. Desde las cartas, `location = card_page`.
+- En la app: cuentas nuevas que llegan con `utm_campaign=blog` (`utm_term` dice el artículo). El panel `/admin/#metricas` las cuenta por procedencia.
 
 **Revisión mensual (30 minutos):**
 1. En Search Console, las búsquedas con impresiones pero sin clics. ¿Hay que ampliar o retitular algún artículo?

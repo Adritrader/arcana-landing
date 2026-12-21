@@ -24,7 +24,7 @@ export function Faq({ t }: { t: Dictionary }) {
               key={item.id}
               className="faq__item"
               onToggle={(e) => {
-                if ((e.currentTarget as HTMLDetailsElement).open) track("landing_faq_open", { id: item.id });
+                if ((e.currentTarget as HTMLDetailsElement).open) track("faq_open", { faq_id: item.id });
               }}
             >
               <summary>

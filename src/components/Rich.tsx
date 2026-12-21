@@ -1,4 +1,4 @@
-import { appUrl, site, webAppHost } from "@/config/site";
+import { appUrl, site, webAppHost, type AppFrom, type CtaLocation } from "@/config/site";
 import { postUrl } from "@/content/blog";
 import { cardUrl } from "@/content/cards";
 import type { Locale } from "@/i18n/config";
@@ -15,23 +15,24 @@ const tokens: Record<string, string> = {
 /** Sustituye `{brand}`, `{email}`… por los datos de `config/site.ts`. */
 export const fillTokens = (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => tokens[k] ?? m);
 
-export function resolveHref(href: string, lang: Locale): string {
+/** `from`: la página donde está el enlace, para los `utm_*` de los enlaces a la app (por defecto, una página legal). */
+export function resolveHref(href: string, lang: Locale, from: AppFrom = { lang, page: "legal" }): string {
   if (href.startsWith("@")) {
     const key = href.slice(1) as PageKey;
     if (pageKeys.includes(key)) return pageUrl(key, lang);
   }
   if (href.startsWith("card:")) return cardUrl(href.slice(5), lang);
   if (href.startsWith("blog:")) return postUrl(lang, href.slice(5));
-  if (href.startsWith("app:")) return appUrl(href.slice(4));
+  if (href.startsWith("app:")) return appUrl(href.slice(4) as CtaLocation, from);
   return href;
 }
 
 /**
  * Texto con marcado mínimo: `[texto](destino)` y `**negrita**` (formato de `content/legal` y `content/blog`).
- * Destinos especiales: `@terms`…, `card:<id>`, `blog:<slug>` y `app:<cta>` (ver `content/blog/types.ts`).
+ * Destinos especiales: `@terms`…, `card:<id>`, `blog:<slug>` y `app:<location>` (ver `content/blog/types.ts`).
  * Los enlaces a otros sitios se abren en otra pestaña.
  */
-export function Rich({ text, lang }: { text: string; lang: Locale }) {
+export function Rich({ text, lang, from }: { text: string; lang: Locale; from?: AppFrom }) {
   const s = fillTokens(text);
   const out: React.ReactNode[] = [];
   const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
@@ -42,7 +43,7 @@ export function Rich({ text, lang }: { text: string; lang: Locale }) {
     if (m[3] !== undefined) {
       out.push(<strong key={m.index}>{m[3]}</strong>);
     } else {
-      const href = resolveHref(m[2], lang);
+      const href = resolveHref(m[2], lang, from);
       // Las páginas de significados y la app son de la casa: se abren en la misma pestaña.
       const external = /^https?:\/\//.test(href) && !href.startsWith(site.webAppUrl) && !href.startsWith(site.url);
       const cta = m[2].startsWith("app:") ? { "data-cta": m[2].slice(4) } : {};

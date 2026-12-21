@@ -45,7 +45,7 @@ export function LangMenu({
     try {
       localStorage.setItem("mistique_lang", to);
     } catch {}
-    track("landing_lang_change", { from: current, to });
+    track("lang_switch", { from: current, to });
   };
 
   const items = locales.map((l) => (

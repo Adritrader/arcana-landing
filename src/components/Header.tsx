@@ -1,12 +1,15 @@
-import { appUrl, meaningsUrl } from "@/config/site";
+import { appUrl, meaningsUrl, type AppFrom } from "@/config/site";
 import { blogUrl, hasBlog } from "@/content/blog";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { LangMenu, type LangPaths } from "./LangMenu";
 import { Brand } from "./Logo";
 
-/** `alternates`: la misma página en cada idioma (por defecto, la portada). */
-export function Header({ lang, t, alternates }: { lang: Locale; t: Dictionary; alternates?: LangPaths }) {
+/**
+ * `alternates`: la misma página en cada idioma (por defecto, la portada).
+ * `from`: qué página es, para los `utm_*` del botón de la app (por defecto, la portada).
+ */
+export function Header({ lang, t, alternates, from }: { lang: Locale; t: Dictionary; alternates?: LangPaths; from?: AppFrom }) {
   const home = `/${lang}/`;
   const links = [
     { href: `${home}#ritual`, label: t.nav.ritual },
@@ -31,7 +34,7 @@ export function Header({ lang, t, alternates }: { lang: Locale; t: Dictionary; a
         </nav>
         <div className="topbar__actions">
           <LangMenu current={lang} label={t.a11y.language} paths={alternates} />
-          <a className="btn btn--gold btn--sm" href={appUrl("nav")} data-cta="nav">
+          <a className="btn btn--gold btn--sm" href={appUrl("nav", from ?? { lang, page: "home" })} data-cta="nav">
             {t.nav.open}
           </a>
         </div>

@@ -5,9 +5,11 @@ import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type 
 import { collection, getDocs, limit, query } from "firebase/firestore";
 import { Logo } from "@/components/Logo";
 import { auth, db } from "@/lib/firebase";
+import { Activity } from "./Activity";
 import { AuditLog } from "./AuditLog";
 import { Feedback } from "./Feedback";
 import { Gate } from "./Gate";
+import { Metrics } from "./metrics/Metrics";
 import { Newsletter } from "./Newsletter";
 import { Overview } from "./Overview";
 import { Users } from "./Users";
@@ -15,7 +17,9 @@ import { errorText } from "./format";
 
 const TABS = [
   { id: "resumen", label: "Resumen" },
+  { id: "metricas", label: "Métricas" },
   { id: "usuarios", label: "Usuarios" },
+  { id: "actividad", label: "Actividad" },
   { id: "opiniones", label: "Opiniones" },
   { id: "newsletter", label: "Newsletter" },
   { id: "registro", label: "Registro" },
@@ -126,7 +130,9 @@ export function AdminApp() {
       </header>
       <main className="adm-main">
         {tab === "resumen" && <Overview />}
+        {tab === "metricas" && <Metrics />}
         {tab === "usuarios" && <Users />}
+        {tab === "actividad" && <Activity />}
         {tab === "opiniones" && <Feedback />}
         {tab === "newsletter" && <Newsletter />}
         {tab === "registro" && <AuditLog />}

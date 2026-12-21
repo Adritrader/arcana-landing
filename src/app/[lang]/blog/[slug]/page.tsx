@@ -108,7 +108,7 @@ export default async function PostPage({ params }: Props) {
     <>
       <a className="skip" href="#main">{t.a11y.skip}</a>
       <Starfield />
-      <Header lang={post.lang} t={t} alternates={paths} />
+      <Header lang={post.lang} t={t} alternates={paths} from={{ lang: post.lang, page: "blog", term: post.slug }} />
       <main id="main" className="container page">
         <BlogPost post={post} t={t} />
       </main>

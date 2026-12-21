@@ -58,6 +58,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | W33 | 🟡 | Falta | Página «Sobre Mistique» y quién escribe los textos | M31 |
 | ✅ W34 | 🟠 | Falta | La portada no enseña el blog ni los significados, y el blog tiene pocas guías | — |
 | ✅ W35 | 🟠 | Falta | El blog solo existe en español | — |
+| ✅ W36 | 🟠 | Falta | Analítica compartida con la app y panel de métricas en `/admin/` | M32, M33 |
 
 ---
 
@@ -222,7 +223,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - **Arreglo, una de dos:**
   - **En la app (mejor conversión):** enseñar la primera carta del día sin cuenta y pedir el registro para guardarla (racha, diario).
   - **En la landing (5 minutos):** que el botón lo diga, p. ej. «Crea tu cuenta gratis y saca tu carta».
-- Medirlo antes y después con M8 (`landing_cta_click` → altas en la app).
+- Medirlo antes y después con M32 (`cta_click` → altas en la app).
 - **Estado (16-12-2026): hecho en la app y unido a su `main` (commit `54b9170`), sin subir a GitHub ni publicar.** En la pantalla de entrar, quien no tiene cuenta descubre su carta de hoy: nombre, palabras clave y significado. Al crear la cuenta, esa misma carta queda guardada en Hoy (racha 1). Probado de punta a punta en modo demo, en móvil y en PC.
 - **Para publicarlo, en este orden:**
   1. Desplegar las funciones desde ese `main` (`npm run deploy:backend`). Si la web sale antes, la carta guardada al registrarse sería otra.
@@ -281,6 +282,17 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - `GUIDES` (`src/content/blog/index.ts`) une las cinco versiones de cada guía: hreflang, selector de idioma y enlaces desde las cartas (que ya no dependen de los slugs en español).
   - Comprobado con un script: los 40 artículos tienen hreflang a las 5 versiones, ningún enlace roto y los nombres de las cartas coinciden con los de la app. Descripciones ≤ 155 caracteres.
 - **Comprobar tras publicar:** `/en/blog/`, `/pt/blog/`, `/fr/blog/` e `/it/blog/` listan 8 guías cada uno, y el sitemap tiene 475 URL.
+
+### W36 · Analítica compartida con la app y panel de métricas — Falta
+- [x] **Hecho el 21-12-2026**, a partir de `docs/landing-analitica.md` del repo de la app. **Qué pasaba:** la landing y la app medían por separado (dos contenedores de GTM, dos propiedades de GA4), los eventos de la landing no tenían la forma de los de la app, los enlaces a la app no decían de qué página salían y el panel no tenía métricas de producto.
+- **Arreglo:**
+  - **GTM** (`GTM-TLF8XKCL`, el de la app) solo se carga con permiso de analítica, con `site: 'landing'` y el modo de consentimiento fijado antes (`components/GoogleTagManager.tsx`, `lib/consent.ts`).
+  - **Eventos** con la forma de la app (`lib/analytics.ts`): `cta_click`, `plan_select`, `lang_switch`, `faq_open` y `card_page_view`. Fuera `landing_view` y `landing_section_view`: las vistas y el desplazamiento los mide GA4.
+  - **Enlaces a la app** con `utm_medium=<botón>`, `utm_campaign=<página>`, `utm_content=<idioma>` y `utm_term=<artículo o carta>`; los `utm_*` de una campaña pasan a la app tal cual.
+  - **Panel:** pestañas «Métricas» (`metricsDaily`: cifras, usuarios activos, activación, cohortes, embudo, paywall, uso, procedencia, bienvenida, dispositivos y Mistique+, con «Actualizar hoy» y «Rellenar días…») y «Actividad» (últimos eventos). La ficha de usuario enseña las respuestas de la bienvenida, los días activos, la procedencia, las últimas visitas y los últimos eventos.
+  - **Privacidad y cookies** en los 5 idiomas: registro de actividad de la app, preguntas de la bienvenida, GTM, publicidad (ninguna activa) y almacenamiento de sesión. Además se corrige lo de la fecha de nacimiento: desde el 16-12-2026 la app la guarda en la cuenta, no solo en el dispositivo.
+- **Pendiente tuyo:** configurar el contenedor ([M32](TAREAS-MANUALES.md#m32)), desplegar las métricas de la app y rellenar los 30 días anteriores ([M33](TAREAS-MANUALES.md#m33)) y que el abogado revise los textos nuevos ([M14](TAREAS-MANUALES.md#m14)).
+- **Comprobar tras publicar:** con las cookies rechazadas, ninguna petición a `googletagmanager.com`; al aceptarlas, sí, y en *Vista previa* de GTM `cta_click` con `location: hero` al pulsar el botón del hero.
 
 ---
 

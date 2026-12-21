@@ -15,7 +15,7 @@ export const fillStats = (s: string) =>
   s.replace(/\{si\}/g, String(yesNoCount["sí"])).replace(/\{no\}/g, String(yesNoCount.no)).replace(/\{quizas\}/g, String(yesNoCount["quizás"]));
 
 function Text({ text, lang }: { text: string; lang: Locale }) {
-  return <Rich text={fillStats(text)} lang={lang} />;
+  return <Rich text={fillStats(text)} lang={lang} from={{ lang, page: "blog" }} />;
 }
 
 function Answer({ y, t }: { y: YesNo; t: T }) {
@@ -122,12 +122,11 @@ function Block({ block, post, lang, t }: { block: PostBlock; post: Post; lang: L
     );
   }
   if ("cta" in block) {
-    const cta = `blog_${post.slug}`;
     return (
       <aside className="post__cta">
         <p className="post__cta-title">{block.cta.title}</p>
         <p>{block.cta.text}</p>
-        <a className="btn btn--gold btn--aura" href={appUrl(cta)} data-cta={cta}>{block.cta.button}</a>
+        <a className="btn btn--gold btn--aura" href={appUrl("blog", { lang, page: "blog", term: post.slug })} data-cta="blog">{block.cta.button}</a>
       </aside>
     );
   }

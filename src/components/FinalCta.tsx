@@ -2,6 +2,7 @@
 import { majorCard } from "@/config/content";
 import { appUrl } from "@/config/site";
 import type { Dictionary } from "@/i18n";
+import type { Locale } from "@/i18n/config";
 import { Icon } from "./Icon";
 import { Moon } from "./Moon";
 
@@ -13,7 +14,7 @@ const sideCards = [
   ["marsella-1701", 21],
 ] as const;
 
-export function FinalCta({ t }: { t: Dictionary }) {
+export function FinalCta({ lang, t }: { lang: Locale; t: Dictionary }) {
   const f = t.final;
   return (
     <section className="final" data-section="final" aria-labelledby="final-title">
@@ -29,7 +30,7 @@ export function FinalCta({ t }: { t: Dictionary }) {
           <Moon phases={f.phases} template={f.moon} />
           <h2 id="final-title" className="display display--sm">{f.title}</h2>
           <p className="lead">{f.text}</p>
-          <a className="btn btn--gold btn--lg btn--aura" href={appUrl("final")} data-cta="final">
+          <a className="btn btn--gold btn--lg btn--aura" href={appUrl("final", { lang, page: "home" })} data-cta="final">
             {f.cta} <Icon name="arrow" size={18} />
           </a>
           <p className="micro">{f.note}</p>

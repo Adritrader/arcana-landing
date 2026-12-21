@@ -118,9 +118,9 @@ const fr: LegalContent = {
         note: [
           "Nous ne demandons que ce dont Mistique a besoin pour fonctionner.",
           "Nous ne vendons pas vos données et ne les utilisons pas pour la publicité.",
-          "Votre date de naissance reste sur votre appareil : nous ne la recevons pas.",
+          "Votre date de naissance est facultative et vous pouvez la supprimer quand vous le souhaitez.",
           "Vous pouvez supprimer votre compte et vos données à tout moment depuis l’app.",
-          "Les cookies de mesure d’audience ne sont activés que si vous les acceptez.",
+          "La mesure d’audience, sur le site comme dans l’app, n’est activée que si vous l’acceptez.",
         ],
       },
       "Cette politique explique comment nous traitons vos données lorsque vous visitez {site} et lorsque vous utilisez l’app web {app}.",
@@ -135,9 +135,11 @@ const fr: LegalContent = {
         blocks: [
           {
             list: [
-              "**Lorsque vous visitez le site :** des données techniques de connexion (adresse IP, navigateur, pages visitées). Si vous acceptez les cookies de mesure d’audience, également des statistiques d’utilisation de Google Analytics.",
+              "**Lorsque vous visitez le site :** des données techniques de connexion (adresse IP, navigateur, pages visitées). Si vous acceptez la mesure d’audience, également les pages que vous consultez et les boutons sur lesquels vous appuyez, que nous mesurons avec Google Analytics via Google Tag Manager.",
               "**Lorsque vous utilisez l’app :** votre e-mail, le nom que vous choisissez (ou celui de votre compte Google) et un identifiant utilisateur ; vos préférences (langue, fuseau horaire, jeu) ; vos tirages et les questions que vous écrivez, les notes de votre journal et votre humeur ; et votre activité (série et statistiques).",
-              "**Votre date de naissance** est conservée uniquement sur votre appareil, pour calculer votre signe et vos cartes de naissance. Elle n’arrive jamais sur nos serveurs.",
+              "**Les questions de bienvenue**, facultatives (vous pouvez les passer) : ce qui vous amène à Mistique, votre connaissance du tarot et comment vous nous avez connus. Nous conservons vos réponses dans votre compte pour classer les thèmes de consultation et proposer le guide à qui débute, ainsi que pour des statistiques agrégées.",
+              "**L’historique d’activité de l’app**, uniquement si vous acceptez la mesure d’audience : les écrans que vous consultez et ce que vous y faites (révéler la carte, faire un tirage, ouvrir Mistique+…), la durée de chaque visite, le type d’appareil et de système, la langue, si vous utilisez le site installé comme une app et d’où vous venez (les paramètres utm du lien et le site d’origine). Il est conservé dans votre compte, sur Firebase (Google Cloud), pour établir des statistiques d’utilisation et améliorer Mistique.",
+              "**Votre date de naissance**, si vous nous la donnez : nous la conservons dans votre compte pour calculer votre signe et vos cartes de naissance, et vous pouvez la supprimer à tout moment depuis l’app.",
               "**Si vous souscrivez à Mistique+ :** Stripe traite vos données de paiement. Nous ne recevons que l’identifiant client, la formule, son statut et ses dates, jamais votre carte.",
               "**Si vous vous inscrivez à la newsletter :** votre e-mail, votre langue, la date et la preuve de votre consentement.",
               "**Si vous nous écrivez :** votre e-mail, votre nom et ce que vous nous racontez, y compris les avis envoyés depuis l’app.",
@@ -152,8 +154,9 @@ const fr: LegalContent = {
             table: [
               ["Finalité", "Base légale"],
               ["Vous fournir le service et gérer votre compte", "Exécution du contrat (art. 6.1.b RGPD)"],
+              ["Classer les thèmes de consultation et vous proposer le guide selon vos réponses de bienvenue", "Exécution du contrat (art. 6.1.b)"],
               ["Facturer Mistique+ et respecter nos obligations fiscales et comptables", "Contrat et obligation légale (art. 6.1.b et c)"],
-              ["Mesurer l’audience du site avec des cookies", "Votre consentement (art. 6.1.a)"],
+              ["Mesurer l’utilisation du site et de l’app (Google Analytics et l’historique d’activité de l’app)", "Votre consentement (art. 6.1.a), que vous pouvez retirer à tout moment"],
               ["Statistiques agrégées d’utilisation de l’app, sécurité et prévention des abus", "Intérêt légitime à améliorer et protéger le service (art. 6.1.f)"],
               ["Vous envoyer la newsletter", "Votre consentement (art. 6.1.a)"],
               ["Répondre à vos messages", "Votre demande et notre intérêt légitime à vous répondre (art. 6.1.f)"],
@@ -168,12 +171,13 @@ const fr: LegalContent = {
           "Pour faire fonctionner Mistique, nous faisons appel à ces prestataires, qui traitent les données pour notre compte dans le cadre de contrats qui les protègent :",
           {
             list: [
-              "**Google** (Firebase : connexion, base de données et serveurs ; Google Analytics et Google Tag Manager).",
+              "**Google** (Firebase : connexion, base de données, serveurs et l’historique d’activité de l’app ; Google Analytics ; et Google Tag Manager, qui ne se charge que si vous acceptez la mesure d’audience et charge les autres outils de mesure selon ce que vous acceptez).",
               "**Stripe** (paiements de Mistique+).",
               "**Vercel** (hébergement du site et de l’app).",
               "**PostHog** (statistiques d’utilisation de l’app, avec des serveurs dans l’Union européenne).",
             ],
           },
+          "**Publicité :** nous n’utilisons actuellement aucune plateforme publicitaire. Si un jour nous faisons des campagnes (par exemple sur Meta, TikTok ou Google Ads), la plateforme ne recevra des données que si vous acceptez les cookies publicitaires : ce que vous faites sur le site et dans l’app (créer un compte, commencer un paiement, payer) et un identifiant de votre compte. Nous la nommerons ici avant de l’activer.",
           "Nous communiquerons aussi des données aux autorités lorsque la loi l’exige. Nous ne vendons jamais vos données.",
         ],
       },
@@ -189,6 +193,8 @@ const fr: LegalContent = {
           {
             list: [
               "**Compte et contenu :** tant que vous avez un compte. Lorsque vous le supprimez, nous effaçons vos données ; les sauvegardes sont renouvelées régulièrement.",
+              "**Historique d’activité de l’app :** 400 jours, ou moins si vous supprimez votre compte avant. Ensuite, il ne reste que des chiffres agrégés, sans données personnelles.",
+              "**Réponses de bienvenue et date de naissance :** tant que vous avez un compte. Vous pouvez supprimer la date avant, depuis l’app.",
               "**Données de facturation :** pendant la durée exigée par la loi (en Espagne, jusqu’à six ans).",
               "**Newsletter :** jusqu’à votre désinscription.",
               "**Messages :** le temps nécessaire pour vous répondre, puis tant qu’une responsabilité peut en découler.",
@@ -201,6 +207,7 @@ const fr: LegalContent = {
         h: "Vos droits",
         blocks: [
           "Vous pouvez nous demander d’accéder à vos données, de les rectifier, de les effacer, de les transférer vers un autre service (portabilité), d’en limiter l’utilisation ou de vous y opposer, et retirer à tout moment le consentement que vous nous avez donné, sans que cela affecte les traitements antérieurs.",
+          "Vous pouvez retirer à tout moment votre consentement à la mesure d’audience : dans l’app, dans « Réglages → Cookies de mesure d’audience », et sur ce site, avec « Gérer les cookies », en bas de chaque page.",
           "Écrivez à [{email}](mailto:{email}) depuis l’adresse e-mail de votre compte ou en indiquant comment vous identifier. Nous vous répondrons dans un délai d’un mois maximum. Vous pouvez faire beaucoup de choses vous-même dans l’app, comme corriger votre nom ou supprimer votre compte.",
           "Si vous estimez que nous n’avons pas bien traité vos données, vous pouvez introduire une réclamation auprès de l’Agence espagnole de protection des données ([aepd.es](https://www.aepd.es)), de la CNIL ([cnil.fr](https://www.cnil.fr)) ou de l’autorité de votre pays.",
         ],
@@ -241,11 +248,13 @@ const fr: LegalContent = {
               ["Nom", "Qui", "Finalité", "Durée", "Type"],
               ["mistique_consent", "Mistique", "Retenir votre choix sur les cookies", "12 mois", "Nécessaire"],
               ["mistique_lang (stockage local)", "Mistique", "Retenir votre langue", "Jusqu’à ce que vous l’effaciez", "Nécessaire"],
+              ["mistique_utm (stockage de session)", "Mistique", "Retenir pendant la visite la campagne par laquelle vous êtes arrivé (paramètres utm), pour la transmettre à l’app", "Jusqu’à la fermeture de l’onglet", "Mesure d’audience"],
               ["_ga", "Google Analytics", "Distinguer les visiteurs de façon anonyme", "2 ans", "Mesure d’audience"],
               ["_ga_<ID>", "Google Analytics", "Conserver l’état de la visite", "2 ans", "Mesure d’audience"],
             ],
           },
-          "Les cookies de mesure d’audience ne sont déposés que si vous les acceptez. D’ici là, Google Tag Manager fonctionne sans cookies de mesure d’audience (mode consentement de Google).",
+          "Google Tag Manager ne se charge que si vous acceptez la mesure d’audience. Il ne dépose pas de cookies : il charge Google Analytics et, si vous acceptez aussi la publicité, les outils publicitaires actifs.",
+          "Nous n’utilisons actuellement aucun cookie publicitaire. Si un jour nous activons une plateforme publicitaire, ses cookies (par exemple _fbp de Meta, _ttp de TikTok ou _gcl_au de Google Ads) figureront dans ce tableau et ne seront déposés que si vous acceptez la publicité.",
         ],
       },
       {
@@ -255,12 +264,15 @@ const fr: LegalContent = {
             table: [
               ["Nom", "Qui", "Finalité", "Durée", "Type"],
               ["Session Firebase (stockage local)", "Google Firebase", "Vous garder connecté", "Jusqu’à la déconnexion", "Nécessaire"],
-              ["Préférences (stockage local)", "Mistique", "Langue, réglages et date de naissance, uniquement sur votre appareil", "Jusqu’à ce que vous les effaciez", "Nécessaire"],
+              ["Préférences (stockage local)", "Mistique", "Langue, réglages et une copie de votre date de naissance pour l’avoir tout de suite (supprimée à la déconnexion)", "Jusqu’à ce que vous les effaciez", "Nécessaire"],
+              ["mistique_launch (stockage de session)", "Mistique", "Retenir pendant la visite d’où vous venez et la formule choisie sur le site", "Jusqu’à la fermeture de l’onglet", "Nécessaire"],
+              ["mistique_checkout (stockage de session)", "Mistique", "Retenir l’achat en cours pendant que vous payez sur Stripe", "Jusqu’à la fermeture de l’onglet", "Nécessaire"],
               ["_ga, _ga_<ID>", "Google Analytics", "Statistiques d’utilisation", "2 ans", "Mesure d’audience"],
               ["ph_*", "PostHog", "Statistiques d’utilisation", "1 an", "Mesure d’audience"],
             ],
           },
           "Lorsque vous payez Mistique+, nous vous redirigeons vers la page sécurisée de Stripe, qui utilise ses propres cookies pour traiter le paiement et prévenir la fraude.",
+          "Si vous acceptez la mesure d’audience, l’app charge aussi Google Tag Manager (sans cookies propres) et conserve dans votre compte un historique de ce que vous y faites, comme l’explique la [politique de confidentialité](@privacy). Vous pouvez le retirer dans « Réglages → Cookies de mesure d’audience ».",
         ],
       },
       {

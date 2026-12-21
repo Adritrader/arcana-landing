@@ -27,7 +27,7 @@ export function RevealDemo({
     try {
       navigator.vibrate?.(30);
     } catch {}
-    track("landing_demo_reveal");
+    track("demo_reveal");
   };
 
   return (

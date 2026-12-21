@@ -4,6 +4,7 @@ import { useState } from "react";
 import { appUrl } from "@/config/site";
 import { TRIAL_DAYS, type Prices } from "@/config/pricing";
 import { fill, type Dictionary } from "@/i18n";
+import type { Locale } from "@/i18n/config";
 import { track } from "@/lib/analytics";
 import { Icon } from "./Icon";
 import { Chapter } from "./Ornaments";
@@ -12,7 +13,7 @@ type Billing = "annual" | "monthly";
 
 const trustIcons = ["check", "lock", "globe"] as const;
 
-export function Pricing({ t, prices }: { t: Dictionary; prices: Prices }) {
+export function Pricing({ lang, t, prices }: { lang: Locale; t: Dictionary; prices: Prices }) {
   const p = t.plus;
   const [billing, setBilling] = useState<Billing>("annual");
   const annual = billing === "annual";
@@ -20,11 +21,11 @@ export function Pricing({ t, prices }: { t: Dictionary; prices: Prices }) {
   const [titleA, titleB] = p.title.split(/(?<=\.)\s+/);
 
   // La suscripción se hace en la app web (Stripe): abre directamente el paywall del plan elegido.
-  const plusHref = appUrl("plans", { paywall: billing });
+  const plusHref = appUrl("pricing", { lang, page: "home" }, { paywall: billing });
 
   const change = (b: Billing) => {
     setBilling(b);
-    track("landing_billing_toggle", { billing: b });
+    track("billing_toggle", { billing: b });
   };
 
   return (
@@ -84,7 +85,7 @@ export function Pricing({ t, prices }: { t: Dictionary; prices: Prices }) {
                 )}
               </p>
             </header>
-            <a className="btn btn--gold" href={plusHref} data-cta="plans" data-plan={billing}>
+            <a className="btn btn--gold" href={plusHref} data-cta="pricing" data-plan={billing}>
               {annual ? fill(p.cta, { days: TRIAL_DAYS }) : p.ctaMonthly}
             </a>
             <div className="plan__body">
@@ -110,7 +111,7 @@ export function Pricing({ t, prices }: { t: Dictionary; prices: Prices }) {
               </p>
               <p className="plan__sub">{p.freeNote}</p>
             </header>
-            <a className="btn btn--ghost" href={appUrl("plans_free")} data-cta="plans_free">
+            <a className="btn btn--ghost" href={appUrl("pricing", { lang, page: "home" })} data-cta="pricing">
               {p.freeCta}
             </a>
             <div className="plan__body">

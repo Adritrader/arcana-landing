@@ -36,7 +36,7 @@ src/
     sitemap.ts · robots.ts
   components/                  una pieza por sección (Hero, Ritual, Spreads, Decks, Pricing, Faq…)
   config/
-    site.ts                    URLs, GTM, Search Console, datos del titular, `appUrl()` con UTM
+    site.ts                    URLs, GTM, Search Console, datos del titular, `appUrl()` con sus `utm_*`
     pricing.ts                 ÚNICA fuente de precios (euros en todos los idiomas, como Stripe)
     content.ts                 tiradas y barajas (copia de shared/spreads.ts y del catálogo)
   content/legal/*.ts           textos legales por idioma (`es.ts` es la referencia)
@@ -45,7 +45,7 @@ src/
   content/meanings/*.json      texto completo de cada carta por idioma, copiado de la app (no editar a mano)
   i18n/dictionaries/*.ts       textos; `es.ts` es la referencia y tipa al resto
   i18n/pages.ts                rutas traducidas de las páginas secundarias (/es/terminos/, /en/terms/…)
-  lib/                         analytics, consentimiento, newsletter, fase lunar, tipo de dispositivo
+  lib/                         analytics (`track`), consentimiento, newsletter, fase lunar, tipo de dispositivo
   styles/globals.css           tokens "Observatorio" (colors.ts, Radii, Space)
   styles/fonts.ts              fuentes con next/font/local (precarga y respaldo ajustado)
 assets/decks/                  escaneos originales de las barajas (no se publican)
@@ -71,31 +71,58 @@ vercel.json                    cabeceras HTTP y redirección de las antiguas tir
 | CTA final | Luna en su fase real, calculada en el navegador |
 | §4 Visual | Tokens del tema, Instrument Serif/Sans y Cinzel (marca, antetítulos, numerales) **autoalojadas** (`@fontsource`, sin Google Fonts) |
 | §5 SEO | title/description por idioma, canonical, hreflang + x-default, OG/Twitter, `WebApplication`, sitemap con alternates |
-| §6 Medición | `landing_view`, `landing_cta_click` (`cta` + `plan` en Mistique+), `landing_section_view` (50 %), `landing_faq_open`, `landing_lang_change`. UTM en todos los enlaces a la app web |
+| §6 Medición | Desde el 21-12-2026, con el mismo contenedor de GTM y la misma propiedad de GA4 que la app: `cta_click`, `plan_select`, `lang_switch`, `faq_open`, `card_page_view` (ver «Analítica»). `utm_*` en todos los enlaces a la app web |
 | §7 Accesibilidad | skip link, foco dorado, teclado completo, `aria-*`, contraste AA, reduced-motion |
 
 ## Pendiente antes de publicar (checklist del brief)
 
-- [ ] **Dominio de la app web** en `.env`: `NEXT_PUBLIC_WEB_APP_URL` (por defecto `https://app.mistiquetarot.com`). La app debe aceptar `utm_*` y `paywall=annual|monthly` (CTA de Mistique+).
+- [x] **Dominio de la app web** en `.env`: `NEXT_PUBLIC_WEB_APP_URL` (por defecto `https://app.mistiquetarot.com`). La app lee `utm_*` y `paywall=annual|monthly` (`src/services/launch.ts` en su repo).
 - [x] **Precios en Stripe**: 5,99 €/mes y 39,99 €/año, iguales en `src/config/pricing.ts` y en Stripe (M5 de `docs/TAREAS-MANUALES.md`).
 - [ ] **Capturas** de la app por idioma si se quiere sustituir las maquetas HTML (móvil del hero y diario).
 - [ ] **Datos del titular** en `owner` (`config/site.ts`): NIF, domicilio y, si es sociedad, registro. Los exige el aviso legal (art. 10 LSSI); los campos vacíos no se muestran.
 - [ ] **Revisión legal**: los textos de `content/legal/` son una base redactada para Mistique; que los revise un abogado (sobre todo desistimiento, edad mínima y transferencias).
-- [ ] **GA4 dentro de GTM** (ver «Analítica») y comprobar en *Vista previa* de GTM que respeta el consentimiento.
+- [ ] **Configurar el contenedor de GTM** para las dos webs ([M32](docs/TAREAS-MANUALES.md#m32)) y comprobarlo en *Vista previa*.
 - [ ] **Regla de Firestore de la newsletter** desplegada y variables `NEXT_PUBLIC_FIREBASE_*` en Vercel (ver «Newsletter»).
-- [ ] **Consentimiento en la app web**: la app usa GA4 y PostHog con cookies; debería leer la cookie `mistique_consent` (compartida en `.mistiquetarot.com`) y no medir hasta que haya `a: true`.
+- [x] **Consentimiento en la app web**: la app lee y escribe la cookie `mistique_consent` (compartida en `.mistiquetarot.com`) y no mide nada hasta que hay `a: true`.
 
 ## Analítica: Google Tag Manager y cookies
 
-- **GTM** (`GTM-WBM7DNJF`, en `site.gtmId`; `NEXT_PUBLIC_GTM_ID` lo cambia o, vacío, lo desactiva) se carga en el `<head>`
-  de todas las páginas desde `components/GoogleTagManager.tsx`, solo en builds de producción.
-- **Consent Mode v2**: todo empieza en `denied`. El banner (`components/CookieBanner.tsx`) guarda la elección 12 meses en la
-  cookie `mistique_consent` (`{"v":1,"a":analítica,"m":publicidad}`) y llama a `gtag('consent','update',…)`. «Rechazar» está
-  al mismo nivel que «Aceptar». Se reabre desde «Configurar cookies» en el pie o en la política de cookies.
-- **GA4** se configura **en GTM**, no en el código: etiqueta *Google tag* con el ID de medición (`G-…`) y, para los eventos de
-  la landing, una etiqueta *GA4 Event* con activador *Evento personalizado* (`landing_.*|newsletter_signup|contact_mailto`, regex).
-  `track()` los deja en el `dataLayer` con sus parámetros como variables de capa de datos.
-- `consent_update` llega también al `dataLayer` por si alguna etiqueta lo necesita.
+La landing y la app comparten la cookie de consentimiento, el contenedor de GTM (`GTM-TLF8XKCL`), la propiedad de GA4
+(`G-R5MT3ZVNES`) y el proyecto de Firebase. El contrato completo está en el repo de la app (`docs/landing-analitica.md`).
+Hasta el 21-12-2026 la landing tenía su propio contenedor (`GTM-WBM7DNJF`) y su propia propiedad (`G-VMMVTSE5LY`), que
+ya no reciben datos.
+
+- **Consentimiento** (`lib/consent.ts`): el banner (`components/CookieBanner.tsx`) guarda la elección 12 meses en la cookie
+  `mistique_consent`, en el dominio raíz (`{"v":1,"a":analítica,"m":publicidad,"t":ms}`, con `encodeURIComponent`). La app la
+  lee y la escribe igual: **si `CONSENT_VERSION` cambia aquí, hay que cambiar `VERSION` en `src/services/consent.ts` de la app**.
+  «Rechazar» está al mismo nivel que «Aceptar». Se reabre desde «Configurar cookies» en el pie o en la política de cookies.
+- **GTM** (`components/GoogleTagManager.tsx`, `site.gtmId`; `NEXT_PUBLIC_GTM_ID` lo cambia o, vacío, lo desactiva) **solo se
+  carga con permiso de analítica**, en builds de producción. Antes fija el modo de consentimiento (publicidad solo si también
+  se aceptó) y deja `site: 'landing'` en el `dataLayer` (la app pone `site: 'app'`). Si el permiso ya estaba, se carga desde
+  el `<head>`; si se da después, al aceptar. Al retirarlo, lo cargado deja de usar cookies y se borran `_ga*` (y las de
+  publicidad, si las hubiera).
+- **Eventos** (`track()` en `lib/analytics.ts`): misma forma que en la app. Antes de cada uno se vacía el modelo de datos de
+  GTM, y van con `event`, `site`, `lang`, `page_path` y sus parámetros. Sin permiso no se envía nada.
+
+  | Evento | Cuándo | Parámetros |
+  | --- | --- | --- |
+  | `cta_click` | Botón o enlace a la app (`[data-cta]`, por delegación en `components/Analytics.tsx`) | `location` (`nav`, `hero`, `pricing`, `final`, `blog`, `card_page`, `card_index`), `label` (texto del botón) |
+  | `plan_select` | Botón de Mistique+ (`[data-cta][data-plan]`) | `plan` (`annual` o `monthly`), `location` |
+  | `lang_switch` | Cambio de idioma | `from`, `to` |
+  | `faq_open` | Abre una pregunta frecuente | `faq_id` (el `id` del diccionario) |
+  | `card_page_view` | Ficha de una carta (si el permiso llega después, se envía entonces) | `card` (su slug) |
+  | `newsletter_signup`, `contact_mailto`, `billing_toggle`, `demo_reveal` | Alta, correo de contacto, interruptor anual/mensual, demo del ritual | — |
+
+  Las vistas de página y el desplazamiento los mide GA4 (medición mejorada) o GTM; las secciones de la portada llevan
+  `data-section` por si se quiere un activador de visibilidad.
+- **Enlaces a la app** (`appUrl()` en `config/site.ts`): `utm_source=landing`, `utm_medium=<location>`,
+  `utm_campaign=<home|blog|card_page|card_index|legal>`, `utm_content=<idioma>` y, en el blog y las cartas, `utm_term=<slug>`.
+  Los planes añaden `paywall=annual|monthly`. Si la visita llegó con sus propios `utm_*` (una campaña), los enlaces a la app los
+  llevan tal cual: `Analytics` los cambia justo antes de seguir el enlace y, con permiso de analítica, los guarda durante la
+  visita en `sessionStorage` (`mistique_utm`).
+- **Configuración del contenedor** (una vez, para las dos webs): [M32](docs/TAREAS-MANUALES.md#m32). Lo más importante: la
+  etiqueta de GA4 **no** debe dispararse en la app, que envía a GA4 por su cuenta.
+- **PostHog** (opcional, `NEXT_PUBLIC_POSTHOG_KEY`): recibe los mismos eventos, solo con permiso de analítica y sin cookies.
 - **Search Console**: la meta `google-site-verification` está en `/` y en todas las páginas (`site.googleVerification`).
 
 ## Páginas legales, newsletter y contacto
@@ -131,8 +158,8 @@ Rutas por idioma en `i18n/pages.ts`; textos de interfaz en los diccionarios (`fo
 Estrategia, mapa de palabras clave, calendario y plantilla de cada artículo: [docs/ESTRATEGIA-SEO.md](docs/ESTRATEGIA-SEO.md).
 
 - **Añadir un artículo:** crea `src/content/blog/<idioma>/<slug>.ts` (formato en `content/blog/types.ts`) y súmalo a la lista `posts` de `content/blog/index.ts`. El índice, el sitemap, el JSON-LD, el hreflang y el enlace «Blog» del menú se generan solos. En cuanto un idioma tiene un artículo, aparece su blog.
-- **Enlaces en el texto:** `[texto](card:m17)` va al significado de la carta en la app (`card:index` al índice de cartas), `[texto](blog:<slug>)` a otro artículo del mismo idioma y `[texto](app:<cta>)` a la app con UTM (`utm_content=<cta>`).
-- **Bloques especiales:** `cards` (ficha de cada carta con imagen y palabras clave), `yesNo` (tabla de sí/no de un palo o de los arcanos mayores), `steps`, `table`, `note` y `cta`. La caja `cta` lleva a la app con `utm_content=blog_<slug>`.
+- **Enlaces en el texto:** `[texto](card:m17)` va al significado de la carta (`card:index` al índice de cartas), `[texto](blog:<slug>)` a otro artículo del mismo idioma y `[texto](app:blog)` a la app con sus `utm_*` (`utm_medium=blog`).
+- **Bloques especiales:** `cards` (ficha de cada carta con imagen y palabras clave), `yesNo` (tabla de sí/no de un palo o de los arcanos mayores), `steps`, `table`, `note` y `cta`. La caja `cta` lleva a la app con `utm_medium=blog`, `utm_campaign=blog` y `utm_term=<slug>`.
 - **Traducciones:** son archivos aparte, con su propio slug; `translations` une las versiones.
 - **Fechas:** `updated` es la fecha que publica el sitemap; cámbiala solo si el contenido cambia de verdad.
 
@@ -153,10 +180,29 @@ no se puede renombrar). El panel lee y escribe directamente en Firestore y `fire
 | Pestaña | Qué hace |
 |---|---|
 | Resumen | Usuarios totales, altas 7/30 días, Mistique+ activos, opiniones y conversión |
-| Usuarios | Lista paginada (filtro Mistique+), abrir por UID, ficha con perfil (suscripción, racha, consultas de hoy, tiradas, diario), accesos premium y últimas tiradas. Acción: regalar/quitar Mistique+ (`promo`) |
+| Métricas | Lo que calcula cada noche la app en `metricsDaily/{fecha}` (ver abajo). Periodo de 7, 30 o 90 días, «Actualizar hoy» y «Rellenar días…» |
+| Usuarios | Lista paginada (filtro Mistique+), abrir por UID, ficha con perfil (suscripción, racha, consultas de hoy, tiradas, diario, respuestas de la bienvenida, días activos y procedencia), accesos premium, últimas tiradas, últimas visitas y últimos eventos. Acción: regalar/quitar Mistique+ (`promo`) |
+| Actividad | Los 50 últimos eventos de la app de todos los usuarios (consulta de grupo `events`); cada fila abre la ficha |
 | Opiniones | Colección `feedback` por tipo, marcar leída |
 | Newsletter | Altas de `newsletter`, descarga en CSV (sin repetidos) y baja |
 | Registro | `adminLog`: quién hizo qué desde el panel |
+
+### Métricas
+
+`components/admin/metrics/`. La función `computeMetrics` de la app escribe cada noche (00:30, hora de Madrid) las cifras del
+día anterior en `metricsDaily/{AAAA-MM-DD}`; `types.ts` copia su tipo (`DailyMetrics` en `shared/metrics.ts` de la app: si
+cambia allí, cambiarlo aquí). El panel lee los últimos 100 días y enseña:
+
+- **Cifras** del último día completo frente a 7 días antes: DAU, WAU, MAU, DAU/MAU, cuentas nuevas, activación, retención D1,
+  D7 y D30 (de la cohorte de hace 1, 7 y 30 días), Mistique+ activos y conversión del paywall.
+- **Gráficos y desgloses** del periodo: usuarios activos, cuentas nuevas y activación, retención por cohortes, embudo,
+  paywall, uso, procedencia, respuestas de la bienvenida, dispositivos e idiomas, y la última foto de las suscripciones.
+- Sesiones, pantallas, eventos, embudo, paywall y procedencia son **solo de quien aceptó la analítica**: cada bloque dice qué
+  parte de los usuarios activos cubre (`users.tracked / users.active`). El resto cubre a todos.
+- **«Actualizar hoy»** y **«Rellenar días…»** llaman a `refreshMetrics` (`us-central1`), de 15 en 15 días y en orden. Solo
+  funciona con un email de `ADMIN_EMAILS` (variable de las functions de la app) o el *custom claim* `admin`.
+- Las reglas (`metricsDaily`, `events`, `sessions`) y los índices se despliegan desde el repo de la app
+  (`npm run deploy:backend`): aquí no hay nada de Firestore que tocar.
 
 Escrituras en `src/components/admin/actions.ts` (copia `recomputePremium` de las functions: mantenerlas iguales).
 No se muestran preguntas de tiradas ni el diario. Sin Admin SDK no hay emails de usuarios ni bloqueo de
@@ -177,6 +223,6 @@ mantener el HTML por defecto y aplicar la variante solo tras hidratar.
 ## Rendimiento
 
 Todo es HTML estático; JS mínimo (React + pequeños componentes cliente). PostHog se carga de
-forma diferida y solo si hay clave **y** se ha aceptado la analítica; GTM, de forma asíncrona. Las fuentes van con
+forma diferida y solo si hay clave **y** se ha aceptado la analítica; GTM, de forma asíncrona y también solo con permiso. Las fuentes van con
 `next/font/local` (`styles/fonts.ts`): se precargan Instrument Serif y Sans; Cinzel no. Si hace falta bajar peso,
 quitar pesos sin usar de ese archivo. Las imágenes de `public/cards/` y `public/og/` se cachean desde `vercel.json`.

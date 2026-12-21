@@ -112,7 +112,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <Starfield />
       <Header lang={lang} t={t} />
       <main id="main">
-        <Hero t={t} />
+        <Hero lang={lang} t={t} />
         <Stats t={t} />
         <Ritual t={t} />
         <Spreads t={t} />
@@ -120,10 +120,10 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <Divider />
         <Habits t={t} />
         <Divider />
-        <Pricing t={t} prices={prices} />
+        <Pricing lang={lang} t={t} prices={prices} />
         <Learn lang={lang} t={t} />
         <Faq t={t} />
-        <FinalCta t={t} />
+        <FinalCta lang={lang} t={t} />
       </main>
       <Footer lang={lang} t={t} />
       <Analytics lang={lang} />
