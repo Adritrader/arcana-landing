@@ -176,6 +176,16 @@ const it: Dictionary = {
     micro: "{days} giorni gratis con il piano annuale se è il tuo primo abbonamento; poi {price} / anno. Disdici prima e non paghi nulla.",
     trust: ["Disdici quando vuoi", "Pagamento sicuro con Stripe", "Su telefono, tablet e computer"],
   },
+  /** Finestra dell’offerta di lancio (components/LaunchOffer.tsx): la prova gratuita del piano annuale. */
+  offer: {
+    eyebrow: "Offerta di lancio",
+    title: "{days} giorni di Mistique+ gratis",
+    text: "Mistique è appena nata e vogliamo che tu la provi tutta: domande illimitate, tutte le stese, il tuo cielo completo e i mazzi storici.",
+    terms: "Con il piano annuale, se è il tuo primo abbonamento. Se non disdici prima della fine della prova, ti verranno addebitati {price} all’anno. Disdici quando vuoi dall’app.",
+    cta: "Inizia i miei {days} giorni gratis",
+    later: "Non ora",
+    close: "Chiudi",
+  },
   learn: {
     eyebrow: "Impara",
     title: "Impara a leggere le carte",

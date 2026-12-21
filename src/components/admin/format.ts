@@ -1,3 +1,5 @@
+import type { Acquisition, Device } from "./people";
+
 const dateFmt = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeStyle: "short" });
 const dayFmt = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium" });
 const numFmt = new Intl.NumberFormat("es-ES");
@@ -59,10 +61,10 @@ export type UserDoc = {
   deckSelected?: string;
   /** Respuestas de la bienvenida (opcionales). */
   onboarding?: { intents?: string[] | null; experience?: string | null; heardFrom?: string | null; at?: unknown };
-  /** Último día activo (AAAA-MM-DD) y días activos en total. */
-  activity?: { lastActive?: string; days?: number };
-  /** Procedencia de su primera visita medida (solo si aceptó la analítica). */
-  acquisition?: { source?: string | null; medium?: string | null; campaign?: string | null; referrer?: string | null; date?: string };
+  /** Último día activo (AAAA-MM-DD), días activos en total y dispositivo de su última visita medida. */
+  activity?: { lastActive?: string; days?: number; device?: Device };
+  /** Procedencia y dispositivo de su primera visita medida (solo si aceptó la analítica). */
+  acquisition?: Acquisition;
 };
 
 export function premiumLabel(p?: Premium): string {

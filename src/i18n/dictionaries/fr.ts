@@ -176,6 +176,16 @@ const fr: Dictionary = {
     micro: "{days} jours gratuits avec l’abonnement annuel s’il s’agit de votre premier abonnement ; puis {price} / an. Annulez avant et vous ne payez rien.",
     trust: ["Annulez quand vous voulez", "Paiement sécurisé avec Stripe", "Sur téléphone, tablette et ordinateur"],
   },
+  /** Fenêtre de l’offre de lancement (components/LaunchOffer.tsx) : l’essai gratuit de l’abonnement annuel. */
+  offer: {
+    eyebrow: "Offre de lancement",
+    title: "{days} jours de Mistique+ offerts",
+    text: "Mistique vient d’ouvrir et nous voulons que vous l’essayiez en entier : questions illimitées, tous les tirages, votre ciel complet et les jeux historiques.",
+    terms: "Avec l’abonnement annuel, s’il s’agit de votre premier abonnement. Si vous n’annulez pas avant la fin de l’essai, {price} par an vous seront facturés. Annulez quand vous voulez depuis l’app.",
+    cta: "Commencer mes {days} jours gratuits",
+    later: "Plus tard",
+    close: "Fermer",
+  },
   learn: {
     eyebrow: "Apprendre",
     title: "Apprenez à lire les cartes",

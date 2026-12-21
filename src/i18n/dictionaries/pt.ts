@@ -176,6 +176,16 @@ const pt: Dictionary = {
     micro: "{days} dias grátis no plano anual se for sua primeira assinatura; depois {price} / ano. Cancele antes e não paga nada.",
     trust: ["Cancele quando quiser", "Pagamento seguro com Stripe", "No celular, no tablet e no computador"],
   },
+  /** Modal da oferta de lançamento (components/LaunchOffer.tsx): o teste grátis do plano anual. */
+  offer: {
+    eyebrow: "Oferta de lançamento",
+    title: "{days} dias de Mistique+ grátis",
+    text: "A Mistique acabou de chegar e queremos que você experimente tudo: consultas ilimitadas, todas as tiragens, seu céu completo e os baralhos históricos.",
+    terms: "No plano anual, se for sua primeira assinatura. Se você não cancelar antes do fim do teste, serão cobrados {price} por ano. Cancele quando quiser pelo app.",
+    cta: "Começar meus {days} dias grátis",
+    later: "Agora não",
+    close: "Fechar",
+  },
   learn: {
     eyebrow: "Aprenda",
     title: "Aprenda a ler as cartas",

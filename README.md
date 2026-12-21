@@ -71,7 +71,7 @@ vercel.json                    cabeceras HTTP y redirección de las antiguas tir
 | CTA final | Luna en su fase real, calculada en el navegador |
 | §4 Visual | Tokens del tema, Instrument Serif/Sans y Cinzel (marca, antetítulos, numerales) **autoalojadas** (`@fontsource`, sin Google Fonts) |
 | §5 SEO | title/description por idioma, canonical, hreflang + x-default, OG/Twitter, `WebApplication`, sitemap con alternates |
-| §6 Medición | Desde el 21-12-2026, con el mismo contenedor de GTM y la misma propiedad de GA4 que la app: `cta_click`, `plan_select`, `lang_switch`, `faq_open`, `card_page_view` (ver «Analítica»). `utm_*` en todos los enlaces a la app web |
+| §6 Medición | Desde el 21-12-2026, con el mismo contenedor de GTM y la misma propiedad de GA4 que la app: `cta_click`, `plan_select`, `lang_switch`, `faq_open`, `card_page_view`, `offer_view`, `offer_dismiss` (ver «Analítica»). `utm_*` en todos los enlaces a la app web |
 | §7 Accesibilidad | skip link, foco dorado, teclado completo, `aria-*`, contraste AA, reduced-motion |
 
 ## Pendiente antes de publicar (checklist del brief)
@@ -106,11 +106,12 @@ ya no reciben datos.
 
   | Evento | Cuándo | Parámetros |
   | --- | --- | --- |
-  | `cta_click` | Botón o enlace a la app (`[data-cta]`, por delegación en `components/Analytics.tsx`) | `location` (`nav`, `hero`, `pricing`, `final`, `blog`, `card_page`, `card_index`), `label` (texto del botón) |
+  | `cta_click` | Botón o enlace a la app (`[data-cta]`, por delegación en `components/Analytics.tsx`) | `location` (`nav`, `hero`, `pricing`, `final`, `blog`, `card_page`, `card_index`, `offer`), `label` (texto del botón) |
   | `plan_select` | Botón de Mistique+ (`[data-cta][data-plan]`) | `plan` (`annual` o `monthly`), `location` |
   | `lang_switch` | Cambio de idioma | `from`, `to` |
   | `faq_open` | Abre una pregunta frecuente | `faq_id` (el `id` del diccionario) |
   | `card_page_view` | Ficha de una carta (si el permiso llega después, se envía entonces) | `card` (su slug) |
+  | `offer_view`, `offer_dismiss` | Sale la oferta de inauguración / se cierra sin elegirla (elegirla da `plan_select` con `location: offer`) | `offer` (`launch_trial`) |
   | `newsletter_signup`, `contact_mailto`, `billing_toggle`, `demo_reveal` | Alta, correo de contacto, interruptor anual/mensual, demo del ritual | — |
 
   Las vistas de página y el desplazamiento los mide GA4 (medición mejorada) o GTM; las secciones de la portada llevan
@@ -124,6 +125,15 @@ ya no reciben datos.
   etiqueta de GA4 **no** debe dispararse en la app, que envía a GA4 por su cuenta.
 - **PostHog** (opcional, `NEXT_PUBLIC_POSTHOG_KEY`): recibe los mismos eventos, solo con permiso de analítica y sin cookies.
 - **Search Console**: la meta `google-site-verification` está en `/` y en todas las páginas (`site.googleVerification`).
+
+## Oferta de inauguración
+
+`components/LaunchOffer.tsx`, en la portada, el blog y las cartas (no en `/admin/` ni en las páginas legales): una ventana con
+la prueba gratis de Mistique+ (`TRIAL_DAYS` días, plan anual, solo en la primera suscripción, como la app). Sale una vez por
+visita (`sessionStorage` `mistique_offer`), cuando ya se ha contestado al banner de cookies y a los 12 s (6 s si se acaba de
+contestar) o al bajar el 45 % de la página. El botón lleva a la app con `paywall=annual` y `utm_medium=offer`. Textos en
+`offer` de cada diccionario. Se apaga o se le pone fecha de fin en `launchOffer` (`config/site.ts`): sin fecha, el texto no
+puede decir «por tiempo limitado».
 
 ## Páginas legales, newsletter y contacto
 
@@ -177,17 +187,27 @@ Página cliente (no indexada) conectada al mismo proyecto Firebase que la app (e
 no se puede renombrar). El panel lee y escribe directamente en Firestore y `firestore.rules`
 (repo de la app) limita qué puede tocar. Admin = email de Google incluido en `isAdmin()` de esas reglas.
 
-| Pestaña | Qué hace |
+| Sección | Qué hace |
 |---|---|
-| Resumen | Usuarios totales, altas 7/30 días, Mistique+ activos, opiniones y conversión |
-| Métricas | Lo que calcula cada noche la app en `metricsDaily/{fecha}` (ver abajo). Periodo de 7, 30 o 90 días, «Actualizar hoy» y «Rellenar días…» |
-| Usuarios | Lista paginada (filtro Mistique+), abrir por UID, ficha con perfil (suscripción, racha, consultas de hoy, tiradas, diario, respuestas de la bienvenida, días activos y procedencia), accesos premium, últimas tiradas, últimas visitas y últimos eventos. Acción: regalar/quitar Mistique+ (`promo`) |
-| Actividad | Los 50 últimos eventos de la app de todos los usuarios (consulta de grupo `events`); cada fila abre la ficha |
+| Inicio | Hoy en directo (activos, conectados ahora, cuentas nuevas), usuarios en total, suscriptores de pago, MRR e ingresos del mes; activos e ingresos por día; últimos avisos, cuentas nuevas con su procedencia, lo último que pasa en la app, de dónde llegan y países |
+| Usuarios | Las 1000 cuentas más recientes (se pueden cargar más) con procedencia (web o directo a la app, buscador, asistente con IA, red social, campaña), dispositivo, país, alta, última vez, tiradas y plan. Filtros por todo eso y búsqueda por nombre o UID. La ficha cuenta qué ha hecho cada persona, día a día y en frases («Sacó su carta del día: La Estrella», «Se conectó a las 16:02 desde iPhone»), con su suscripción y sus cobros. Acción: regalar/quitar Mistique+ (`promo`) |
+| Actividad | Lo que pasa en la app, en directo y en frases (consulta de grupo `events`), con filtros: lo importante, compras, carta del día, tiradas, conexiones, altas o todo |
+| Monetización | Suscriptores de pago, en prueba, conversión de la prueba, cancelaciones, cobros pendientes, bajas y regalados; evolución diaria; lista de suscripciones; paywall |
+| Finanzas | Ingresos del mes (frente al mes anterior), MRR, ARR, ingreso medio, facturado y reembolsado; ingresos por mes y por día, MRR por día, por plan, altas frente a renovaciones; últimos cobros y reembolsos. «Traer historial de Stripe» (`syncBilling`) copia lo anterior al despliegue |
+| Analíticas | Lo que calcula cada noche la app en `metricsDaily/{fecha}` (ver abajo), más países e idiomas y a qué hora y qué día de la semana entran |
+| Avisos | Compras, renovaciones, pruebas, cancelaciones, cobros fallidos, reembolsos e hitos (`adminAlerts`, los escribe el servidor de la app). Llegan solos con el panel abierto: contador en el menú y en el título de la pestaña y aviso abajo a la derecha. Solo en el panel, sin correo ni notificaciones |
 | Opiniones | Colección `feedback` por tipo, marcar leída |
 | Newsletter | Altas de `newsletter`, descarga en CSV (sin repetidos) y baja |
 | Registro | `adminLog`: quién hizo qué desde el panel |
 
-### Métricas
+**De dónde salen los datos** (`components/admin/data.ts`): «Llegó desde» es la procedencia de la primera visita medida
+(`users/{uid}.acquisition` o, para las cuentas de hoy, su primera sesión): **Web** si vino de un enlace de mistiquetarot.com
+(`utm_source=landing`), **Directo a la app** si abrió la app sin pasar por otra web. Solo existe para quien aceptó la
+analítica; si no, «Sin datos» (y en su ficha, lo que contestó en la bienvenida). El país sale de la zona horaria del
+dispositivo (`users/{uid}.tz`, `components/admin/zones.ts`), no de la IP. Suscripciones, cobros y reembolsos son copias que
+guarda el webhook de Stripe de la app (`subscriptions`, `payments`, `refunds`), con un interruptor Reales/Pruebas.
+
+### Analíticas
 
 `components/admin/metrics/`. La función `computeMetrics` de la app escribe cada noche (00:30, hora de Madrid) las cifras del
 día anterior en `metricsDaily/{AAAA-MM-DD}`; `types.ts` copia su tipo (`DailyMetrics` en `shared/metrics.ts` de la app: si

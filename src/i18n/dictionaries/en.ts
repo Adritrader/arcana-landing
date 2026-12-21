@@ -176,6 +176,16 @@ const en: Dictionary = {
     micro: "{days} days free on the yearly plan if it's your first subscription; then {price} / year. Cancel before and you pay nothing.",
     trust: ["Cancel anytime", "Secure payment with Stripe", "On your phone, tablet and computer"],
   },
+  /** Launch-offer modal (components/LaunchOffer.tsx): the yearly plan's free trial. */
+  offer: {
+    eyebrow: "Launch offer",
+    title: "{days} days of Mistique+ for free",
+    text: "Mistique has just launched and we want you to try all of it: unlimited questions, every spread, your full sky and the historical decks.",
+    terms: "On the yearly plan, if it's your first subscription. If you don't cancel before the trial ends, you'll be charged {price} a year. Cancel anytime from the app.",
+    cta: "Start my {days}-day free trial",
+    later: "Not now",
+    close: "Close",
+  },
   learn: {
     eyebrow: "Learn",
     title: "Learn to read the cards",

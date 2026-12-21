@@ -101,10 +101,14 @@ export function Legend({ items, kind = "line" }: { items: { label: string; color
 }
 
 /** Fechas del eje X: unas pocas, repartidas, que quepan. */
+/** Etiquetas del eje x a paso fijo, contando desde el final: el último día (o mes) siempre lleva la suya. */
 function xTicks(n: number, width: number, minGap = 64): number[] {
   if (n <= 1) return [0];
   const k = clamp(Math.floor(width / minGap), 2, n);
-  return [...new Set(Array.from({ length: k }, (_, j) => Math.round((j * (n - 1)) / (k - 1))))];
+  const step = Math.ceil((n - 1) / (k - 1));
+  const out: number[] = [];
+  for (let i = n - 1; i >= 0; i -= step) out.unshift(i);
+  return out;
 }
 
 const dayLabel = (date: string, isPartial: boolean) => (isPartial ? "hoy" : shortDay(date));
@@ -117,7 +121,22 @@ export type Series = { key: string; label: string; color: string; values: (numbe
  * Varias series en el tiempo, misma escala. `partialLast`: el último día no ha terminado; su tramo va
  * atenuado y se lee «hoy, hasta ahora».
  */
-export function LineChart({ dates, series, partialLast, height = 240, label }: { dates: string[]; series: Series[]; partialLast?: boolean; height?: number; label: string }) {
+export function LineChart({
+  dates,
+  series,
+  partialLast,
+  height = 240,
+  label,
+  format = fmtN,
+}: {
+  dates: string[];
+  series: Series[];
+  partialLast?: boolean;
+  height?: number;
+  label: string;
+  /** Formato de los valores (tooltip, etiquetas y eje). */
+  format?: (n: number) => string;
+}) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const n = dates.length;
   const M = { l: 44, r: 104, t: 12, b: 28 };
@@ -164,7 +183,7 @@ export function LineChart({ dates, series, partialLast, height = 240, label }: {
             <g key={v}>
               <line className={v ? "viz-grid" : "viz-axis"} x1={M.l} x2={M.l + pw} y1={y(v)} y2={y(v)} />
               <text className="viz-tick" x={M.l - 8} y={y(v) + 4} textAnchor="end">
-                {tick(v, top)}
+                {format === fmtN ? tick(v, top) : format(v)}
               </text>
             </g>
           ))}
@@ -182,7 +201,7 @@ export function LineChart({ dates, series, partialLast, height = 240, label }: {
           {endsFit &&
             ends.map((e) => (
               <text key={e.s.key} className="viz-end" x={x(e.i) + 10} y={e.y + 4}>
-                <tspan className="viz-end__v">{fmtN(e.v)}</tspan> {e.s.label}
+                <tspan className="viz-end__v">{format(e.v)}</tspan> {e.s.label}
               </text>
             ))}
           {idx != null && (
@@ -200,7 +219,7 @@ export function LineChart({ dates, series, partialLast, height = 240, label }: {
           x={x(idx)}
           w={w}
           title={partialLast && idx === n - 1 ? "Hoy, hasta ahora" : longDay(dates[idx])}
-          rows={series.map((s) => ({ key: s.key, label: s.label, value: fmtN(s.values[idx]), color: s.color }))}
+          rows={series.map((s) => ({ key: s.key, label: s.label, value: s.values[idx] == null ? "—" : format(s.values[idx]!), color: s.color }))}
         />
       )}
     </div>
@@ -229,7 +248,11 @@ export function Columns({
   partialLast,
   height = 150,
   label,
+  ticks,
+  titles,
+  format = fmtN,
 }: {
+  /** Días (AAAA-MM-DD) o, con `ticks` y `titles`, cualquier clave. */
   dates: string[];
   values: (number | null | undefined)[];
   color: string;
@@ -237,6 +260,11 @@ export function Columns({
   partialLast?: boolean;
   height?: number;
   label: string;
+  /** Etiquetas cortas del eje X (si no son días). */
+  ticks?: string[];
+  /** Títulos de la información emergente (si no son días). */
+  titles?: string[];
+  format?: (n: number) => string;
 }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const n = dates.length;
@@ -258,7 +286,7 @@ export function Columns({
             <g key={v}>
               <line className={v ? "viz-grid" : "viz-axis"} x1={M.l} x2={M.l + pw} y1={y(v)} y2={y(v)} />
               <text className="viz-tick" x={M.l - 6} y={y(v) + 4} textAnchor="end">
-                {tick(v, top)}
+                {format === fmtN ? tick(v, top) : format(v)}
               </text>
             </g>
           ))}
@@ -272,9 +300,9 @@ export function Columns({
               />
             ) : null,
           )}
-          {xTicks(n, pw, 90).map((i) => (
-            <text key={i} className="viz-tick" x={cx(i)} y={height - 8} textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}>
-              {dayLabel(dates[i], !!partialLast && i === n - 1)}
+          {xTicks(n, pw, ticks ? 52 : 90).map((i) => (
+            <text key={i} className="viz-tick" x={cx(i)} y={height - 8} textAnchor="middle">
+              {ticks ? ticks[i] : dayLabel(dates[i], !!partialLast && i === n - 1)}
             </text>
           ))}
           {idx != null && <line className="viz-cross" x1={cx(idx)} x2={cx(idx)} y1={M.t} y2={M.t + ph} />}
@@ -284,8 +312,8 @@ export function Columns({
         <Tip
           x={cx(idx)}
           w={w}
-          title={partialLast && idx === n - 1 ? "Hoy, hasta ahora" : longDay(dates[idx])}
-          rows={[{ key: "v", label, value: fmtN(values[idx]) }]}
+          title={titles ? titles[idx] : partialLast && idx === n - 1 ? "Hoy, hasta ahora" : longDay(dates[idx])}
+          rows={[{ key: "v", label, value: values[idx] == null ? "—" : format(values[idx]!) }]}
         />
       )}
     </div>

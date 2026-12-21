@@ -4639,3 +4639,98 @@ label.consent__row {
   gap: var(--s-3);
   margin-top: var(--s-6);
 }
+
+/* ---------- oferta de inauguración (components/LaunchOffer.tsx) ---------- */
+.offer {
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(232, 207, 154, 0.3);
+  border-radius: var(--r-4);
+  color: var(--text);
+  background:
+    radial-gradient(100% 70% at 50% 0%, rgba(232, 207, 154, 0.14), transparent 70%),
+    radial-gradient(80% 60% at 0% 100%, rgba(185, 167, 255, 0.12), transparent 70%),
+    linear-gradient(180deg, #1a1838, #110f26);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow-y: auto;
+}
+.offer[open] {
+  animation: offer-in 0.5s var(--ease) both;
+}
+.offer::backdrop {
+  background: rgba(5, 6, 15, 0.7);
+  backdrop-filter: blur(4px);
+}
+.offer__inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  padding: var(--s-7) var(--s-5) var(--s-5);
+  text-align: center;
+}
+.offer__inner:focus {
+  outline: none;
+}
+.offer__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.offer__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 7vw, 42px);
+  line-height: 1.05;
+  color: var(--gold-bright);
+  text-wrap: balance;
+}
+.offer__text {
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.offer__cta {
+  width: 100%;
+  justify-content: center;
+}
+.offer__later {
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.offer__later:hover {
+  color: var(--text);
+}
+.offer__terms {
+  max-width: 360px;
+  font-size: 12.5px;
+}
+@media (max-width: 420px) {
+  .offer .eyebrow {
+    letter-spacing: 0.16em;
+  }
+  .offer .eyebrow::before {
+    display: none;
+  }
+}
+@keyframes offer-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer[open] {
+    animation: none;
+  }
+}

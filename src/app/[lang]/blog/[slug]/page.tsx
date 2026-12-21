@@ -6,7 +6,9 @@ import { cardById, cardImage } from "@/content/cards";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales } from "@/i18n/config";
 import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
+import { getPrices } from "@/config/pricing";
 import { Analytics } from "@/components/Analytics";
+import { LaunchOffer } from "@/components/LaunchOffer";
 import { BlogPost } from "@/components/Blog";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -114,6 +116,7 @@ export default async function PostPage({ params }: Props) {
       </main>
       <Footer lang={post.lang} t={t} alternates={paths} />
       <Analytics lang={post.lang} />
+      <LaunchOffer t={t.offer} from={{ lang: post.lang, page: "blog", term: post.slug }} price={getPrices(post.lang).annual} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(post) }} />
     </>
   );

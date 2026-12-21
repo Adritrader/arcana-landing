@@ -59,6 +59,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | ✅ W34 | 🟠 | Falta | La portada no enseña el blog ni los significados, y el blog tiene pocas guías | — |
 | ✅ W35 | 🟠 | Falta | El blog solo existe en español | — |
 | ✅ W36 | 🟠 | Falta | Analítica compartida con la app y panel de métricas en `/admin/` | M32, M33 |
+| ✅ W37 | 🟠 | Falta | Oferta de inauguración y panel de administración completo (usuarios, dinero, avisos) | M33, M34 |
 
 ---
 
@@ -293,6 +294,16 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
   - **Privacidad y cookies** en los 5 idiomas: registro de actividad de la app, preguntas de la bienvenida, GTM, publicidad (ninguna activa) y almacenamiento de sesión. Además se corrige lo de la fecha de nacimiento: desde el 16-12-2026 la app la guarda en la cuenta, no solo en el dispositivo.
 - **Pendiente tuyo:** configurar el contenedor ([M32](TAREAS-MANUALES.md#m32)), desplegar las métricas de la app y rellenar los 30 días anteriores ([M33](TAREAS-MANUALES.md#m33)) y que el abogado revise los textos nuevos ([M14](TAREAS-MANUALES.md#m14)).
 - **Comprobar tras publicar:** con las cookies rechazadas, ninguna petición a `googletagmanager.com`; al aceptarlas, sí, y en *Vista previa* de GTM `cta_click` con `location: hero` al pulsar el botón del hero.
+
+### W37 · Oferta de inauguración y panel de administración completo — Falta
+- [x] **Hecho el 21-12-2026.** **Qué pasaba:** no había nada que anunciara la prueba gratis de 7 días. El panel no decía de dónde venía cada usuario ni qué hacía en la app (solo nombres técnicos de eventos), no tenía nada de dinero ni avisaba de nada.
+- **Arreglo:**
+  - **Oferta de inauguración** (`components/LaunchOffer.tsx`): ventana con los 7 días gratis del plan anual en la portada, el blog y las cartas, una vez por visita y después del banner de cookies. Sin fecha de fin, así que el texto no habla de tiempo limitado. Mide `offer_view`, `offer_dismiss` y `plan_select` con `location: offer`; el botón lleva `paywall=annual` y `utm_medium=offer`.
+  - **Panel** con menú lateral: Inicio, Usuarios, Actividad, Monetización, Finanzas, Analíticas y Avisos (README, «Panel de administración»). Usuarios con procedencia (web o directo a la app), dispositivo y país; la actividad, en frases; gráficos de ingresos, MRR y suscriptores; avisos de compras e hitos al momento.
+  - **Servidor de la app** (desplegado el 21-12-2026): copia de suscripciones, cobros y reembolsos de Stripe y los avisos.
+  - **Privacidad y cookies** en los 5 idiomas: los importes y fechas de cobros y reembolsos, y la fila `mistique_offer`.
+- **Pendiente tuyo:** rellenar los días anteriores y traer el historial de Stripe ([M33](TAREAS-MANUALES.md#m33)), añadir 3 eventos al webhook de Stripe ([M34](TAREAS-MANUALES.md#m34)) y la regla de GTM de los eventos nuevos ([M32](TAREAS-MANUALES.md#m32)).
+- **Comprobar tras publicar:** en una ventana privada, acepta las cookies y espera 6 s: sale la oferta; al recargar ya no sale.
 
 ---
 

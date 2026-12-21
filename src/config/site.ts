@@ -69,7 +69,17 @@ export const webAppHost = (appLocation.host + appLocation.pathname).replace(/\/$
 export const meaningsUrl = (l: Locale) => `/${l}/${l === "it" ? "tarocchi" : "tarot"}/`;
 
 /** Dónde está el botón que lleva a la app: `utm_medium` del enlace y `location` del evento `cta_click`. */
-export type CtaLocation = "nav" | "hero" | "pricing" | "final" | "blog" | "card_page" | "card_index";
+export type CtaLocation = "nav" | "hero" | "pricing" | "final" | "blog" | "card_page" | "card_index" | "offer";
+
+/**
+ * Modal de la oferta de inauguración (components/LaunchOffer.tsx): anuncia la prueba gratis del plan
+ * anual (`TRIAL_DAYS` en config/pricing.ts, `STRIPE_TRIAL_DAYS` en las functions de la app) y lleva a
+ * la app con `paywall=annual`. Sale una vez por visita, en la portada, el blog y las cartas.
+ * - `enabled: false` lo quita.
+ * - `until` (AAAA-MM-DD, último día incluido) lo apaga solo; `null` = sin fecha de fin. Sin fecha, el
+ *   texto no puede decir «por tiempo limitado» ni meter prisa (sería publicidad engañosa).
+ */
+export const launchOffer: { enabled: boolean; until: string | null } = { enabled: true, until: null };
 
 /**
  * Desde qué página se sale a la app: `page` va en `utm_campaign` y `lang` en `utm_content`.

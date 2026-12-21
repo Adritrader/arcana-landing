@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getPrices } from "@/config/pricing";
 import { ogImage, site, type AppFrom } from "@/config/site";
 import { getMeaning, meaningImage, meaningLanguages, meaningPath, meaningsOf, meaningsPath, meaningsSegment } from "@/content/meanings";
 import { fill, getDictionary } from "@/i18n";
@@ -8,6 +9,7 @@ import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
 import { Analytics } from "./Analytics";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { LaunchOffer } from "./LaunchOffer";
 import type { LangPaths } from "./LangMenu";
 import { MeaningPage, MeaningsHub, meaningSummary } from "./Meanings";
 import { Starfield } from "./Starfield";
@@ -48,6 +50,7 @@ function Shell({ lang, paths, card, children, jsonLd }: { lang: Locale; paths: L
       </main>
       <Footer lang={lang} t={t} alternates={paths} />
       <Analytics lang={lang} card={card} />
+      <LaunchOffer t={t.offer} from={from} price={getPrices(lang).annual} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
     </>
   );

@@ -179,6 +179,16 @@ const es = {
     micro: "{days} días gratis en el plan anual si es tu primera suscripción; luego {price} / año. Cancela antes y no pagas nada.",
     trust: ["Cancela cuando quieras", "Pago seguro con Stripe", "En el móvil, la tablet y el ordenador"],
   },
+  /** Modal de la oferta de inauguración (components/LaunchOffer.tsx): la prueba gratis del plan anual. */
+  offer: {
+    eyebrow: "Oferta de inauguración",
+    title: "{days} días de Mistique+ gratis",
+    text: "Estrenamos Mistique y queremos que lo pruebes entero: consultas ilimitadas, todas las tiradas, tu cielo completo y las barajas históricas.",
+    terms: "Con el plan anual, si es tu primera suscripción. Si no cancelas antes de que acabe la prueba, se cobran {price} al año. Cancela cuando quieras desde la app.",
+    cta: "Empezar mis {days} días gratis",
+    later: "Ahora no",
+    close: "Cerrar",
+  },
   /** Portada, capítulo VI: los significados y las guías del blog (enlaces internos y contenido para aprender). */
   learn: {
     eyebrow: "Aprende",

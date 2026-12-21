@@ -14,7 +14,8 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | 2 | ✅ [M2](#m2) Variables de Firebase en Vercel | 10 min | Sin ellas no funcionan ni `/admin/` ni la newsletter |
 | 3 | [M3](#m3) Regla de Firestore de la newsletter | 10 min | Sin ella las altas fallan |
 | 4 | [M32](#m32) Configurar GTM para la landing y la app | 30 min | Desde el 21-12-2026 la landing usa el contenedor de la app: hasta configurarlo, GA4 no recibe nada de la landing |
-| 5 | [M33](#m33) Desplegar las métricas de la app y rellenar 30 días | 15 min | Sin ellas, la pestaña «Métricas» de `/admin/` está vacía |
+| 5 | [M33](#m33) Rellenar 30 días de métricas y traer el historial de Stripe | 5 min | Sin ello, «Analíticas» y «Finanzas» de `/admin/` están vacías |
+| 5b | [M34](#m34) Añadir 3 eventos al webhook de Stripe | 5 min | Sin ellos no se guardan los cobros nuevos ni llegan los avisos de compras |
 | 6 | [M7](#m7) Datos de recogida en GA4/GTM | 10 min | Ahora mismo podría capturar emails de los formularios |
 | 7 | ✅ [M5](#m5) Precios en Stripe: 5,99 €/mes y 39,99 €/año (✅ [M6](#m6) moneda: euros) | 10 min | La landing ya enseña esos importes y la app aún cobra otros |
 | 8 | ✅ [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
@@ -95,19 +96,19 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 - [ ] **Configurar el contenedor de GTM para la landing y la app** (`GTM-TLF8XKCL`, en [tagmanager.google.com](https://tagmanager.google.com)). Lo pide el repo de la app (`docs/landing-analitica.md` §5); detalles de la landing en el README («Analítica»).
   - **Situación (21-12-2026):** la landing carga ya el contenedor de la app, solo con permiso de analítica, y deja en el `dataLayer` `site: 'landing'` y sus eventos. La app pone `site: 'app'` y envía a GA4 por su cuenta (Firebase Analytics), no por GTM. **Hasta que hagas esto, GA4 no recibe nada de la landing**: mejor antes de publicar el cambio o justo después.
   - **Antes:** Vercel → *Settings → Environment Variables*. Si existe `NEXT_PUBLIC_GTM_ID` con el contenedor antiguo, bórrala (el código ya trae `GTM-TLF8XKCL`) y vuelve a desplegar.
-  1. **Variables:** *Variables → Variables definidas por el usuario → Nueva → Variable de capa de datos* (versión 2), una por nombre: `site`, `user_id`, `lang`, `premium`, `display`, `location`, `label`, `plan`, `faq_id`, `card`, `card_id`, `spread`, `reason`, `product`, `value`, `currency`, `trial`, `method`, `step`, `intents`, `experience`, `heard_from`, `screen_name`, `page_path`. En *Variables integradas*, activa *Event*, *Page Hostname* y *Page Path*.
+  1. **Variables:** *Variables → Variables definidas por el usuario → Nueva → Variable de capa de datos* (versión 2), una por nombre: `site`, `user_id`, `lang`, `premium`, `display`, `location`, `label`, `plan`, `faq_id`, `card`, `card_id`, `spread`, `reason`, `product`, `value`, `currency`, `trial`, `method`, `step`, `intents`, `experience`, `heard_from`, `screen_name`, `page_path`, `offer`. En *Variables integradas*, activa *Event*, *Page Hostname* y *Page Path*.
   2. **Activadores:**
 
      | Nombre | Tipo | Condición |
      | --- | --- | --- |
      | Landing · Inicio | Inicialización | `site` es igual a `landing` |
-     | Landing · Eventos | Evento personalizado, nombre `^(cta_click\|plan_select\|lang_switch\|faq_open\|card_page_view\|newsletter_signup\|contact_mailto)$` (usar regex) | `site` es igual a `landing` |
+     | Landing · Eventos | Evento personalizado, nombre `^(cta_click\|plan_select\|lang_switch\|faq_open\|card_page_view\|newsletter_signup\|contact_mailto\|offer_view\|offer_dismiss)$` (usar regex) | `site` es igual a `landing` |
      | App · Conversiones | Evento personalizado, nombre `^(sign_up\|onboarding_complete\|purchase_start\|purchase_success)$` (usar regex) | `site` es igual a `app` |
      | App · Pantalla | Evento personalizado, nombre `screen_view` | `site` es igual a `app` |
 
   3. **Etiquetas de GA4 (solo la landing):**
      - *Etiqueta de Google*, ID `G-R5MT3ZVNES`, activador **Landing · Inicio**. **Nunca** *All Pages* a secas: en la app también se dispararía y cada página contaría dos veces.
-     - *Google Analytics: evento GA4*, nombre `{{Event}}`, parámetros `location`, `label`, `plan`, `faq_id`, `card` y `lang` (cada uno con su variable), activador **Landing · Eventos**.
+     - *Google Analytics: evento GA4*, nombre `{{Event}}`, parámetros `location`, `label`, `plan`, `faq_id`, `card`, `offer` y `lang` (cada uno con su variable), activador **Landing · Eventos**.
      - En las dos: *Configuración avanzada → Configuración de consentimiento → Requerir consentimiento adicional* → `analytics_storage`. Así, si alguien retira el permiso sin recargar la página, no sale nada más.
      - **Ninguna etiqueta de GA4 con activadores de la app.** Sus eventos ya llegan a GA4.
   4. **Anuncios, solo si haces campañas.** Con el activador **App · Conversiones** y una tabla de consulta sobre `{{Event}}`: `sign_up` → `CompleteRegistration` (Meta y TikTok) o la conversión «Registro» (Google Ads); `purchase_start` → `InitiateCheckout`; `purchase_success` → `Subscribe` (o `StartTrial` si `trial` es `true`) en Meta, `CompletePayment` en TikTok y la conversión «Compra» en Google Ads, con `{{value}}` y `{{currency}}`. Cada etiqueta de anuncios exige consentimiento: *Requerir consentimiento adicional* → `ad_storage` (y `ad_user_data` en las de Google). Activa también *Administrador → Configuración del contenedor → Habilitar la vista general del consentimiento*.
@@ -165,6 +166,8 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
     - transferencias internacionales (Google, Stripe, Vercel, PostHog)
     - modo de consentimiento de GA4 (M32)
     - lo añadido el 21-12-2026 a privacidad y cookies (W36): registro de actividad de la app, preguntas de la bienvenida (con su base legal), fecha de nacimiento en la cuenta, Google Tag Manager, publicidad y almacenamiento de sesión
+    - y después (W37): guardamos el importe y la fecha de cada cobro y reembolso de Stripe, y la fila `mistique_offer` de la política de cookies
+    - la oferta de inauguración (W37): las condiciones de la prueba gratis en la ventana y que no tenga fecha de fin
     - newsletter (M16)
   - **Después:** actualiza `legalUpdated` en `src/config/site.ts`.
 
@@ -201,11 +204,19 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
   - Si cambias `CONSENT_VERSION` en la landing (`src/lib/consent.ts`), cambia también `VERSION` en la app, o volverá a preguntar.
 
 ### M33
-- [ ] **Desplegar las métricas de la app y rellenar los 30 días anteriores** (→ W36).
-  - **Situación (21-12-2026):** en el repo de la app, el cálculo de métricas (`functions/src/metrics.ts`, `shared/metrics.ts`), el registro de actividad y sus reglas e índices estaban sin commit. La pestaña «Métricas» de `/admin/` lee lo que escriben.
-  1. En la app: súbelo y `npm run deploy:backend` (reglas, índices y las funciones `computeMetrics` y `refreshMetrics`). Pon tu email en `ADMIN_EMAILS` de las functions.
-  2. En `/admin/#metricas` → «Rellenar días…», del día 30 antes a ayer → *Calcular*. Con lo que el servidor ya guardaba salen usuarios activos, cuentas nuevas, activación y retención; sesiones, pantallas y embudo empiezan el día del despliegue.
-  - **Hecho cuando:** la pestaña enseña las cifras de ayer y, a la mañana siguiente, un día más sin tocar nada.
+- [ ] **Rellenar los 30 días anteriores de métricas y traer el historial de Stripe** (→ W36, W37).
+  - **Situación (21-12-2026):** el servidor de la app ya está desplegado (funciones, reglas e índices; `ADMIN_EMAILS` puesto). Pero el cálculo nocturno aún no ha corrido nunca, así que no hay ningún día en `metricsDaily`: por eso «Analíticas» salía vacía. Tampoco hay copia de los cobros anteriores al despliegue.
+  1. En `/admin/#analiticas` → «Rellenar días…», del día 30 antes a ayer → *Calcular*. Con lo que el servidor ya guardaba salen usuarios activos, cuentas nuevas, activación y retención; sesiones, pantallas y embudo empiezan el 21-12-2026, cuando se publicó la medición de la app.
+  2. En `/admin/#finanzas` → «Traer historial de Stripe». Copia suscripciones, cobros y reembolsos (de prueba y reales) sin generar avisos. Se puede repetir sin duplicar nada.
+  - **Hecho cuando:** «Analíticas» enseña las cifras de ayer y, a la mañana siguiente, un día más sin tocar nada; «Finanzas» enseña los cobros que ves en Stripe.
+
+### M34
+- [ ] **Añadir 3 eventos al webhook de Stripe** (→ W37). En [dashboard.stripe.com](https://dashboard.stripe.com) → *Desarrolladores → Webhooks* → el destino de `stripeWebhook` → *Editar destino* → *Eventos*. Hazlo en el modo de prueba y, si ya tienes destino en el modo real, también allí.
+  - `invoice.paid`: guarda cada cobro y avisa en el panel de la compra o la renovación.
+  - `invoice.payment_failed`: avisa de un cobro fallido.
+  - `charge.refunded`: guarda el reembolso y avisa.
+  - Sin ellos las suscripciones siguen funcionando, pero «Finanzas» no recibe cobros nuevos y no llegan esos avisos (los de pruebas y cancelaciones sí, porque salen de los eventos de suscripción que ya tienes).
+  - **Comprobar:** en el modo de prueba, haz una compra con la tarjeta `4242 4242 4242 4242`: en `/admin/#avisos` sale «Prueba gratis…» o «Nueva suscripción…» en unos segundos.
 
 ### M18
 - [ ] **Avisarme si cambias `recomputePremium`** (`functions/src/entitlements.ts`). El panel `/admin/` tiene una copia que debe dar exactamente el mismo resultado.

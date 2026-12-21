@@ -4,6 +4,7 @@ import { orgNode, toJsonLd } from "@/lib/jsonld";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
 import { Analytics } from "@/components/Analytics";
+import { LaunchOffer } from "@/components/LaunchOffer";
 import { Decks } from "@/components/Decks";
 import { Effects } from "@/components/Effects";
 import { Faq } from "@/components/Faq";
@@ -127,6 +128,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       </main>
       <Footer lang={lang} t={t} />
       <Analytics lang={lang} />
+      <LaunchOffer t={t.offer} from={{ lang, page: "home" }} price={prices.annual} />
       <Effects />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lang) }} />
     </>

@@ -223,7 +223,7 @@ Ya está bien y no hay que tocarlo: export estático (rápido), URL limpias con 
 **GA4 (desde M32):**
 - Visitas que entran por `/es/blog/*`.
 - `cta_click` con `location = blog`, por página: qué artículo manda más gente a la app. Desde las cartas, `location = card_page`.
-- En la app: cuentas nuevas que llegan con `utm_campaign=blog` (`utm_term` dice el artículo). El panel `/admin/#metricas` las cuenta por procedencia.
+- En la app: cuentas nuevas que llegan con `utm_campaign=blog` (`utm_term` dice el artículo). El panel las cuenta por procedencia (`/admin/#analiticas`; en `/admin/#usuarios`, una por una).
 
 **Revisión mensual (30 minutos):**
 1. En Search Console, las búsquedas con impresiones pero sin clics. ¿Hay que ampliar o retitular algún artículo?

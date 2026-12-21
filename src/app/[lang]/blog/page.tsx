@@ -5,7 +5,9 @@ import { blogLocales, blogUrl, hasBlog, postsFor, postUrl } from "@/content/blog
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
 import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
+import { getPrices } from "@/config/pricing";
 import { Analytics } from "@/components/Analytics";
+import { LaunchOffer } from "@/components/LaunchOffer";
 import { BlogIndex } from "@/components/Blog";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -93,6 +95,7 @@ export default async function BlogPage({ params }: Props) {
       </main>
       <Footer lang={lang} t={t} alternates={paths} />
       <Analytics lang={lang} />
+      <LaunchOffer t={t.offer} from={{ lang, page: "blog" }} price={getPrices(lang).annual} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lang) }} />
     </>
   );

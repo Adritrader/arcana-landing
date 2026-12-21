@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { collection, getDocs, limit, orderBy, query, where } from "firebase/firestore";
+import { useMemo, useState } from "react";
 import { getFunctions, httpsCallable } from "firebase/functions";
 import { CARDS } from "@/content/cards";
-import { app, db } from "@/lib/firebase";
+import { app } from "@/lib/firebase";
+import { loadMetrics, useLoad } from "../data";
 import { errorText, fmtDate } from "../format";
 import { BarList, Columns, DataTable, FunnelBars, Kpi, Legend, LineChart, type BarRow, type Delta } from "./charts";
 import {
@@ -50,9 +50,11 @@ function deltaRate(a: number | null | undefined, b: number | null | undefined, v
   return { text: `${pp > 0 ? "+" : "−"}${fmtDec(Math.abs(pp))} p. p. frente al ${vs}`, dir: pp > 0 ? "up" : "down" };
 }
 
-export function Metrics() {
-  const [days, setDays] = useState<DailyMetrics[] | null>(null);
-  const [loading, setLoading] = useState(false);
+/** `extra`: tarjetas que van debajo (países, horarios…), aunque aún no haya métricas diarias. */
+export function Metrics({ extra }: { extra?: React.ReactNode }) {
+  const metrics = useLoad("metrics", () => loadMetrics(LOAD_DAYS));
+  const days = metrics.data ?? (metrics.error ? [] : null);
+  const loading = metrics.loading;
   const [error, setError] = useState<string | null>(null);
   const [period, setPeriod] = useState<Period>(30);
   const [busy, setBusy] = useState<string | null>(null);
@@ -60,23 +62,7 @@ export function Metrics() {
   const [from, setFrom] = useState(() => addDays(today(), -30));
   const [to, setTo] = useState(() => addDays(today(), -1));
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const q = query(collection(db, "metricsDaily"), where("date", ">=", addDays(today(), -LOAD_DAYS)), orderBy("date"), limit(120));
-      setDays((await getDocs(q)).docs.map((d) => d.data() as DailyMetrics));
-    } catch (e) {
-      setError(errorText(e));
-      setDays((d) => d ?? []);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
+  const load = metrics.reload;
 
   /** Sin rango: hoy hasta ahora. Con rango: por tramos de `CHUNK` días, en orden (cada día usa los anteriores). */
   const recompute = async (r?: { from: string; to: string }) => {
@@ -99,7 +85,7 @@ export function Metrics() {
         }
       }
       setOk(r ? `Calculados del ${shortDay(r.from)} al ${shortDay(r.to)}.` : "Hoy, recalculado hasta ahora.");
-      await load();
+      load();
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -114,7 +100,7 @@ export function Metrics() {
   return (
     <section className="viz-page">
       <div className="adm-head">
-        <h1 className="adm-h1">Métricas</h1>
+        <h1 className="adm-h1">Analíticas</h1>
         <p className="adm-mute adm-small">
           {data?.computedAt ? `Último cálculo: ${fmtDate(data.computedAt)}` : "Se calculan cada noche a las 00:30 (hora de Madrid)."}
         </p>
@@ -165,13 +151,14 @@ export function Metrics() {
       {busy && <p className="adm-ok" role="status">{busy} Puede tardar unos minutos: no cierres la pestaña.</p>}
       {ok && <p className="adm-ok" role="status">{ok}</p>}
       {error && <p className="adm-error">{error}</p>}
+      {metrics.error != null && <p className="adm-error">{errorText(metrics.error)}</p>}
 
       {days === null && <p className="adm-mute">Cargando…</p>}
       {days !== null && !days.length && (
         <div className="adm-card adm-empty">
-          <p>Aún no hay métricas en Firestore (`metricsDaily`).</p>
+          <p>Aún no hay métricas diarias calculadas.</p>
           <p className="adm-mute adm-small">
-            Se calculan cada noche. Para empezar, rellena los últimos 30 días con «Rellenar días…» o calcula hoy con «Actualizar hoy».
+            Se calculan solas cada noche a las 00:30. Para no esperar: «Rellenar días…» (los últimos 30 días) y luego «Actualizar hoy». Tarda unos minutos.
           </p>
         </div>
       )}
@@ -180,6 +167,7 @@ export function Metrics() {
           <Dashboard data={data} period={period} />
         </div>
       )}
+      {extra}
     </section>
   );
 }

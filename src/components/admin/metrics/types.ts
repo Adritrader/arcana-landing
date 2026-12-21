@@ -139,6 +139,31 @@ export function addDays(date: string, n: number): string {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
 
+/** Diferencia (ms) entre la hora de `tz` y la UTC en el instante `ms`. */
+function tzOffset(ms: number, tz: string): number {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(ms)
+      .map((x) => [x.type, x.value]),
+  );
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - Math.floor(ms / 1000) * 1000;
+}
+
+/** Medianoche de `date` (AAAA-MM-DD) en Madrid, en ms. */
+export function startOfDay(date: string, tz = METRICS_TZ): number {
+  const [y, m, d] = date.split("-").map(Number);
+  const guess = Date.UTC(y, m - 1, d);
+  const t = guess - tzOffset(guess, tz);
+  return guess - tzOffset(t, tz);
+}
+
+/** Día de Madrid (AAAA-MM-DD) de un instante. */
+export const dayOf = (ms: number) => new Intl.DateTimeFormat("en-CA", { timeZone: METRICS_TZ }).format(ms);
+/** Hora de Madrid (0–23) de un instante. */
+export const hourOf = (ms: number) => Number(new Intl.DateTimeFormat("en-GB", { timeZone: METRICS_TZ, hour: "2-digit", hourCycle: "h23" }).format(ms));
+/** Mes (AAAA-MM) de Madrid de un instante. */
+export const monthOf = (ms: number) => dayOf(ms).slice(0, 7);
+
 const shortFmt = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", timeZone: "UTC" });
 const longFmt = new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 /** «12 dic». */
@@ -182,6 +207,43 @@ export const fmtDec = (n: number | null | undefined) => (n == null ? "—" : dec
 /** 0,234 → «23 %» (una cifra decimal si es menor que 10 %). */
 export const fmtPct = (r: number | null | undefined) =>
   r == null ? "—" : `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: r < 0.1 ? 1 : 0 }).format(r * 100)} %`;
+const moneyFmt = new Map<string, Intl.NumberFormat>();
+/** Céntimos → «29,99 €». Sin decimales si `round`. */
+export function fmtMoney(cents: number | null | undefined, currency = "eur", round = false): string {
+  if (cents == null) return "—";
+  const key = `${currency}:${round}`;
+  let f = moneyFmt.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat("es-ES", { style: "currency", currency: currency.toUpperCase(), ...(round ? { maximumFractionDigits: 0 } : {}) });
+    moneyFmt.set(key, f);
+  }
+  return f.format(cents / 100);
+}
+
+const monthFmt = new Intl.DateTimeFormat("es-ES", { month: "short", year: "2-digit", timeZone: "UTC" });
+const monthLongFmt = new Intl.DateTimeFormat("es-ES", { month: "long", year: "numeric", timeZone: "UTC" });
+/** «2026-12» → «dic 26». */
+export const shortMonth = (month: string) => monthFmt.format(new Date(`${month}-15T12:00:00Z`));
+/** «2026-12» → «diciembre de 2026». */
+export const longMonth = (month: string) => monthLongFmt.format(new Date(`${month}-15T12:00:00Z`));
+export function addMonths(month: string, n: number): string {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + n, 15)).toISOString().slice(0, 7);
+}
+
+/** Hace cuánto: «hace 5 min», «ayer a las 10:32», «12 dic, 10:32». */
+export function ago(ms: number | null | undefined): string {
+  if (!ms) return "—";
+  const s = (Date.now() - ms) / 1000;
+  if (s < 60) return "ahora mismo";
+  if (s < 3600) return `hace ${Math.floor(s / 60)} min`;
+  const time = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: METRICS_TZ }).format(ms);
+  const d = dayOf(ms);
+  if (d === today()) return `hoy, ${time}`;
+  if (d === addDays(today(), -1)) return `ayer, ${time}`;
+  return `${shortDay(d)}, ${time}`;
+}
+
 /** 95 → «1 min 35 s». */
 export function fmtSecs(s: number | null | undefined): string {
   if (s == null) return "—";
