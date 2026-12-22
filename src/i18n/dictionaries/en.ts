@@ -2,9 +2,9 @@ import type { Dictionary } from "./es";
 
 const en: Dictionary = {
   meta: {
-    title: "Mistique Tarot — Card of the day and daily tarot",
+    title: "Mistique Tarot — Free tarot reading and card of the day",
     description:
-      "Draw your card of the day and ask the tarot daily: 78 cards with hand-written meanings, historical decks and a daily ritual. Nothing to download.",
+      "A free tarot reading every day: your card of the day and one question about love, work or what lies ahead. 78 cards with hand-written meanings.",
     ogAlt: "The Star revealed against a night sky — Mistique Tarot",
   },
   a11y: {

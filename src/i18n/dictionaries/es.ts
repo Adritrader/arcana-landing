@@ -5,9 +5,9 @@
  */
 const es = {
   meta: {
-    title: "Mistique Tarot — Carta del día y tarot diario",
+    title: "Mistique Tarot — Lectura de tarot gratis y carta del día",
     description:
-      "Saca tu carta del día y consulta el tarot cada día: 78 cartas con significados escritos a mano, barajas históricas y un ritual diario. Sin descargar nada.",
+      "Lectura de tarot gratis cada día: tu carta del día y una consulta sobre amor, trabajo o lo que está por venir. 78 cartas con significados escritos a mano.",
     ogAlt: "La Estrella revelada sobre un cielo nocturno — Mistique Tarot",
   },
   a11y: {

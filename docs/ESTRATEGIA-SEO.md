@@ -74,7 +74,7 @@ Observado con un buscador desde EE. UU.: confírmalo con Google España en Searc
 ## 3. Arquitectura
 
 ```
-mistiquetarot.com/es/                    portada: marca, «carta del día», «tarot diario»
+mistiquetarot.com/es/                    portada: marca, «lectura de tarot gratis», «carta del día»
 mistiquetarot.com/es/blog/               índice de guías
 mistiquetarot.com/es/blog/<tema>/        una guía por búsqueda
 mistiquetarot.com/es/tarot/              índice de las 78 cartas (en italiano, /it/tarocchi/)
@@ -110,7 +110,8 @@ Las búsquedas son las de intención clara en cada tema, **sin volumen inventado
 
 | Grupo | Búsquedas | Página que las cubre | Estado |
 |---|---|---|---|
-| Marca | mistique tarot, mistique tarot app | Portada | ✅ |
+| Marca | mistique tarot, mistique tarot app (en Search Console también salen «mystique tarot» y «tarot místico») | Portada | ✅ |
+| Lectura gratis | lectura de tarot gratis, tirada de tarot gratis, lectura de cartas, tarot online gratis | Portada: título y descripción desde el 22-12-2026 (la lectura se hace en la app: carta del día y 1 consulta al día con las 5 tiradas básicas, con cuenta gratuita) | Título ✅ |
 | Carta del día | carta del día tarot, tarot del día, tarot diario, carta del tarot de hoy | Portada (hacerlo) + [artículo](https://mistiquetarot.com/es/blog/carta-del-dia-tarot/) (cómo leerla) | ✅ |
 | Significado de cada carta | «<carta> tarot», «<carta> significado», «<carta> invertida», «<carta> amor», «<carta> sí o no» | Páginas de significados (`/es/tarot/<carta>/`) | ✅ |
 | Arcanos | arcanos mayores, arcanos mayores significado, 22 arcanos | [Artículo](https://mistiquetarot.com/es/blog/arcanos-mayores-significado/) | ✅ |
@@ -128,6 +129,7 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 | | Inglés | Portugués (Brasil) | Francés | Italiano |
 |---|---|---|---|---|
+| Lectura gratis (título de la portada desde el 22-12-2026) | free tarot reading, card reading, read my cards | leitura de tarô grátis, tarô grátis | tirage de tarot gratuit | tarocchi gratis, lettura tarocchi gratis |
 | Carta del día | tarot card of the day, daily tarot | carta do dia tarô, tarô do dia | carte du jour tarot, tirage du jour | carta del giorno tarocchi |
 | Sí o no | yes or no tarot | tarô sim ou não | tarot oui non | tarocchi sì o no |
 | Tres cartas | three card tarot spread | tiragem de três cartas | tirage en 3 cartes | stesa a tre carte |
