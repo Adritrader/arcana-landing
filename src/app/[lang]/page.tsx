@@ -1,6 +1,6 @@
 import { site } from "@/config/site";
 import { PLAN_PRICES, getPrices } from "@/config/pricing";
-import { orgNode, toJsonLd } from "@/lib/jsonld";
+import { orgNode, toJsonLd, websiteNode } from "@/lib/jsonld";
 import { getDictionary } from "@/i18n";
 import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
 import { Analytics } from "@/components/Analytics";
@@ -64,16 +64,8 @@ function jsonLd(lang: Locale) {
     },
     ...(site.social.length ? { sameAs: site.social } : {}),
   };
-  const website = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${site.url}/#website`,
-    name: site.name,
-    url: `${site.url}/${lang}/`,
-    description: t.meta.description,
-    inLanguage: htmlLang[lang],
-    publisher: { "@id": org["@id"] },
-  };
+  // El mismo `WebSite` que la raíz `/`: una sola web en cinco idiomas.
+  const website = websiteNode();
   const app = {
     "@context": "https://schema.org",
     "@type": "WebApplication",

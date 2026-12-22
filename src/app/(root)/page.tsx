@@ -1,5 +1,6 @@
 import { defaultLocale, htmlLang, localeNames, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n";
+import { orgNode, toJsonLd, websiteNode } from "@/lib/jsonld";
 
 /**
  * `/` → `/es/`, `/en/`… según la elección guardada o el idioma del navegador.
@@ -34,6 +35,8 @@ export default function RootPage() {
           </ul>
         </div>
       </main>
+      {/* El `WebSite` va aquí, en la raíz del dominio: es de donde Google saca el nombre del sitio. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd([orgNode(), websiteNode()]) }} />
     </>
   );
 }

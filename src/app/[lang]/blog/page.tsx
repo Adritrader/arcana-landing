@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ogImage, site } from "@/config/site";
 import { blogLocales, blogUrl, hasBlog, postsFor, postUrl } from "@/content/blog";
 import { getDictionary } from "@/i18n";
-import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
+import { hreflangs, htmlLang, isLocale, locales, ogLocale, type Locale } from "@/i18n/config";
 import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
 import { getPrices } from "@/config/pricing";
 import { Analytics } from "@/components/Analytics";
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang) || !hasBlog(lang)) return {};
   const t = getDictionary(lang).blog;
-  const languages: Record<string, string> = Object.fromEntries(blogLocales.map((l) => [htmlLang[l], blogUrl(l)]));
+  const languages = hreflangs(Object.fromEntries(blogLocales.map((l) => [l, blogUrl(l)])));
   languages["x-default"] = blogUrl(blogLocales.includes("es") ? "es" : blogLocales[0]);
   const image = ogImage(lang, getDictionary(lang).meta.ogAlt);
   return {
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: site.name,
       title: t.metaTitle,
       description: t.description,
-      locale: htmlLang[lang].replace("-", "_"),
+      locale: ogLocale[lang],
       images: [image],
     },
     twitter: { card: "summary_large_image", title: t.metaTitle, description: t.description, images: [image] },

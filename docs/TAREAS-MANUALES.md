@@ -20,7 +20,7 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
 | 7 | ✅ [M5](#m5) Precios en Stripe: 5,99 €/mes y 39,99 €/año (✅ [M6](#m6) moneda: euros) | 10 min | La landing ya enseña esos importes y la app aún cobra otros |
 | 8 | ✅ [M23](#m23) `SITE_URL` de la app | 5 min | Las páginas de significados tienen el canonical en `mistique.example.com` |
 | 9 | [M13](#m13) Datos del titular | 5 min | Los exige el aviso legal |
-| 10 | [M9](#m9) Search Console: reenviar el sitemap e indexar el blog y los significados | 15 min | Sin esto, Google tarda mucho más en encontrar el blog y los significados |
+| 10 | [M9](#m9) Search Console: pedir la indexación de las páginas clave (sitemap ✅ reenviado el 22-12-2026) | 10 min al día, 3 días | Sin esto, Google tarda mucho más en encontrar el blog y los significados |
 | 11 | [M28](#m28) Bing Webmaster Tools (IndexNow ya enviado) | 5 min | De Bing beben Copilot y la búsqueda de ChatGPT: sin él, esos asistentes no encuentran la web |
 | 12 | ✅ [M27](#m27) Decidir dónde viven los significados | Decisión | Hecho: ya están en `mistiquetarot.com/xx/tarot/` |
 | 13 | El resto | — | Por secciones, abajo |
@@ -130,9 +130,10 @@ decisiones de negocio y temas legales. Revisado el 15-12-2026 contra producción
   - **Propiedad:** mejor de tipo *Dominio* (registro TXT en Porkbun), que cubre `mistiquetarot.com`, `www` y `app`. La meta de verificación ya está en todas las páginas por si usas *Prefijo de URL*. En ese caso, el prefijo debe ser el dominio que elijas en M1.
   - **Sitemaps:**
     - [x] ✅ `https://mistiquetarot.com/sitemap.xml` enviado.
-    - [ ] **Vuelve a enviarlo:** desde el 16-12-2026 tiene 435 URL, porque incluye el blog y las 395 páginas de significados (que han pasado de la app al dominio principal).
-    - [ ] `https://app.mistiquetarot.com/sitemap.xml`: envíalo también (o, si ya estaba, vuelve a enviarlo). Desde el 17-12-2026 ya no lleva las cartas, solo las 120 guías de la app (tiradas, sí o no y signos).
-  - **Indexación:** en *Inspección de URLs*, solicita la indexación de `/es/`, `/es/tarot/`, `/es/blog/` y los 4 artículos (enlaces en [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §1). Hay un cupo diario; si se acaba, sigue al día siguiente. Las 390 cartas las encuentra Google solo, desde el índice y el sitemap.
+    - [x] ✅ **Reenviado el 22-12-2026** (485 URL: el blog en 5 idiomas, las 395 páginas de significados y las secundarias). Cuando se publique el cambio del 22-12-2026 serán 486, con la raíz `/`. No hace falta reenviarlo: Google vuelve a leerlo solo.
+    - [x] ~~`https://app.mistiquetarot.com/sitemap.xml`~~ Ya no hace falta: desde el 22-12-2026 va vacío, porque las guías de la app ya no se indexan ([ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §3). Si estaba enviado, puedes dejarlo o quitarlo.
+  - **Indexación:** en *Inspección de URLs*, solicita la indexación de las páginas clave. Hay un cupo de unas 10 al día; el orden de cada día está en la [auditoría técnica](AUDITORIA-SEO-TECNICA.md#4-plan-de-indexación) (§4). Las 390 cartas las encuentra Google solo, desde el índice y el sitemap.
+  - **Cuando la app esté publicada con el cambio del 22-12-2026:** inspecciona `https://app.mistiquetarot.com/es/tarot-si-o-no/`. Debe decir que redirige al blog: así Google lo ve antes.
   - **A las 2–4 semanas:** revisa *Indexación de páginas* y dime si hay páginas excluidas.
 - [ ] **Bing Webmaster Tools:** ahora es [M28](#m28), junto con IndexNow.
 

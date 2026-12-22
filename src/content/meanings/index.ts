@@ -52,6 +52,12 @@ const DATA = { es, en, pt, fr, it } as unknown as Record<Locale, Meanings>;
 
 export const meaningsOf = (lang: Locale) => DATA[lang];
 
+/**
+ * Fecha en que se publicaron las cartas en esta web (`datePublished` del JSON-LD y `article:published_time`).
+ * Antes estaban en la app; la fecha de actualización (`updated`) sí cambia con cada `npm run sync:cards`.
+ */
+export const MEANINGS_PUBLISHED = "2026-12-16";
+
 /** El italiano usa `tarocchi`; el resto, `tarot` (las mismas URL que tenían en la app). */
 export const meaningsSegment = (lang: Locale) => (lang === "it" ? "tarocchi" : "tarot");
 export const meaningsPath = (lang: Locale) => `/${lang}/${meaningsSegment(lang)}/`;

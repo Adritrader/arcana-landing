@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ogImage, site } from "@/config/site";
 import { blogUrl, getPost, hasBlog, postLanguages, posts, postUrl, type Post } from "@/content/blog";
-import { cardById, cardImage } from "@/content/cards";
+import { cardImage } from "@/content/cards";
 import { getDictionary } from "@/i18n";
-import { htmlLang, isLocale, locales } from "@/i18n/config";
+import { hreflangs, htmlLang, isLocale, locales, ogLocale } from "@/i18n/config";
 import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
 import { getPrices } from "@/config/pricing";
 import { Analytics } from "@/components/Analytics";
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const lang = post.lang;
   const own = postLanguages(post);
-  const languages: Record<string, string> = Object.fromEntries(Object.entries(own).map(([l, u]) => [htmlLang[l as keyof typeof htmlLang], u]));
+  const languages = hreflangs(own);
   languages["x-default"] = own.es ?? postUrl(lang, post.slug);
   const title = titleOf(post);
   const image = ogImage(lang, getDictionary(lang).meta.ogAlt);
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: site.name,
       title,
       description: post.description,
-      locale: htmlLang[lang].replace("-", "_"),
+      locale: ogLocale[lang],
       publishedTime: post.published,
       modifiedTime: post.updated,
       images: [image],
@@ -84,7 +84,6 @@ function jsonLd(post: Post) {
     dateModified: post.updated,
     keywords: post.keywords.join(", "),
     ...(cover ? { image: `${site.url}${cover}` } : {}),
-    about: { "@type": "Thing", name: cardById(post.cover).text[post.lang].name },
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": `${site.url}${blogUrl(post.lang)}#blog` },

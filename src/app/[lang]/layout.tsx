@@ -6,7 +6,7 @@ import { ogImage, publicRobots, site } from "@/config/site";
 import { CookieBanner } from "@/components/CookieBanner";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { getDictionary } from "@/i18n";
-import { htmlLang, isLocale, locales } from "@/i18n/config";
+import { hreflangs, htmlLang, isLocale, locales, ogLocale } from "@/i18n/config";
 import { pageUrl } from "@/i18n/pages";
 
 export const dynamicParams = false;
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = getDictionary(lang);
-  const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [htmlLang[l], `/${l}/`]));
+  const languages = hreflangs(Object.fromEntries(locales.map((l) => [l, `/${l}/`])));
   languages["x-default"] = "/";
   const image = ogImage(lang, t.meta.ogAlt);
 
@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName: site.name,
       title: t.meta.title,
       description: t.meta.description,
-      locale: htmlLang[lang].replace("-", "_"),
-      alternateLocale: locales.filter((l) => l !== lang).map((l) => htmlLang[l].replace("-", "_")),
+      locale: ogLocale[lang],
+      alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
       images: [image],
     },
     twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: [image] },

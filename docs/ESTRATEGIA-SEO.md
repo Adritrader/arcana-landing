@@ -1,14 +1,14 @@
 # Estrategia de SEO y contenido — Mistique Tarot
 
-Revisada el 19-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
+Revisada el 22-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la portada, el blog y las páginas de significados de las cartas, que hasta el 16-12-2026 estaban en la app (`app.mistiquetarot.com/xx/tarot/`, que ahora redirige).
 
 **En una frase:** Mistique compite por búsquedas de tarot con contenido que explica lo que hace la app (la carta del día, las tiradas, los significados) y termina invitando a hacerlo en ella. Nada de herramientas gratis en la landing ni de artículos en masa.
 
 **Lo primero que hay que hacer (tú):**
-1. Enviar los sitemaps en Search Console y pedir la indexación del blog: [M9](TAREAS-MANUALES.md#m9).
+1. Pedir en Search Console la indexación de las páginas clave (el sitemap ya se reenvió el 22-12-2026): [M9](TAREAS-MANUALES.md#m9) y el orden en la [auditoría técnica](AUDITORIA-SEO-TECNICA.md#4-plan-de-indexación).
 2. Validar las palabras clave de esta guía con datos reales: [M25](TAREAS-MANUALES.md#m25).
 3. ~~Decidir si los significados pasan al dominio principal~~ ✅ Hecho el 16-12-2026: ver §3.
-4. Decidir si las guías de la app (tiradas, sí o no y signos) pasan también a la web: ver §3, «Las guías de la app».
+4. ~~Decidir qué pasa con las guías de la app~~ ✅ Decidido el 22-12-2026: salen de Google y todo el SEO queda en la web. Ver §3, «Las guías de la app».
 5. Dar de alta la web en Bing (el aviso por IndexNow ya se envió el 19-12-2026): de Bing beben Copilot y la búsqueda de ChatGPT. [M28](TAREAS-MANUALES.md#m28) y §10.
 
 ---
@@ -82,7 +82,7 @@ mistiquetarot.com/es/blog/<tema>/        una guía por búsqueda
 mistiquetarot.com/es/tarot/              índice de las 78 cartas (en italiano, /it/tarocchi/)
 mistiquetarot.com/es/tarot/<carta>/      significado completo de cada carta
 app.mistiquetarot.com/                   la app (sus pantallas no se indexan)
-app.mistiquetarot.com/es/tiradas/…       guías que genera la app: tiradas, sí o no y signos (ver abajo)
+app.mistiquetarot.com/es/tiradas/…       guías de la app: tiradas, sí o no y signos (no se indexan desde el 22-12-2026, ver abajo)
 ```
 
 **Enlaces internos (reglas):**
@@ -95,14 +95,21 @@ app.mistiquetarot.com/es/tiradas/…       guías que genera la app: tiradas, s�
 ### Los significados, en el dominio principal (W25, hecho el 16-12-2026)
 - **Por qué:** las 395 páginas de significados son las que más búsquedas pueden atraer («la estrella tarot», «el colgado invertido»…). En `app.` su autoridad se quedaba en el subdominio; en `mistiquetarot.com` suman con el blog y la portada. Se movieron antes de que Google las indexara, así que el cambio no cuesta nada.
 - **Cómo:** la landing las genera en su build. `npm run sync:cards` copia de la app los textos, las correspondencias y las imágenes de cada carta. Los textos se siguen escribiendo en la app: si cambian, se vuelve a lanzar el script y se sube el resultado.
-- **Redirección:** la app responde con un 301 de `app.mistiquetarot.com/xx/tarot/*` a la misma ruta en `mistiquetarot.com` (en `vercel.json` del repo de la app). Su `sitemap.xml` ya no las lista (desde el 17-12-2026 solo lleva sus 120 guías), y las guías enlazan a las cartas directamente en `mistiquetarot.com`.
+- **Redirección:** la app responde con un 301 de `app.mistiquetarot.com/xx/tarot/*` a la misma ruta en `mistiquetarot.com` (en `vercel.json` del repo de la app). Su `sitemap.xml` ya no las lista (del 17 al 22-12-2026 solo llevó sus 120 guías; desde entonces va vacío, §3), y las guías enlazan a las cartas directamente en `mistiquetarot.com`.
 
-### Las guías de la app: decisión pendiente
-Desde el 17-12-2026 la app publica en su subdominio 120 páginas indexables (24 por idioma): las 9 tiradas explicadas (`/es/tiradas/…`), el tarot sí o no (`/es/tarot-si-o-no/`) y el tarot de cada signo (`/es/tarot-y-zodiaco/…`). Chocan con esta estrategia:
+### Las guías de la app: fuera de Google (decidido el 22-12-2026)
+**Decisión:** todo el contenido para buscadores vive en `mistiquetarot.com`. En la app (repo `arcana`, pendiente de publicar):
+- Las 10 guías que chocaban con el blog redirigen con un 301 a su artículo, en los 5 idiomas: el sí o no (`/es/tarot-si-o-no/` → [`/es/blog/tarot-si-o-no/`](https://mistiquetarot.com/es/blog/tarot-si-o-no/)) y pasado, presente, futuro (`/es/tiradas/pasado-presente-futuro/` → [`/es/blog/tirada-tres-cartas/`](https://mistiquetarot.com/es/blog/tirada-tres-cartas/)). Están en el `vercel.json` de la app.
+- Las otras 110 siguen en la app para quien las use, pero con `noindex, follow` (`scripts/build-seo.ts`).
+- Su `sitemap.xml` va vacío y su `robots.txt` ya no lo anuncia.
+
+Con eso, las semanas 3, 5, 6, 8 y 9 del calendario (§5) quedan libres para el blog. Cuando se escriba una de ellas, conviene redirigir a ese artículo la guía de la app sobre el mismo tema, igual que las 10 de arriba.
+
+**Por qué (lo que pasaba):** desde el 17-12-2026 la app publicaba en su subdominio 120 páginas indexables (24 por idioma): las 9 tiradas explicadas (`/es/tiradas/…`), el tarot sí o no (`/es/tarot-si-o-no/`) y el tarot de cada signo (`/es/tarot-y-zodiaco/…`). Chocan con esta estrategia:
 - **Compiten con el blog.** `app.mistiquetarot.com/es/tarot-si-o-no/` tiene el mismo título que [el artículo del blog](https://mistiquetarot.com/es/blog/tarot-si-o-no/). Si dos páginas de la misma marca persiguen la misma búsqueda, Google suele quedarse con una y la otra no aparece. Las tiradas y los signos coinciden además con las semanas 3, 5, 6, 8 y 9 del calendario (§5).
 - **Reparten la autoridad.** Es el mismo motivo por el que los significados pasaron al dominio principal (W25).
 
-**Opciones:** pasarlas a la landing como se hizo con las cartas (recomendado), o dejarlas en la app y quitar del calendario los temas que ya cubren. Mientras no se decida, no escribir en el blog las semanas 3, 5, 6, 8 y 9.
+Las opciones eran pasarlas a la landing, como se hizo con las cartas, o dejarlas en la app y quitar del calendario los temas que ya cubrían. Se eligió sacarlas de Google y escribir esos temas en el blog.
 
 ---
 
@@ -143,7 +150,7 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 **Ritmo:** un artículo nuevo a la semana, en los 5 idiomas a la vez (el blog ya está entero en los 5). Cada artículo se escribe sobre lo que hace la app y se comprueba contra su código antes de publicarse.
 
-**Estado (18-12-2026):** las semanas 1, 2, 4 y 7 se adelantaron y están hechas. Las 3, 5, 6, 8 y 9 esperan a la decisión sobre las guías de la app (§3). Lo siguiente que se puede escribir sin esa decisión: la semana 12 (las 10 y 11 se publicaron el 22-12-2026, en los 5 idiomas). Las 8 guías ya están traducidas al inglés, portugués, francés e italiano (19-12-2026).
+**Estado (22-12-2026):** hechas las semanas 1, 2, 4, 7, 10 y 11 (las dos últimas, el 22-12-2026 en los 5 idiomas). Desde el 22-12-2026 las guías de la app ya no se indexan (§3), así que las semanas 3, 5, 6, 8 y 9 ya se pueden escribir, igual que la 12. Las 8 guías ya están traducidas al inglés, portugués, francés e italiano (19-12-2026).
 
 | Sem. | Artículo (búsqueda principal) | Lleva a | Por qué en este orden |
 |---|---|---|---|
@@ -198,11 +205,11 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 | Qué | Por qué | Quién |
 |---|---|---|
-| W30: imagen para compartir de cada artículo | Hoy todos comparten la de la portada; una con la carta y el título se comparte más | Yo |
+| W30: imagen para compartir de cada artículo | Hoy todos comparten la de la portada; una con la carta y el título se comparte más. Además, Google Discover solo enseña imágenes de 1.200 px de ancho o más ([auditoría](AUDITORIA-SEO-TECNICA.md#a7), A7) | Yo |
 | W23/W24: rendimiento real (Core Web Vitals) | Es factor de posicionamiento; el blog es estático y ligero, pero hay que medirlo | Yo, cuando haya tráfico |
 | Revisar *Indexación de páginas* en Search Console | Detectar páginas excluidas o duplicadas | Tú (a las 2–4 semanas de M9) |
 
-Ya está bien y no hay que tocarlo: export estático (rápido), URL limpias con barra final, `robots.txt` y sitemaps en los dos dominios, canonical y hreflang en todo el sitio, y una sola H1 por página.
+Ya está bien y no hay que tocarlo: export estático (rápido), URL limpias con barra final, `robots.txt` y sitemap, canonical y hreflang en todo el sitio, y una sola H1 por página. Revisado a fondo en la [auditoría técnica del 22-12-2026](AUDITORIA-SEO-TECNICA.md), que tiene el detalle y lo que queda pendiente.
 
 ---
 

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ogImage, site } from "@/config/site";
 import { legalContent } from "@/content/legal";
 import { getDictionary } from "@/i18n";
-import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
+import { hreflangs, isLocale, locales, ogLocale, type Locale } from "@/i18n/config";
 import { isLegal, pageFromSlug, pageKeys, pageUrl, slugs, type PageKey } from "@/i18n/pages";
 import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return {};
   const { lang, key } = r;
   const { title, description } = titleOf(key, lang);
-  const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [htmlLang[l], pageUrl(key, l)]));
+  const languages = hreflangs(Object.fromEntries(locales.map((l) => [l, pageUrl(key, l)])));
   languages["x-default"] = pageUrl(key, "es");
   const full = `${title} — ${site.name}`;
   // `openGraph` y `twitter` sustituyen enteros a los del layout: hay que repetir la imagen.
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: site.name,
       title: full,
       description,
-      locale: htmlLang[lang].replace("-", "_"),
+      locale: ogLocale[lang],
       images: [image],
     },
     twitter: { card: "summary_large_image", title: full, description, images: [image] },

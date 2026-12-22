@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPrices } from "@/config/pricing";
 import { ogImage, site, type AppFrom } from "@/config/site";
-import { getMeaning, meaningImage, meaningLanguages, meaningPath, meaningsOf, meaningsPath, meaningsSegment } from "@/content/meanings";
+import { MEANINGS_PUBLISHED, getMeaning, meaningImage, meaningLanguages, meaningPath, meaningsOf, meaningsPath, meaningsSegment } from "@/content/meanings";
 import { fill, getDictionary } from "@/i18n";
-import { htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
-import { ORG_ID, orgNode, toJsonLd } from "@/lib/jsonld";
+import { hreflangs, htmlLang, isLocale, locales, ogLocale, type Locale } from "@/i18n/config";
+import { ORG_ID, WEBSITE_ID, orgNode, toJsonLd } from "@/lib/jsonld";
 import { Analytics } from "./Analytics";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -31,7 +31,7 @@ export const cardParams = (segment: Segment) => langsOf(segment).flatMap((lang) 
 const withBrand = (title: string) => (title.length + site.name.length + 3 <= 60 ? `${title} — ${site.name}` : title);
 
 function languagesFor(paths: Record<Locale, string>): Record<string, string> {
-  const out: Record<string, string> = Object.fromEntries(locales.map((l) => [htmlLang[l], paths[l]]));
+  const out = hreflangs(paths);
   out["x-default"] = paths.es;
   return out;
 }
@@ -71,7 +71,7 @@ export async function hubMetadata({ params }: HubProps): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: meaningsPath(lang), languages: languagesFor(hubPaths()) },
-    openGraph: { type: "website", url: meaningsPath(lang), siteName: site.name, title, description, locale: htmlLang[lang].replace("-", "_"), images: [image] },
+    openGraph: { type: "website", url: meaningsPath(lang), siteName: site.name, title, description, locale: ogLocale[lang], images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
@@ -91,7 +91,7 @@ export async function HubRoute({ params }: HubProps) {
       description: t.meanings.hubIntro,
       url,
       inLanguage: htmlLang[lang],
-      isPartOf: { "@id": `${site.url}/#website` },
+      isPartOf: { "@id": WEBSITE_ID },
       publisher: { "@id": ORG_ID },
       mainEntity: {
         "@type": "ItemList",
@@ -142,7 +142,8 @@ export async function cardMetadata({ params }: CardProps): Promise<Metadata> {
       siteName: site.name,
       title,
       description,
-      locale: htmlLang[lang].replace("-", "_"),
+      locale: ogLocale[lang],
+      publishedTime: MEANINGS_PUBLISHED,
       modifiedTime: meaningsOf(lang).updated,
       images: [image],
     },
@@ -171,6 +172,7 @@ export async function CardRoute({ params }: CardProps) {
       mainEntityOfPage: url,
       inLanguage: htmlLang[lang],
       image: `${site.url}${meaningImage(lang, c.id)}`,
+      datePublished: MEANINGS_PUBLISHED,
       dateModified: meaningsOf(lang).updated,
       keywords: [...c.up, ...c.rev].join(", "),
       author: { "@id": ORG_ID },
