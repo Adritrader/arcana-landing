@@ -16,7 +16,7 @@ Revisada el 19-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
 ## 1. Dónde estamos
 
 ### Lo que ya hay
-- **Blog en los 5 idiomas** (`/es/blog/`, `/en/blog/`, `/pt/blog/`, `/fr/blog/`, `/it/blog/`) con las mismas 8 guías largas (de unas 1.000 a 2.000 palabras) en cada uno: 40 artículos. En español, 4 del 16-12-2026 y 4 del 18-12-2026; las traducciones, del 19-12-2026. Cada traducción tiene su slug en su idioma (`/en/blog/yes-or-no-tarot/`, `/fr/blog/tarot-oui-non/`…), usa los nombres de las cartas y de las tiradas de la app en ese idioma (en francés e italiano, los tradicionales: Le Bateleur, La Papesse, Il Papa…) y las cinco versiones se enlazan con hreflang. Debajo, las españolas:
+- **Blog en los 5 idiomas** (`/es/blog/`, `/en/blog/`, `/pt/blog/`, `/fr/blog/`, `/it/blog/`) con las mismas 10 guías largas (de unas 1.000 a 2.000 palabras) en cada uno: 50 artículos. En español, 4 del 16-12-2026 y 4 del 18-12-2026; sus traducciones, del 19-12-2026. Las dos últimas (cartas de nacimiento y Marsella o Rider-Waite) salieron el 22-12-2026 en los 5 idiomas a la vez. Cada traducción tiene su slug en su idioma (`/en/blog/yes-or-no-tarot/`, `/fr/blog/tarot-oui-non/`…), usa los nombres de las cartas y de las tiradas de la app en ese idioma (en francés e italiano, los tradicionales: Le Bateleur, La Papesse, Il Papa…) y las cinco versiones se enlazan con hreflang. Debajo, las españolas:
 
   | Artículo | Búsqueda principal | Lleva a la app |
   |---|---|---|
@@ -28,6 +28,8 @@ Revisada el 19-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
 | [Cartas invertidas en el tarot](https://mistiquetarot.com/es/blog/cartas-invertidas-tarot/) | cartas invertidas tarot | Carta del día |
 | [Tarot para principiantes: cómo empezar a leer las cartas](https://mistiquetarot.com/es/blog/tarot-para-principiantes/) | tarot para principiantes | Carta del día y diario |
 | [Qué preguntar al tarot](https://mistiquetarot.com/es/blog/preguntas-al-tarot/) | qué preguntar al tarot | Consultas por tema |
+| [Cartas de nacimiento del tarot](https://mistiquetarot.com/es/blog/cartas-de-nacimiento-tarot/) | cartas de nacimiento tarot (en inglés, *tarot birth card*) | «Tu cielo» (Mistique+) y la prueba de 7 días |
+| [Tarot de Marsella o Rider-Waite](https://mistiquetarot.com/es/blog/tarot-marsella-rider-waite/) | tarot de marsella, rider waite | Barajas (2 gratis, 4 históricas con Mistique+) |
 
 - Cada artículo enlaza a la página de significado de cada carta que nombra y a otros artículos. Termina con una invitación a la app, medida con `utm_campaign=blog` y `utm_term=<slug>` (y el evento `cta_click` con `location = blog`).
 - **Datos que salen de la app, no copiados a mano:** los nombres de las 78 cartas, sus palabras clave y su respuesta de sí/no. `npm run sync:cards` los trae del repo de la app. Así el blog no puede contradecir a la app.
@@ -38,7 +40,7 @@ Revisada el 19-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
   - el sitemap incluye el blog con su fecha de actualización real;
   - enlace «Blog» en el menú y el pie (solo en los idiomas que tienen artículos).
 - **Los significados de las 78 cartas, en el dominio principal** (`/es/tarot/la-estrella/`, `/it/tarocchi/la-stella/`…): 395 páginas en 5 idiomas, con las mismas URL y los mismos textos que tenían en la app. Llevan `Article`, `BreadcrumbList` y hreflang, enlazan a las guías del blog y están en el sitemap de la web. Las URL antiguas de la app redirigen aquí con un 301.
-- **La portada enseña el blog** (18 y 19-12-2026): la sección «Aprende a leer las cartas», antes de las preguntas frecuentes, muestra las 8 guías en miniatura (la carta de portada, el tiempo de lectura y el titular corto) y lleva al blog y a las 78 cartas. Está en los 5 idiomas.
+- **La portada enseña el blog** (18 y 19-12-2026): la sección «Aprende a leer las cartas», antes de las preguntas frecuentes, muestra las 8 guías más recientes en miniatura (la carta de portada, el tiempo de lectura y el titular corto) y lleva al blog y a las 78 cartas. Está en los 5 idiomas.
 - **Antes del 16-12-2026:** la portada en 5 idiomas con canonical, hreflang, `Organization`, `WebApplication` y `FAQPage`.
 - **Preparada para buscadores y asistentes con IA** (17-12-2026): `robots.txt`, frase resumen en cada carta, `llms.txt` e IndexNow. Ver §10.
 
@@ -121,8 +123,8 @@ Las búsquedas son las de intención clara en cada tema, **sin volumen inventado
 | | tirada del amor, tirada cruz celta, tirada de la herradura, tirada para tomar una decisión, tirada mente cuerpo espíritu, tirada del año | Una guía por tirada (calendario) | Falta |
 | Aprender | cómo leer el tarot, tarot para principiantes, cómo leer cartas invertidas, qué preguntar al tarot | [Principiantes](https://mistiquetarot.com/es/blog/tarot-para-principiantes/), [invertidas](https://mistiquetarot.com/es/blog/cartas-invertidas-tarot/) y [preguntas](https://mistiquetarot.com/es/blog/preguntas-al-tarot/) | ✅ |
 | Luna | tirada de luna llena, tirada de luna nueva, tarot y fases de la luna | Calendario (la tirada Ciclo lunar de la app solo se abre en luna llena y nueva) | Falta |
-| Astrología y tarot | arcano de mi signo, tarot y zodiaco, carta de nacimiento tarot, carta del año tarot | Calendario (la pestaña «Tu cielo» de la app hace esos cálculos) | Falta |
-| Barajas e historia | tarot Rider-Waite, tarot de Marsella, diferencias entre Marsella y Rider-Waite, historia del tarot | Calendario (la app tiene barajas históricas) | Falta |
+| Astrología y tarot | arcano de mi signo, tarot y zodiaco, carta de nacimiento tarot, carta del año tarot | Cartas de nacimiento y del año: [artículo](https://mistiquetarot.com/es/blog/cartas-de-nacimiento-tarot/) (22-12-2026). Arcano del signo: calendario, semana 8 | Nacimiento ✅ · Signo: falta |
+| Barajas e historia | tarot Rider-Waite, tarot de Marsella, diferencias entre Marsella y Rider-Waite, historia del tarot | [Artículo](https://mistiquetarot.com/es/blog/tarot-marsella-rider-waite/) (22-12-2026). Historia del tarot: falta | Barajas ✅ · Historia: falta |
 
 ### En los otros idiomas
 Son los equivalentes a validar en cada mercado, no traducciones literales. Cada idioma tiene su forma de buscar.
@@ -141,7 +143,7 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 **Ritmo:** un artículo nuevo a la semana, en los 5 idiomas a la vez (el blog ya está entero en los 5). Cada artículo se escribe sobre lo que hace la app y se comprueba contra su código antes de publicarse.
 
-**Estado (18-12-2026):** las semanas 1, 2, 4 y 7 se adelantaron y están hechas. Las 3, 5, 6, 8 y 9 esperan a la decisión sobre las guías de la app (§3). Lo siguiente que se puede escribir sin esa decisión: las semanas 10, 11 y 12. Las 8 guías ya están traducidas al inglés, portugués, francés e italiano (19-12-2026).
+**Estado (18-12-2026):** las semanas 1, 2, 4 y 7 se adelantaron y están hechas. Las 3, 5, 6, 8 y 9 esperan a la decisión sobre las guías de la app (§3). Lo siguiente que se puede escribir sin esa decisión: la semana 12 (las 10 y 11 se publicaron el 22-12-2026, en los 5 idiomas). Las 8 guías ya están traducidas al inglés, portugués, francés e italiano (19-12-2026).
 
 | Sem. | Artículo (búsqueda principal) | Lleva a | Por qué en este orden |
 |---|---|---|---|
@@ -154,8 +156,8 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 | 7 ✅ | Tarot para principiantes: por dónde empezar (*tarot para principiantes*) | Carta del día | Puerta de entrada al blog |
 | 8 | Tu arcano según tu signo (*tarot y zodiaco*) | «Tu cielo» | Cruza dos públicos: tarot y astrología |
 | 9 | Tirada de la herradura (*tirada de la herradura*) | Mistique+ | Otra tirada clásica de pago |
-| 10 | Marsella o Rider-Waite: diferencias (*tarot de marsella*) | Barajas | Diferencia a Mistique: barajas históricas |
-| 11 | Tus cartas de nacimiento y tu carta del año (*carta de nacimiento tarot*) | «Tu cielo» (Mistique+) | Muy compartible; buen tema para enero |
+| 10 ✅ | Marsella o Rider-Waite: diferencias (*tarot de marsella*) | Barajas | Diferencia a Mistique: barajas históricas |
+| 11 ✅ | Tus cartas de nacimiento y tu carta del año (*carta de nacimiento tarot*) | «Tu cielo» (Mistique+) | Muy compartible; buen tema para enero |
 | 12 | Las figuras de la corte: sota, caballero, reina y rey (*figuras del tarot*) | Significados | Una de las dudas clásicas al aprender |
 
 **Después de las 12 semanas:** decidir con los datos de Search Console. Si una guía ya tiene impresiones, se amplía; si una búsqueda aparece sin página, se escribe esa. También: tirada para decidir (Encrucijada), tirada del año y una guía por palo.

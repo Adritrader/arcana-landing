@@ -28,6 +28,8 @@ export const GUIDES = {
   reversed: { es: "cartas-invertidas-tarot", en: "reversed-tarot-cards", pt: "cartas-invertidas-taro", fr: "cartes-inversees-tarot", it: "carte-rovesciate-tarocchi" },
   beginners: { es: "tarot-para-principiantes", en: "tarot-for-beginners", pt: "taro-para-iniciantes", fr: "tarot-debutant", it: "tarocchi-per-principianti" },
   questions: { es: "preguntas-al-tarot", en: "questions-to-ask-tarot", pt: "perguntas-para-o-taro", fr: "questions-a-poser-au-tarot", it: "domande-ai-tarocchi" },
+  decks: { es: "tarot-marsella-rider-waite", en: "rider-waite-vs-marseille-tarot", pt: "taro-de-marselha-rider-waite", fr: "tarot-de-marseille-rider-waite", it: "tarocchi-marsiglia-rider-waite" },
+  birthCards: { es: "cartas-de-nacimiento-tarot", en: "tarot-birth-cards", pt: "cartas-de-nascimento-taro", fr: "cartes-de-naissance-tarot", it: "carte-di-nascita-tarocchi" },
 } satisfies Record<string, Partial<Record<Locale, string>>>;
 export type GuideKey = keyof typeof GUIDES;
 
