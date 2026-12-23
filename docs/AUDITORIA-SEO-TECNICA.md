@@ -12,7 +12,7 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 
 **Lo que queda, por orden:**
 1. Search Console: pedir la indexación de las páginas clave, unas 10 al día ([§4](#4-plan-de-indexación)) → [A1](#a1).
-2. Bing Webmaster Tools → [A2](#a2).
+2. Bing Webmaster Tools → [A2](#a2). El aviso por IndexNow ya está hecho (23-12-2026).
 3. Medir el rendimiento con PageSpeed Insights ([A14](#a14)) y comprobar la vista previa de una carta en Facebook y LinkedIn ([A12](#a12)).
 4. A las 4–6 semanas: cuántas cartas ha indexado Google ([A8](#a8)).
 
@@ -106,7 +106,7 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 - **Qué pasa:** Bing alimenta a Copilot, a DuckDuckGo y a la búsqueda de ChatGPT. El aviso por IndexNow del 19-12-2026 llevó 439 URL; desde entonces se han publicado unas 46 más (las traducciones del blog, sus índices y las dos guías del 22-12-2026), y los textos legales cambiaron el 21-12-2026.
 - **Cómo se arregla:**
   1. [Bing Webmaster Tools](https://www.bing.com/webmasters) → *Importar desde Google Search Console*. Así se traen la verificación y los sitemaps.
-  2. Si no lo has hecho ya después del 19-12-2026, en la carpeta de la landing: `npm run indexnow -- --since=2026-12-19`. Envía las URL del sitemap con fecha desde ese día (artículos, índices del blog y textos legales), no las cartas, que no han cambiado.
+  2. ✅ **Hecho el 23-12-2026**, con todo ya publicado: `npm run indexnow -- --since=2026-12-19` (67 URL: 42 artículos, 5 índices del blog y 20 páginas legales) y la raíz `/` aparte. Las dos respuestas, `200 OK`. Lo que sigue es lo que hizo ese comando: Envía las URL del sitemap con fecha desde ese día (artículos, índices del blog y textos legales), no las cartas, que no han cambiado.
 - **Comprobar:** la respuesta es `200` o `202`; a los pocos días, `site:mistiquetarot.com` en bing.com devuelve páginas.
 
 ### A3

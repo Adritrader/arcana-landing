@@ -275,7 +275,7 @@ Esto se hace en el repo de la app. Puedo hacerlo yo en una sesión sobre ese rep
 Contexto y por qué de cada tarea: [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §10 y W32 de [CHECKLIST-WEB.md](CHECKLIST-WEB.md).
 
 ### M28
-- [ ] **Dar de alta la web en Bing y avisar por IndexNow** (→ W32). El primer aviso por IndexNow ya está enviado (19-12-2026, 439 URL, `200 OK`): falta el alta en Bing.
+- [ ] **Dar de alta la web en Bing y avisar por IndexNow** (→ W32). El primer aviso por IndexNow ya está enviado (19-12-2026, 439 URL, `200 OK`), y el segundo, con lo publicado después (23-12-2026, 68 URL, `200 OK`): falta el alta en Bing.
   - **Por qué:** Bing alimenta a Copilot, a DuckDuckGo y a la búsqueda de ChatGPT. Si Bing no conoce la web, esos asistentes tampoco.
   - **Alta (5 min):** [Bing Webmaster Tools](https://www.bing.com/webmasters) → *Importar desde Google Search Console*: verifica el dominio y trae los sitemaps. Comprueba en *Sitemaps* que está `https://mistiquetarot.com/sitemap.xml`.
   - **IndexNow, la primera vez:** cuando Vercel haya publicado W32, abre `https://mistiquetarot.com/63546dd7b73f44ae9e19943678284a34.txt` (debe enseñar esa misma clave) y, en la carpeta de la landing, ejecuta `npm run indexnow -- --all`. Debe responder `200` o `202`. ✅ Hecho el 19-12-2026. La primera vez respondió `403 SiteVerificationNotCompleted` y, dos minutos después, `200`: es normal mientras IndexNow comprueba la clave.
