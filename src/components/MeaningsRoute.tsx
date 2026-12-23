@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPrices } from "@/config/pricing";
 import { ogImage, site, type AppFrom } from "@/config/site";
-import { MEANINGS_PUBLISHED, getMeaning, meaningImage, meaningLanguages, meaningPath, meaningsOf, meaningsPath, meaningsSegment } from "@/content/meanings";
-import { fill, getDictionary } from "@/i18n";
+import { MEANINGS_PUBLISHED, type Meaning, getMeaning, meaningImage, meaningLanguages, meaningPath, meaningsOf, meaningsPath, meaningsSegment } from "@/content/meanings";
+import { fill, getDictionary, type Dictionary } from "@/i18n";
 import { hreflangs, htmlLang, isLocale, locales, ogLocale, type Locale } from "@/i18n/config";
 import { ORG_ID, WEBSITE_ID, orgNode, toJsonLd } from "@/lib/jsonld";
 import { Analytics } from "./Analytics";
@@ -26,6 +26,18 @@ const langsOf = (segment: Segment) => locales.filter((l) => meaningsSegment(l) =
 
 export const hubParams = (segment: Segment) => langsOf(segment).map((lang) => ({ lang }));
 export const cardParams = (segment: Segment) => langsOf(segment).flatMap((lang) => meaningsOf(lang).cards.map((c) => ({ lang, card: c.slug })));
+
+/**
+ * Meta descripción de una carta: la plantilla del idioma con sus palabras clave. Si pasa de 155 caracteres
+ * (Google la cortaría), se quitan palabras clave del final; siempre queda al menos una.
+ */
+function cardDescription(c: Meaning, t: Dictionary): string {
+  for (let n = c.up.length; n > 1; n--) {
+    const d = fill(t.meanings.description, { name: c.name, keys: c.up.slice(0, n).join(", ") });
+    if (d.length <= 155) return d;
+  }
+  return fill(t.meanings.description, { name: c.name, keys: c.up[0] });
+}
 
 /** La marca va en el `<title>` solo si cabe en ~60 caracteres. */
 const withBrand = (title: string) => (title.length + site.name.length + 3 <= 60 ? `${title} — ${site.name}` : title);
@@ -130,7 +142,7 @@ export async function cardMetadata({ params }: CardProps): Promise<Metadata> {
   const { lang, c } = r;
   const t = getDictionary(lang);
   const title = withBrand(`${c.name}${t.meanings.titleSuffix}`);
-  const description = fill(t.meanings.description, { name: c.name, keys: c.up.join(", ") });
+  const description = cardDescription(c, t);
   const image = { url: meaningImage(lang, c.id), width: 420, height: 728, type: "image/webp", alt: c.name };
   return {
     title,
@@ -165,7 +177,7 @@ export async function CardRoute({ params }: CardProps) {
       "@type": "Article",
       "@id": `${url}#article`,
       headline: `${c.name}${t.meanings.titleSuffix}`,
-      description: fill(t.meanings.description, { name: c.name, keys: c.up.join(", ") }),
+      description: cardDescription(c, t),
       abstract: meaningSummary(c, lang, t),
       about: { "@type": "Thing", name: c.name },
       url,

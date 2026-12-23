@@ -34,6 +34,7 @@ Revisada el 22-12-2026. Cubre toda la web pública en `mistiquetarot.com`: la po
 - Cada artículo enlaza a la página de significado de cada carta que nombra y a otros artículos. Termina con una invitación a la app, medida con `utm_campaign=blog` y `utm_term=<slug>` (y el evento `cta_click` con `location = blog`).
 - **Datos que salen de la app, no copiados a mano:** los nombres de las 78 cartas, sus palabras clave y su respuesta de sí/no. `npm run sync:cards` los trae del repo de la app. Así el blog no puede contradecir a la app.
 - **Técnico:**
+  - una imagen para compartir de 1200×675 en cada artículo, con su carta y su título (`npm run og`, 23-12-2026): sirve también para Google Discover;
   - títulos ≤ 60 caracteres y descripciones ≤ 155 (las de la portada se recortaron para que Google no las corte);
   - canonical, hreflang, Open Graph;
   - datos estructurados: `BlogPosting`, `Blog` y `BreadcrumbList` en el blog, más `WebSite` en la portada;
@@ -192,6 +193,7 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 **Al publicar:**
 - [ ] El archivo va en `src/content/blog/<idioma>/<slug>.ts` y se suma al `index.ts` de esa carpeta (el orden de la lista es el del índice, a igual fecha).
+- [ ] `npm run og`: genera la imagen para compartir del artículo (`public/og/blog/<idioma>/<slug>.jpg`). Repítelo si cambias su `metaTitle` o su `cover`.
 - [ ] `npm run build` sin errores. Revisa la página en el móvil.
 - [ ] En Search Console, *Inspección de URLs* → *Solicitar indexación*.
 - [ ] Cuando Vercel lo haya publicado: `npm run indexnow -- /es/blog/<slug>/ /es/blog/` (avisa a Bing; ver §10).
@@ -205,7 +207,6 @@ Son los equivalentes a validar en cada mercado, no traducciones literales. Cada 
 
 | Qué | Por qué | Quién |
 |---|---|---|
-| W30: imagen para compartir de cada artículo | Hoy todos comparten la de la portada; una con la carta y el título se comparte más. Además, Google Discover solo enseña imágenes de 1.200 px de ancho o más ([auditoría](AUDITORIA-SEO-TECNICA.md#a7), A7) | Yo |
 | W23/W24: rendimiento real (Core Web Vitals) | Es factor de posicionamiento; el blog es estático y ligero, pero hay que medirlo | Yo, cuando haya tráfico |
 | Revisar *Indexación de páginas* en Search Console | Detectar páginas excluidas o duplicadas | Tú (a las 2–4 semanas de M9) |
 

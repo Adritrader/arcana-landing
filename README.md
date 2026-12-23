@@ -15,7 +15,7 @@ cp .env.example .env.local   # rellenar URLs y analítica
 npm run dev                  # http://localhost:3000/es/
 npm run build                # genera out/
 npm run check:i18n           # mismas claves y marcadores en los 5 idiomas
-npm run og                   # regenera public/og/<idioma>.png (si cambian los textos del hero)
+npm run og                   # regenera public/og/: la imagen de cada idioma y la de cada artículo (al publicar uno)
 npm run cards:landing        # regenera public/cards/ desde assets/decks/
 npm run sync:cards           # copia de la app (../arcana) los textos y las imágenes de las 78 cartas en 5 idiomas
 npm run indexnow -- <rutas>  # avisa a Bing (IndexNow) de URL nuevas o cambiadas, después de publicar (docs/ESTRATEGIA-SEO.md §10)
@@ -50,7 +50,7 @@ src/
   styles/fonts.ts              fuentes con next/font/local (precarga y respaldo ajustado)
 assets/decks/                  escaneos originales de las barajas (no se publican)
 public/cards/                  arcanos mayores ligeros para la landing (`npm run cards:landing`)
-public/og/                     imagen para compartir por idioma (`npm run og`)
+public/og/                     imagen para compartir por idioma y por artículo (`blog/<idioma>/<slug>.jpg`), con `npm run og`
 public/img/cards/<idioma>/     imagen de cada carta con el arte de la app (`npm run sync:cards`)
 scripts/                       check-i18n, landing-cards, og-images, sync-cards
 vercel.json                    cabeceras HTTP y redirección de las antiguas tiradas gratis (16-12-2026) a la portada
@@ -111,7 +111,7 @@ ya no reciben datos.
   | `lang_switch` | Cambio de idioma | `from`, `to` |
   | `faq_open` | Abre una pregunta frecuente | `faq_id` (el `id` del diccionario) |
   | `card_page_view` | Ficha de una carta (si el permiso llega después, se envía entonces) | `card` (su slug) |
-  | `offer_view`, `offer_dismiss` | Sale la oferta de inauguración / se cierra sin elegirla (elegirla da `plan_select` con `location: offer`) | `offer` (`launch_trial`) |
+  | `offer_view`, `offer_dismiss` | Sale la oferta de inauguración / se cierra sin elegirla (elegirla da `plan_select` con `location: offer`) | `offer` (`launch_trial`), `format` (`modal`: ventana; `bar`: barra abajo en el móvil, desde el 23-12-2026) |
   | `newsletter_signup`, `contact_mailto`, `billing_toggle`, `demo_reveal` | Alta, correo de contacto, interruptor anual/mensual, demo del ritual | — |
 
   Las vistas de página y el desplazamiento los mide GA4 (medición mejorada) o GTM; las secciones de la portada llevan
@@ -129,7 +129,9 @@ ya no reciben datos.
 ## Oferta de inauguración
 
 `components/LaunchOffer.tsx`, en la portada, el blog y las cartas (no en `/admin/` ni en las páginas legales): una ventana con
-la prueba gratis de Mistique+ (`TRIAL_DAYS` días, plan anual, solo en la primera suscripción, como la app). Sale una vez por
+la prueba gratis de Mistique+ (`TRIAL_DAYS` días, plan anual, solo en la primera suscripción, como la app). En el móvil
+(hasta 639 px), en el blog y las cartas, es una barra abajo que no tapa la lectura: Google desaconseja en el móvil las
+ventanas que tapan el contenido, y por esas páginas entra la gente desde el buscador (desde el 23-12-2026). Sale una vez por
 visita (`sessionStorage` `mistique_offer`), cuando ya se ha contestado al banner de cookies y a los 12 s (6 s si se acaba de
 contestar) o al bajar el 45 % de la página. El botón lleva a la app con `paywall=annual` y `utm_medium=offer`. Textos en
 `offer` de cada diccionario. Se apaga o se le pone fecha de fin en `launchOffer` (`config/site.ts`): sin fecha, el texto no

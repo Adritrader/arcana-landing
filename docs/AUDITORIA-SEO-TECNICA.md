@@ -4,16 +4,17 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 
 **En una frase:** la base técnica está muy bien: ningún enlace roto, canonical y hreflang correctos en todo el sitio y un sitemap limpio. Lo que frena la indexación es que la web aún no está dada de alta del todo en Google ni en Bing, y que la app publica guías que compiten con el blog.
 
-**Estado (22-12-2026, por la tarde):**
-- ✅ **Sitemap reenviado** en Search Console.
-- ✅ **Hechos en el código de la landing:** [A4](#a4), [A5](#a5) y de [A9](#a9) a [A13](#a13). Compilado y revisado otra vez con el mismo script. Se publican al subir los cambios a `main`.
-- ✅ **Hecho en el código de la app:** [A3](#a3). Sus guías salen de Google, las que chocaban con el blog redirigen a él y su sitemap va vacío. Falta publicar la app.
+**Estado (23-12-2026):**
+- ✅ **Sitemap reenviado** en Search Console (22-12-2026).
+- ✅ **Landing, publicado el 22-12-2026:** [A4](#a4), [A5](#a5) y de [A9](#a9) a [A13](#a13).
+- ✅ **App, publicado el 22-12-2026:** [A3](#a3). Sus guías salen de Google, las que chocaban con el blog redirigen a él y su sitemap va vacío.
+- ✅ **23-12-2026:** la barra de la oferta en el móvil ([A6](#a6)), una imagen grande por artículo ([A7](#a7)), `noindex` en las pantallas de la app ([A15](#a15)) y las descripciones de las cartas a 155 caracteres como mucho.
 
 **Lo que queda, por orden:**
-1. Publicar los cambios de la landing y de la app.
-2. Search Console: pedir la indexación de las páginas clave, unas 10 al día ([§4](#4-plan-de-indexación)) → [A1](#a1).
-3. Bing Webmaster Tools y aviso por IndexNow de las URL publicadas desde el 19-12-2026 → [A2](#a2).
-4. Decidir qué hacer con la ventana de la oferta en el móvil ([A6](#a6)) y medir el rendimiento ([A14](#a14)).
+1. Search Console: pedir la indexación de las páginas clave, unas 10 al día ([§4](#4-plan-de-indexación)) → [A1](#a1).
+2. Bing Webmaster Tools → [A2](#a2).
+3. Medir el rendimiento con PageSpeed Insights ([A14](#a14)) y comprobar la vista previa de una carta en Facebook y LinkedIn ([A12](#a12)).
+4. A las 4–6 semanas: cuántas cartas ha indexado Google ([A8](#a8)).
 
 ---
 
@@ -28,11 +29,11 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 | Datos estructurados | ✅ | Todo se lee sin errores; `WebSite` en la raíz y detalles corregidos el 22-12-2026 ([A4](#a4), [A9](#a9), [A10](#a10)) |
 | Enlazado interno | ✅ | Cero enlaces rotos, cero páginas huérfanas; la que menos recibe tiene 7 enlaces |
 | Indexación en Google y Bing | ⚠️ | Sitemap reenviado el 22-12-2026; falta pedir la indexación ([M9](TAREAS-MANUALES.md#m9)) y dar de alta Bing ([M28](TAREAS-MANUALES.md#m28)) |
-| Canibalización con la app | ⚠️ | Resuelto en el código de la app el 22-12-2026; falta publicarla ([A3](#a3)) |
+| Canibalización con la app | ✅ | Resuelto y publicado el 22-12-2026 ([A3](#a3)) |
 | Contenido de plantilla | ⚠️ | Las 390 cartas tienen ~190 palabras propias cada una: vigilar en Search Console ([A8](#a8)) |
 | Rendimiento | ❔ | Sin medir con datos reales; el peso de JavaScript es alto para páginas de texto ([A14](#a14)) |
-| Experiencia en móvil | ⚠️ | La ventana de la oferta tapa la página al leer ([A6](#a6)) |
-| Imágenes y vista previa | ⚠️ | Sin imágenes grandes por artículo (W30) ([A7](#a7), [A12](#a12)) |
+| Experiencia en móvil | ✅ | En el blog y las cartas, la oferta es una barra abajo desde el 23-12-2026 ([A6](#a6)) |
+| Imágenes y vista previa | ✅ | Imagen de 1200×675 por artículo desde el 23-12-2026 ([A7](#a7)); falta comprobar las cartas ([A12](#a12)) |
 
 ---
 
@@ -73,17 +74,17 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 
 ## 3. Hallazgos
 
-🔴 Alta: frena la indexación o le quita tráfico a la web · 🟠 Media: vale la pena hacerlo pronto · 🟢 Baja: cuando haya un rato · ✅ Hecho (22-12-2026)
+🔴 Alta: frena la indexación o le quita tráfico a la web · 🟠 Media: vale la pena hacerlo pronto · 🟢 Baja: cuando haya un rato · ✅ Hecho (22 y 23-12-2026)
 
 | ID | | Qué | Quién | Tiempo |
 |---|---|---|---|---|
 | [A1](#a1) | 🔴 | Search Console sin terminar: indexación sin pedir (sitemap ✅) | Tú | 10 min/día |
 | [A2](#a2) | 🔴 | Bing sin alta e IndexNow sin las URL nuevas | Tú | 10 min |
-| [A3](#a3) | ✅ | Las guías de la app compiten con el blog | Hecho en la app; falta publicarla | — |
+| [A3](#a3) | ✅ | Las guías de la app compiten con el blog | Hecho en la app | — |
 | [A4](#a4) | ✅ | La raíz `/`: redirección por JavaScript, título repetido y sin `WebSite` | Yo | 30 min |
 | [A5](#a5) | ✅ | hreflang solo `pt-BR`: Portugal puede recibir la versión en español | Yo | 30 min |
-| [A6](#a6) | 🟠 | La ventana de la oferta tapa la página en el móvil | Decisión tuya + yo | 1 h |
-| [A7](#a7) | 🟠 | Sin imágenes grandes por artículo (Discover y vista previa) | Yo (W30) | 2 h |
+| [A6](#a6) | ✅ | La ventana de la oferta tapa la página en el móvil | Decisión tuya + yo | 1 h |
+| [A7](#a7) | ✅ | Sin imágenes grandes por artículo (Discover y vista previa) | Yo (W30) | 2 h |
 | [A8](#a8) | 🟠 | Las 390 cartas son de plantilla: vigilar si Google las indexa | Tú (vigilar) | — |
 | [A9](#a9) | ✅ | `Article` de las cartas sin `datePublished` | Yo | 5 min |
 | [A10](#a10) | ✅ | `about` de los artículos dice la carta de portada, no el tema | Yo | 5 min |
@@ -91,7 +92,7 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 | [A12](#a12) | ✅ | `og:locale` con formato incompleto e imagen WebP en las cartas | Yo | 30 min |
 | [A13](#a13) | ✅ | Los `.txt` internos de Next se sirven sin `noindex` | Yo | 10 min |
 | [A14](#a14) | 🟢 | Rendimiento sin medir y ~180 KB de JavaScript por página | Tú (medir) + yo | 30 min |
-| [A15](#a15) | 🟢 | La portada de la app es indexable y compite por la marca | Decisión tuya + app | 10 min |
+| [A15](#a15) | ✅ | La portada de la app es indexable y compite por la marca | Decisión tuya + app | 10 min |
 
 ### A1
 **🔴 Search Console sin terminar** ([M9](TAREAS-MANUALES.md#m9))
@@ -110,7 +111,7 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 
 ### A3
 **✅ Las guías de la app compiten con el blog** (decidido el 22-12-2026: [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §3)
-- **Hecho (repo `arcana`, falta publicar):**
+- **Hecho y publicado el 22-12-2026 (repo `arcana`, `ee3f988`):**
   - `vercel.json`: 301 de las 10 guías que chocaban (sí o no y pasado, presente, futuro, en 5 idiomas, con y sin barra final) a su artículo del blog. Los 10 destinos existen.
   - `scripts/build-seo.ts`: las otras 110 guías llevan `noindex, follow`. El sitemap va vacío (el archivo se mantiene porque está enviado en Search Console) y `robots.txt` ya no lo anuncia, pero sigue dejando entrar a todo, para que Google lea el `noindex`.
   - `docs/puesta-en-marcha.md` y `docs/metricas.md`, al día. Test de SEO de la app: 13 de 13 en verde.
@@ -125,7 +126,7 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 
   Lo mismo pasaba en los otros 4 idiomas. Cuando dos páginas de la misma marca persiguen una búsqueda, Google suele enseñar una y esconder la otra, y no siempre elige la mejor. La del blog es más completa: unas 1.570 palabras en el sí o no, frente a unas 480 en la app.
 - **Para más adelante:** cuando el blog escriba uno de los temas que aún cubren las guías (semanas 3, 5, 6, 8 y 9 del calendario), conviene redirigir a ese artículo la guía de la app sobre lo mismo, como estas 10. Como ya no se indexan, su hreflang (`pt` y `x-default` en inglés) da igual.
-- **Comprobar, cuando esté publicada:** `curl -sI https://app.mistiquetarot.com/es/tarot-si-o-no/` devuelve `301` con `location: https://mistiquetarot.com/es/blog/tarot-si-o-no/`.
+- **Comprobado en producción el 22-12-2026:** `curl -sI https://app.mistiquetarot.com/es/tarot-si-o-no/` devuelve `301` con `location: https://mistiquetarot.com/es/blog/tarot-si-o-no/`.
 
 ### A4
 **✅ La raíz `/`: redirección por JavaScript, título repetido y sin `WebSite`**
@@ -149,7 +150,8 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 - **Comprobar:** `curl -s https://mistiquetarot.com/es/ | grep -o 'hrefLang="pt[^"]*"'` da `pt-BR` y `pt`.
 
 ### A6
-**🟠 La ventana de la oferta tapa la página en el móvil**
+**✅ La ventana de la oferta tapa la página en el móvil**
+- **Hecho el 23-12-2026:** en el móvil (hasta 639 px), en el blog y las cartas, la oferta es una barra fija abajo: el título, el botón, las condiciones y la ✕. Ocupa una quinta parte de la pantalla, no se lleva el foco y no tapa el texto. En la portada y en el ordenador sigue la ventana. `offer_view` y `offer_dismiss` llevan `format` (`modal` o `bar`) para comparar las dos.
 - **Qué pasa:** `LaunchOffer` abre una ventana modal (`showModal()`) a los 12 s o al bajar el 45 % de la página, en la portada, el blog y las cartas. Las cartas y el blog son por donde entra la gente desde Google. Google desaconseja en móvil las ventanas que tapan el contenido «mientras se lee la página», y las cuenta en la experiencia de página. Googlebot no la ve (solo sale si ya se aceptaron las cookies), así que no afecta al rastreo: afecta a quien llega desde el buscador y a si se queda.
 - **Cómo se arregla (elige):**
   - En el móvil, en el blog y las cartas, cambiar la ventana por una barra fija abajo que ocupe poco y no bloquee la lectura. La modal se queda en el ordenador y en la portada.
@@ -157,7 +159,8 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
 - **Comprobar:** en GA4, comparar el rebote y el tiempo en las cartas antes y después; `offer_view` y `cta_click` con `location = offer` dicen si la barra convierte igual.
 
 ### A7
-**🟠 Sin imágenes grandes por artículo (W30)**
+**✅ Sin imágenes grandes por artículo (W30)**
+- **Hecho el 23-12-2026:** `npm run og` genera para cada artículo `public/og/blog/<idioma>/<slug>.jpg`, de 1200×675, con la carta de portada y el `metaTitle` (50 imágenes, 3,3 MB). Va en `og:image`, `twitter:image` y como primera `image` del `BlogPosting`. Se generó una sola proporción, la 16:9; las de 4:3 y 1:1 triplicarían el peso del repo para poco. Si falta la de un artículo nuevo, la página usa la de la portada. Al publicar un artículo hay que lanzar `npm run og` (está en la plantilla de [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §6).
 - **Qué pasa:** el `image` del JSON-LD de cada artículo es la carta de portada, de 300×517 px. Los 50 artículos comparten la `og:image` de la portada. Google Discover, que en tarot mueve mucho tráfico, solo enseña imágenes grandes cuando miden al menos 1.200 px de ancho (el permiso `max-image-preview:large` ya está puesto). Para los artículos, Google recomienda varias proporciones (16:9, 4:3 y 1:1).
 - **Cómo se arregla:** ampliar `scripts/og-images.tsx` para generar una imagen de 1.200×675 por artículo (la carta y el titular) y usarla en `og:image`, `twitter:image` y el `image` del `BlogPosting`, mejor como lista con las tres proporciones. Es W30 de [ESTRATEGIA-SEO.md](ESTRATEGIA-SEO.md) §7.
 - **Comprobar:** en Search Console, *Rendimiento → Discover* (aparece cuando hay datos).
@@ -219,11 +222,13 @@ Hecha el 22-12-2026 sobre `mistiquetarot.com`, de dos formas: el HTML del build 
   2. Yo, si salen mal: `fetchPriority="high"` en la imagen que sea el LCP de la portada, y quitar de las cartas y del blog los efectos de cliente que no aportan a la lectura. Es W23/W24 de [CHECKLIST-WEB.md](CHECKLIST-WEB.md).
 
 ### A15
-**🟢 La portada de la app es indexable y compite por la marca**
+**✅ La portada de la app es indexable y compite por la marca**
+- **Hecho el 23-12-2026 (repo `arcana`):** `public/index.html`, el HTML que sirven todas las pantallas de la app, lleva `noindex, follow`. Quien busque la marca llega a la landing.
 - **Qué pasa:** `app.mistiquetarot.com/` se titula «Mistique Tarot», es indexable y es su propia canonical. Su HTML apenas tiene texto (8 KB; lo demás lo pinta JavaScript). Ante una búsqueda de la marca, Google puede elegir la app en lugar de la landing, que es la que explica el producto.
 - **Cómo se arregla (decisión):** `noindex` en la portada y las pantallas de la app (en su repo), dejando indexables solo sus guías mientras sigan allí ([A3](#a3)). Si prefieres que la búsqueda de la marca saque dos resultados (landing y app), se puede dejar como está; en ese caso, vigila en Search Console cuál sale primero.
 
 ### Detalles que no hace falta tocar
+- ✅ Las descripciones de 7 cartas pasaban de 155 caracteres (hasta 163). Desde el 23-12-2026 se quitan palabras clave del final hasta que caben (`cardDescription` en `src/components/MeaningsRoute.tsx`).
 - `http://www.mistiquetarot.com` da dos saltos (`https://www` y luego el dominio): normal en Vercel y sin efecto.
 - Las páginas de newsletter (~95 palabras) y contacto (~140) son cortas, pero es lo normal en ese tipo de página.
 - `FAQPage` ya no da resultado enriquecido en Google: desde 2023 solo lo enseña en webs de salud y de la administración. Se deja porque lo leen los asistentes con IA. `WebApplication` tampoco lo dará sin valoraciones reales ([M20](TAREAS-MANUALES.md#m20)).

@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ogImage, site } from "@/config/site";
-import { blogUrl, getPost, hasBlog, postLanguages, posts, postUrl, type Post } from "@/content/blog";
+import { blogUrl, getPost, hasBlog, POST_IMAGE_SIZE, postImage, postLanguages, posts, postUrl, type Post } from "@/content/blog";
 import { cardImage } from "@/content/cards";
 import { getDictionary } from "@/i18n";
 import { hreflangs, htmlLang, isLocale, locales, ogLocale } from "@/i18n/config";
@@ -30,6 +32,16 @@ async function resolve(params: Props["params"]) {
   return getPost(lang, slug) ?? null;
 }
 
+/**
+ * Imagen grande del artículo (`npm run og`), si ya está generada. Si no, la página no se queda sin vista previa:
+ * usa la de la portada de su idioma. Se comprueba al compilar (export estático).
+ */
+function imageOf(post: Post) {
+  const url = postImage(post);
+  if (!existsSync(path.join(process.cwd(), "public", url))) return null;
+  return { url, ...POST_IMAGE_SIZE, type: "image/jpeg", alt: post.title };
+}
+
 /** El nombre de la marca va en el `<title>` solo si cabe en ~60 caracteres. */
 const titleOf = (p: Post) => (p.metaTitle.length + site.name.length + 3 <= 60 ? `${p.metaTitle} — ${site.name}` : p.metaTitle);
 
@@ -47,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const languages = hreflangs(own);
   languages["x-default"] = own.es ?? postUrl(lang, post.slug);
   const title = titleOf(post);
-  const image = ogImage(lang, getDictionary(lang).meta.ogAlt);
+  const image = imageOf(post) ?? ogImage(lang, getDictionary(lang).meta.ogAlt);
   return {
     title,
     description: post.description,
@@ -71,6 +83,9 @@ function jsonLd(post: Post) {
   const t = getDictionary(post.lang);
   const url = `${site.url}${postUrl(post.lang, post.slug)}`;
   const cover = cardImage(post.cover);
+  const big = imageOf(post);
+  // La imagen grande (16:9, 1.200 px) primero: es la que Google puede usar en Discover y en los resultados.
+  const images = [big && `${site.url}${big.url}`, cover && `${site.url}${cover}`].filter(Boolean);
   const article = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -83,7 +98,7 @@ function jsonLd(post: Post) {
     datePublished: post.published,
     dateModified: post.updated,
     keywords: post.keywords.join(", "),
-    ...(cover ? { image: `${site.url}${cover}` } : {}),
+    ...(images.length ? { image: images } : {}),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": `${site.url}${blogUrl(post.lang)}#blog` },

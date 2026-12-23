@@ -51,6 +51,14 @@ export const blogLocales = locales.filter(hasBlog);
 export const blogUrl = (lang: Locale) => `/${lang}/blog/`;
 export const postUrl = (lang: Locale, slug: string) => `/${lang}/blog/${slug}/`;
 
+/**
+ * Imagen grande de cada artículo (1200×675, 16:9): `og:image`, `twitter:image` y `image` del JSON-LD.
+ * Google Discover solo enseña imágenes de 1.200 px de ancho o más. La genera `npm run og` en `public/og/blog/`;
+ * si falta (artículo nuevo sin generar), la página usa la de la portada.
+ */
+export const POST_IMAGE_SIZE = { width: 1200, height: 675 } as const;
+export const postImage = (p: Pick<Post, "lang" | "slug">) => `/og/blog/${p.lang}/${p.slug}.jpg`;
+
 /** URL del mismo artículo en cada idioma en que existe (él incluido), según `GUIDES`. */
 export function postLanguages(p: Post): Partial<Record<Locale, string>> {
   const out: Partial<Record<Locale, string>> = { [p.lang]: postUrl(p.lang, p.slug) };

@@ -52,7 +52,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 | W27 | 🟠 | Cambiar | «Saca tu carta gratis» lleva a un registro antes de ver la carta (hecho en la app, falta publicarlo) | tú: desplegar funciones y subir la app |
 | ✅ W28 | 🟡 | Optimizar | Ritual, Hábitos y Diario cuentan casi lo mismo; la carta que gira sale 3 veces | decisión |
 | W29 | ⚪ | Optimizar | El HTML de la portada pesa 284 KB (47 KB comprimido) | — |
-| W30 | 🟡 | Falta | Los artículos del blog comparten la imagen para compartir de la portada | — |
+| ✅ W30 | 🟡 | Falta | Los artículos del blog comparten la imagen para compartir de la portada | — |
 | ✅ W31 | 🟡 | Falta | Las páginas de significados no enlazan a las guías del blog | — |
 | ✅ W32 | 🟠 | Falta | La web no está preparada para buscadores y asistentes con IA | M28 |
 | W33 | 🟡 | Falta | Página «Sobre Mistique» y quién escribe los textos | M31 |
@@ -241,7 +241,7 @@ Para que los haga yo, dime por ejemplo «haz W1–W9». Los que dependen de una 
 - **Arreglo:** pasar las estrellas a una regla CSS generada en build (o a una imagen de fondo pequeña), y revisar si se pueden precargar menos fuentes sin que el titular cambie de letra al cargar (W17).
 
 ### W30 · Imagen para compartir de cada artículo — Falta
-- [ ] **Qué pasa:** los artículos del blog usan `public/og/<idioma>.png`, la misma imagen que la portada. Al compartir un artículo, la vista previa no dice de qué trata.
+- [x] **Hecho el 23-12-2026** (A7 de [AUDITORIA-SEO-TECNICA.md](AUDITORIA-SEO-TECNICA.md)). `npm run og` genera `public/og/blog/<idioma>/<slug>.jpg`, de 1200×675 (16:9, en JPEG: pesa la mitad), con la carta de portada y el `metaTitle`. Va en `og:image`, `twitter:image` y el `image` del `BlogPosting`. Si falta la de un artículo, la página usa la de la portada. **Qué pasaba:** los artículos del blog usan `public/og/<idioma>.png`, la misma imagen que la portada. Al compartir un artículo, la vista previa no dice de qué trata.
 - **Arreglo:** ampliar `npm run og` para generar `public/og/blog/<slug>.png` (1200×630) con la carta de portada y el título, y usarla en `openGraph.images` del artículo y en el `image` del `BlogPosting`.
 
 ### W31 · Los significados enlazan al blog — Falta
